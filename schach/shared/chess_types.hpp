@@ -18,9 +18,40 @@
 enum class Color { white, black };
 
 class Piece {
-public:
-  virtual bool isValidMove();
+  public:
+    virtual bool isValidMove();
 
-private:
-  bool _color;
+  private:
+    bool _color;
+    bool _hasMoved;
+};
+
+class King : public Piece {
+  public:
+    bool isValidMove();
+};
+
+class Queen : public Piece {
+  public:
+    bool isValidMove();
+};
+
+class Rook : public Piece {
+  public:
+    bool isValidMove();
+};
+
+class Bishop : public Piece {
+  public:
+    bool isValidMove();
+};
+
+class Knight : public Piece {
+  public:
+    bool isValidMove();
+};
+
+class Pawn : public Piece {
+  public:
+    bool isValidMove();
 };
