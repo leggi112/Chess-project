@@ -1,4 +1,10 @@
-# CPP_SEMESTER_G00
+# CPP_SEMESTER_G08
+
+## Aufgabenverteilung
+
+Spiellogik:
+GUI:
+Netzwerk: Jonathan Kastlmeier
 
 ## Setup
 
