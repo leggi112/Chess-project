@@ -4,8 +4,8 @@
  *  @file chess_types.hpp
  *  @brief Deklaration of all chess piece types.
  *
- *  Deklaration is split into base class and inherited classe.
- *  The derived classes represent the concrete chess types
+ *  Deklaration is split into base class and inherited classes.
+ *  The derived classes represent the concrete chess types.
  *      -Pawn
  *      -Knight
  *      -Bishop

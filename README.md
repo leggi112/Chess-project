@@ -1,6 +1,6 @@
 # CPP_SEMESTER_G00
 
-## Setup
+## Development Setup
 
 ```
 pip install pre-commit
