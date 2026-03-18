@@ -18,8 +18,10 @@ Board::Board() {
 bool Board::movePiece(Move move) {
     if (!isMoveValid(*this, move))
         return false;
+    // Put piece on target field
     grid[move.toRow][move.toCol] = grid[move.fromRow][move.fromCol];
     grid[move.fromRow][move.fromCol] = std::nullopt;
+    // Update piece attribute _move to true;
     grid[move.fromRow][move.fromCol]->moved();
     return true;
 }
@@ -28,6 +30,41 @@ std::string Board::toFEN() const {
     std::string _fen = "";
     for (int row = 0; row < 8; row++) {
         for (int col = 0; col < 8; col++) {
+            switch (grid[row][col]->_type) {
+            case PieceType::King:
+                if (grid[row][col]->_color == Color::White)
+                    _fen += "K";
+                if (grid[row][col]->_color == Color::Black)
+                    _fen += "k";
+            case PieceType::Queen:
+                if (grid[row][col]->_color == Color::White)
+                    _fen += "Q";
+                if (grid[row][col]->_color == Color::Black)
+                    _fen += "q";
+            case PieceType::Pawn:
+                if (grid[row][col]->_color == Color::White)
+                    _fen += "Q";
+                if (grid[row][col]->_color == Color::Black)
+                    _fen += "q";
+            case PieceType::Knight:
+                if (grid[row][col]->_color == Color::White)
+                    _fen += "N";
+                if (grid[row][col]->_color == Color::Black)
+                    _fen += "n";
+            case PieceType::Bishop:
+                if (grid[row][col]->_color == Color::White)
+                    _fen += "B";
+                if (grid[row][col]->_color == Color::Black)
+                    _fen += "b";
+            case PieceType::Rook:
+                if (grid[row][col]->_color == Color::White)
+                    _fen += "R";
+                if (grid[row][col]->_color == Color::Black)
+                    _fen += "r";
+            default:
+                _fen += "0";
+            }
         }
+        _fen += "/";
     }
 }

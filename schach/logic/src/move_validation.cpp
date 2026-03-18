@@ -7,10 +7,15 @@ bool isInbound(int toRow, int toCol) {
     return validRow == true && validCol == true;
 }
 
-bool isvalidKing(Move move) {
+bool isvalidKing(const Board &board, Move move) {
+    auto piece = board.at(move.fromRow, move.fromCol);
+    auto target = board.at(move.toRow, move.toCol);
     int rowDiff = abs(move.fromRow - move.toRow);
     int colDiff = abs(move.fromCol - move.toCol);
     bool moved = rowDiff != 0 || colDiff != 0;
+    // Check if target is enemy
+    if (target->_color == piece->_color)
+        return false;
     return rowDiff <= 1 && colDiff <= 1 && moved;
 }
 
@@ -22,13 +27,17 @@ bool isvalidPawn(const Board &board, Move move) {
     int rowDiff = move.toRow - move.fromRow;
     int colDiff = abs(move.fromCol - move.toCol);
     auto target = board.at(move.toRow, move.toCol);
+    // Check if no obsticles infront
     bool targetFree = !target.has_value();
     bool freeDouble = !board.at(move.fromRow + dir, move.toCol).has_value();
+    // Default move
     if (colDiff == 0 && rowDiff == dir && targetFree)
         return true;
+    // Special move, if pawn hasn't moved yet
     if (colDiff == 0 && rowDiff == 2 * dir && !piece->hasMoved() && targetFree && freeDouble)
         return true;
-    if (colDiff == 1 && rowDiff == dir && !targetFree)
+    // Special move, if attack on neighbour col and target is enemy
+    if (colDiff == 1 && rowDiff == dir && !targetFree && piece->_color != target->_color)
         return true;
     return false;
 }
