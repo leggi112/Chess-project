@@ -26,3 +26,31 @@ bool isInCheck(Board &board, Color color) {
     }
     return false;
 }
+
+bool iterateAll(Board &board, Color color) {
+    bool isValid = false;
+    for (int r = 0; r < 8; r++) {
+        for (int c = 0; c < 8; c++) {
+            for (int rp = 0; rp < 8; rp++) {
+                for (int cp = 0; cp < 8; cp++) {
+                    Move move = {r, c, rp, cp};
+                    auto piece = board.at(r, c);
+                    if (piece.has_value() && color == piece->_color) {
+                        isValid |= isMoveValid(board, move);
+                    }
+                }
+            }
+        }
+    }
+    return isValid;
+}
+
+bool isCheckmate(Board &board, Color color) {
+    return !iterateAll(board, color) && isInCheck(board, color);
+}
+
+bool isStalemate(Board &board, Color color) {
+    return !iterateAll(board, color) && !isInCheck(board, color);
+}
+
+GameState makeMove(Board &board, Move move, Color color) {}

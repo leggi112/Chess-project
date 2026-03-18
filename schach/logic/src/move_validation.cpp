@@ -1,4 +1,5 @@
 #include "move_validation.hpp"
+#include "game_logic.hpp"
 #include <optional>
 
 // En-passant and rochade yet to implement
@@ -166,18 +167,38 @@ bool isMoveValid(const Board &board, Move move) {
     auto piece = board.at(move.fromRow, move.fromCol);
     if (!piece.has_value())
         return false;
+    Board tempBoard = board;
     switch (piece->_type) {
-    case PieceType::King:
-        return isvalidKing(board, move);
-    case PieceType::Queen:
-        return isvalidQueen(board, move);
-    case PieceType::Pawn:
-        return isvalidPawn(board, move);
-    case PieceType::Knight:
-        return isvalidKnight(board, move);
-    case PieceType::Bishop:
-        return isvalidBishop(board, move);
-    case PieceType::Rook:
-        return isvalidRook(board, move);
+    // Create temporary boards to prevent a piece to checkmate it's own king
+    case PieceType::King: {
+        bool moveValid = isvalidKing(board, move);
+        tempBoard.movePiece(move);
+        return !isInCheck(tempBoard, piece->_color) && moveValid;
+    }
+    case PieceType::Queen: {
+        bool moveValid = isvalidQueen(board, move);
+        tempBoard.movePiece(move);
+        return !isInCheck(tempBoard, piece->_color) && moveValid;
+    }
+    case PieceType::Pawn: {
+        bool moveValid = isvalidPawn(board, move);
+        tempBoard.movePiece(move);
+        return !isInCheck(tempBoard, piece->_color) && moveValid;
+    }
+    case PieceType::Knight: {
+        bool moveValid = isvalidKnight(board, move);
+        tempBoard.movePiece(move);
+        return !isInCheck(tempBoard, piece->_color) && moveValid;
+    }
+    case PieceType::Bishop: {
+        bool moveValid = isvalidBishop(board, move);
+        tempBoard.movePiece(move);
+        return !isInCheck(tempBoard, piece->_color) && moveValid;
+    }
+    case PieceType::Rook: {
+        bool moveValid = isvalidRook(board, move);
+        tempBoard.movePiece(move);
+        return !isInCheck(tempBoard, piece->_color) && moveValid;
+    }
     }
 }

@@ -2,7 +2,7 @@
 
 ## Aufgabenverteilung
 
-Spiellogik:
+Spiellogik: Marco Benkler
 GUI:
 Netzwerk: Jonathan Kastlmeier
 
