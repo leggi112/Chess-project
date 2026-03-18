@@ -6,14 +6,8 @@
  *
  **/
 
-bool King::isValidMove() {}
+Piece::Piece(PieceType type, Color color) : _type(type), _color(color) {}
 
-bool Queen::isValidMove() {}
+bool Piece::hasMoved() { return _moved; }
 
-bool Rook::isValidMove() {}
-
-bool Bishop::isValidMove() {}
-
-bool Knight::isValidMove() {}
-
-bool Pawn::isValidMove() {}
+void Piece::moved() { _moved = true; }
