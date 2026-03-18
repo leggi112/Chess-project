@@ -1,5 +1,7 @@
 #include "game_logic.hpp"
 
+// Game is always over, if only 2 kings left
+
 std::pair<int, int> findKing(Board &board, Color color) {
     for (int r = 0; r < 8; r++) {
         for (int c = 0; c < 8; c++) {
@@ -28,6 +30,7 @@ bool isInCheck(Board &board, Color color) {
 }
 
 bool iterateAll(Board &board, Color color) {
+    // Iterate with all pieces over all fields to check if any movement is possible at all
     bool isValid = false;
     for (int r = 0; r < 8; r++) {
         for (int c = 0; c < 8; c++) {
@@ -46,11 +49,32 @@ bool iterateAll(Board &board, Color color) {
 }
 
 bool isCheckmate(Board &board, Color color) {
+    // Checkmate, if king is in check an no piece can move
     return !iterateAll(board, color) && isInCheck(board, color);
 }
 
 bool isStalemate(Board &board, Color color) {
+    // Stalemate, if no piece can move an king is not in check
     return !iterateAll(board, color) && !isInCheck(board, color);
 }
 
-GameState makeMove(Board &board, Move move, Color color) {}
+GameState makeMove(Board &board, Move move, Color color) {
+    // Can only move own pieces
+    auto piece = board.at(move.fromRow, move.fromCol);
+    if (!piece.has_value() || piece->_color != color)
+        return GameState::Failed;
+    // Check if move is valid
+    bool isValid = isMoveValid(board, move);
+    // If valid move
+    if (isValid)
+        board.movePiece(move);
+    else
+        return GameState::Failed;
+    if (isCheckmate(board, color))
+        return GameState::Checkmate;
+    if (isStalemate(board, color))
+        return GameState::Stalemate;
+    if (isInCheck(board, color))
+        return GameState::Check;
+    return GameState::Running;
+}

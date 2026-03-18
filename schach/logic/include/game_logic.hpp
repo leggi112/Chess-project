@@ -9,7 +9,13 @@
  *
  */
 
-enum class GameState { Running, Check, Checkmate, Stalemate }; ///< All possible states of the game
+enum class GameState {
+    Running,
+    Check,
+    Checkmate,
+    Stalemate,
+    Failed
+}; ///< All possible states of the game
 
 bool isInCheck(Board &board, Color color);               ///< Check if king is in check
 std::pair<int, int> findKing(Board &board, Color color); ///< Find the king on the board
