@@ -11,14 +11,14 @@ bool isInbound(int toRow, int toCol);
 
 bool isMoveValid(const Board &board, Move move);
 
-bool isvalidKing();
+bool isvalidKing(Move move);
 
-bool isvalidQueen();
+bool isvalidQueen(Move move);
 
-bool isvalidPawn();
+bool isvalidPawn(const Board &board, Move move);
 
-bool isvalidKnight();
+bool isvalidKnight(Move move);
 
-bool isvalidBishop();
+bool isvalidBishop(Move move);
 
-bool isvalidRook();
+bool isvalidRook(Move move);

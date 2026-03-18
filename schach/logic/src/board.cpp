@@ -20,6 +20,7 @@ bool Board::movePiece(Move move) {
         return false;
     grid[move.toRow][move.toCol] = grid[move.fromRow][move.fromCol];
     grid[move.fromRow][move.fromCol] = std::nullopt;
+    grid[move.fromRow][move.fromCol]->moved();
     return true;
 }
 
