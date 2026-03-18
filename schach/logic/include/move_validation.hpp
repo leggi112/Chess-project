@@ -8,7 +8,7 @@
  * @brief validate if planned move is possible
  */
 
-struct Move { ///< Merge all positions in one struct for modularity
+struct Move { ///< Merge all source and target positions in one struct for modularity
     int fromRow, fromCol;
     int toRow, toCol;
 };
