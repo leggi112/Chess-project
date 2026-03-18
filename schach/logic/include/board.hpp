@@ -5,13 +5,19 @@
 #include <array>
 #include <optional>
 
+/**
+ * @file board.hpp
+ *
+ * @brief Deklaration of the board class
+ */
+
 class Board {
   private:
     std::array<std::array<std::optional<Piece>, 8>, 8> grid;
 
   public:
-    Board();
-    bool movePiece(Move move);
-    const std::optional<Piece> &at(int row, int col) const;
-    std::string toFEN() const;
+    Board();                                                ///< Konstructor of the board instance
+    bool movePiece(Move move);                              ///< move a piece
+    const std::optional<Piece> &at(int row, int col) const; ///< access a position
+    std::string toFEN() const;                              ///< create fen to export to UI
 };

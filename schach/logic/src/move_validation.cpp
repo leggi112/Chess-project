@@ -1,6 +1,8 @@
 #include "move_validation.hpp"
 #include <optional>
 
+// En-passant and rochade yet to implement
+
 bool isInbound(int toRow, int toCol) {
     bool validRow = toRow < 8 && toRow >= 0;
     bool validCol = toCol < 8 && toCol >= 0;
