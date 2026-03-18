@@ -56,7 +56,32 @@ bool isvalidPawn(const Board &board, Move move) {
     return false;
 }
 
-bool isvalidKnight(const Board &board, Move move) {}
+bool isvalidKnight(const Board &board, Move move) {
+    auto piece = board.at(move.fromRow, move.fromCol);
+    // Target always important to check on color
+    auto target = board.at(move.toRow, move.toCol);
+    if (target.has_value() && target->_color == piece->_color)
+        return false;
+    int rowDiff = move.toRow - move.fromRow;
+    int colDiff = move.toCol - move.fromCol;
+    if (rowDiff == 2 && colDiff == 1)
+        return true;
+    else if (rowDiff == -1 && colDiff == 2)
+        return true;
+    else if (rowDiff == -2 && colDiff == -1)
+        return true;
+    else if (rowDiff == 1 && colDiff == -2)
+        return true;
+    else if (rowDiff == 2 && colDiff == -1)
+        return true;
+    else if (rowDiff == -2 && colDiff == 1)
+        return true;
+    else if (rowDiff == 1 && colDiff == 2)
+        return true;
+    else if (rowDiff == -1 && colDiff == -2)
+        return true;
+    return false;
+}
 
 bool isvalidBishop(const Board &board, Move move) {
     auto piece = board.at(move.fromRow, move.fromCol);
