@@ -43,9 +43,9 @@ std::string Board::toFEN() const {
                     _fen += "q";
             case PieceType::Pawn:
                 if (grid[row][col]->_color == Color::White)
-                    _fen += "Q";
+                    _fen += "P";
                 if (grid[row][col]->_color == Color::Black)
-                    _fen += "q";
+                    _fen += "p";
             case PieceType::Knight:
                 if (grid[row][col]->_color == Color::White)
                     _fen += "N";

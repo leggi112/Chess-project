@@ -14,22 +14,24 @@ bool isvalidKing(const Board &board, Move move) {
     int colDiff = abs(move.fromCol - move.toCol);
     bool moved = rowDiff != 0 || colDiff != 0;
     // Check if target is enemy
-    if (target->_color == piece->_color)
+    bool targetFree = !target.has_value();
+    bool isEnemy = !targetFree && piece->_color != target->_color;
+    if (!targetFree && !isEnemy)
         return false;
     return rowDiff <= 1 && colDiff <= 1 && moved;
 }
 
-bool isvalidQueen(Move move) {}
+bool isvalidQueen(const Board &board, Move move) {}
 
 bool isvalidPawn(const Board &board, Move move) {
     auto piece = board.at(move.fromRow, move.fromCol);
+    auto target = board.at(move.toRow, move.toCol);
     int dir = (piece->_color == Color::White) ? 1 : -1;
     int rowDiff = move.toRow - move.fromRow;
     int colDiff = abs(move.fromCol - move.toCol);
-    auto target = board.at(move.toRow, move.toCol);
     // Check if no obsticles infront
     bool targetFree = !target.has_value();
-    bool freeDouble = !board.at(move.fromRow + dir, move.toCol).has_value();
+    bool freeDouble = !board.at(move.fromRow + dir, move.fromCol).has_value();
     // Default move
     if (colDiff == 0 && rowDiff == dir && targetFree)
         return true;
@@ -37,16 +39,50 @@ bool isvalidPawn(const Board &board, Move move) {
     if (colDiff == 0 && rowDiff == 2 * dir && !piece->hasMoved() && targetFree && freeDouble)
         return true;
     // Special move, if attack on neighbour col and target is enemy
-    if (colDiff == 1 && rowDiff == dir && !targetFree && piece->_color != target->_color)
+    bool isEnemy = !targetFree && piece->_color != target->_color;
+    if (colDiff == 1 && rowDiff == dir && !targetFree && isEnemy)
         return true;
     return false;
 }
 
-bool isvalidKnight(Move move) {}
+bool isvalidKnight(const Board &board, Move move) {}
 
-bool isvalidBishop(Move move) {}
+bool isvalidBishop(const Board &board, Move move) {}
 
-bool isvalidRook(Move move) {}
+bool isvalidRook(const Board &board, Move move) {
+    // Get piece and target instances
+    auto piece = board.at(move.fromRow, move.fromCol);
+    auto target = board.at(move.toRow, move.toCol);
+    // Check if target is enemy
+    bool targetFree = !target.has_value();
+    bool isEnemy = !targetFree && piece->_color != target->_color;
+    int rowDiff = abs(move.toRow - move.fromRow);
+    int colDiff = abs(move.fromCol - move.toCol);
+    bool validDim = (rowDiff == 0 && colDiff != 0) || (rowDiff != 0 && colDiff == 0);
+    if (!validDim)
+        return false;
+    int dir;
+    if (rowDiff != 0) {
+        // move upwards is positiv
+        dir = (move.fromRow < move.toRow) ? 1 : -1;
+    }
+    // move right is positiv
+    else
+        dir = (move.fromCol < move.toCol) ? 1 : -1;
+    bool freePath = true;
+    if (rowDiff != 0) {
+        for (int row = move.fromRow + dir; row != move.toRow; row += dir) {
+            freePath &= !board.at(row, move.fromCol).has_value();
+        }
+    } else {
+        for (int col = move.fromCol + dir; col != move.toCol; col += dir) {
+            freePath &= !board.at(move.fromRow, col).has_value();
+        }
+    }
+    if ((isEnemy || targetFree) && freePath)
+        return true;
+    return false;
+}
 
 bool isMoveValid(const Board &board, Move move) {
     if (!isInbound(move.toRow, move.toCol))
@@ -56,16 +92,16 @@ bool isMoveValid(const Board &board, Move move) {
         return false;
     switch (piece->_type) {
     case PieceType::King:
-        return isvalidKing(move);
+        return isvalidKing(board, move);
     case PieceType::Queen:
-        return isvalidQueen(move);
+        return isvalidQueen(board, move);
     case PieceType::Pawn:
         return isvalidPawn(board, move);
     case PieceType::Knight:
-        return isvalidKnight(move);
+        return isvalidKnight(board, move);
     case PieceType::Bishop:
-        return isvalidBishop(move);
+        return isvalidBishop(board, move);
     case PieceType::Rook:
-        return isvalidRook(move);
+        return isvalidRook(board, move);
     }
 }
