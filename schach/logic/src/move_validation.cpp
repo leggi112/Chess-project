@@ -47,10 +47,44 @@ bool isvalidPawn(const Board &board, Move move) {
 
 bool isvalidKnight(const Board &board, Move move) {}
 
-bool isvalidBishop(const Board &board, Move move) {}
+bool isvalidBishop(const Board &board, Move move) {
+    auto piece = board.at(move.fromRow, move.fromCol);
+    auto target = board.at(move.toRow, move.toCol);
+    bool targetFree = !target.has_value();
+    bool isEnemy = !targetFree && piece->_color != target->_color;
+    int rowDiffabs = abs(move.toRow - move.fromRow);
+    int rowDiff = move.toRow - move.fromRow;
+    int colDiffabs = abs(move.fromCol - move.toCol);
+    int colDiff = move.toCol - move.fromCol;
+    int rowDir, colDir;
+    if (rowDiffabs != colDiffabs)
+        return false;
+    if (rowDiff > 0 && colDiff > 0) {
+        rowDir = 1;
+        colDir = 1;
+    } else if (rowDiff < 0 && colDiff > 0) {
+        rowDir = -1;
+        colDir = 1;
+    } else if (rowDiff > 0 && colDiff < 0) {
+        rowDir = 1;
+        colDir = -1;
+    } else if (rowDiff < 0 && colDiff < 0) {
+        rowDir = -1;
+        colDir = -1;
+    }
+    bool freePath = true;
+    for (int row = move.fromRow + rowDir, col = move.fromCol + colDir; row != move.toRow;
+         row += rowDir, col += colDir) {
+        freePath &= !board.at(row, col).has_value();
+    }
+    if (!targetFree || !isEnemy)
+        return false;
+    return freePath && (targetFree || isEnemy);
+}
 
 bool isvalidRook(const Board &board, Move move) {
-    // Get piece and target instances
+    // Misses  rochade validation til now
+    //  Get piece and target instances
     auto piece = board.at(move.fromRow, move.fromCol);
     auto target = board.at(move.toRow, move.toCol);
     // Check if target is enemy
@@ -58,8 +92,8 @@ bool isvalidRook(const Board &board, Move move) {
     bool isEnemy = !targetFree && piece->_color != target->_color;
     int rowDiff = abs(move.toRow - move.fromRow);
     int colDiff = abs(move.fromCol - move.toCol);
-    bool validDim = (rowDiff == 0 && colDiff != 0) || (rowDiff != 0 && colDiff == 0);
-    if (!validDim)
+    bool validDir = (rowDiff == 0 && colDiff != 0) || (rowDiff != 0 && colDiff == 0);
+    if (!validDir)
         return false;
     int dir;
     if (rowDiff != 0) {
