@@ -2,7 +2,7 @@
 #include "game_logic.hpp"
 #include <optional>
 
-// En-passant and rochade yet to implement
+// En-passant and rochade yet to implement.
 
 bool isInbound(int toRow, int toCol) {
     bool validRow = toRow < 8 && toRow >= 0;
