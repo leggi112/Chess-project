@@ -58,7 +58,9 @@ bool isvalidPawn(const Board &board, Move move) {
     return false;
 }
 
-bool isvalidKnight(const Board &board, Move move) {}
+bool isvalidKnight(const Board &board, Move move) {
+    return isvalidRook(board, move) || isvalidBishop(board, move);
+}
 
 bool isvalidBishop(const Board &board, Move move) {
     auto piece = board.at(move.fromRow, move.fromCol);
