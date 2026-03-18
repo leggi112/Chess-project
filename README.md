@@ -6,7 +6,7 @@ Spiellogik:
 GUI:
 Netzwerk: Jonathan Kastlmeier
 
-## Setup
+## Development Setup
 
 ```
 pip install pre-commit
