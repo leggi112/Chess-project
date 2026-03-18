@@ -23,7 +23,7 @@ bool isvalidKing(const Board &board, Move move) {
         for (int c = 0; c < 8; c++) {
             auto field = board.at(r, c);
             if (field.has_value() && field->_type == PieceType::King &&
-                field->_color != target->_color) {
+                field->_color != piece->_color) {
                 if (abs(move.toRow - r) <= 1 && abs(move.toCol - c) <= 1)
                     return false;
             }
@@ -33,8 +33,6 @@ bool isvalidKing(const Board &board, Move move) {
         return true;
     return false;
 }
-
-bool isvalidQueen(const Board &board, Move move) {}
 
 bool isvalidPawn(const Board &board, Move move) {
     auto piece = board.at(move.fromRow, move.fromCol);
@@ -58,9 +56,7 @@ bool isvalidPawn(const Board &board, Move move) {
     return false;
 }
 
-bool isvalidKnight(const Board &board, Move move) {
-    return isvalidRook(board, move) || isvalidBishop(board, move);
-}
+bool isvalidKnight(const Board &board, Move move) {}
 
 bool isvalidBishop(const Board &board, Move move) {
     auto piece = board.at(move.fromRow, move.fromCol);
@@ -92,9 +88,9 @@ bool isvalidBishop(const Board &board, Move move) {
          row += rowDir, col += colDir) {
         freePath &= !board.at(row, col).has_value();
     }
-    if (!targetFree || !isEnemy)
+    if (!targetFree && !isEnemy)
         return false;
-    return freePath && (targetFree || isEnemy);
+    return freePath;
 }
 
 bool isvalidRook(const Board &board, Move move) {
@@ -131,6 +127,10 @@ bool isvalidRook(const Board &board, Move move) {
     if ((isEnemy || targetFree) && freePath)
         return true;
     return false;
+}
+
+bool isvalidQueen(const Board &board, Move move) {
+    return isvalidRook(board, move) || isvalidBishop(board, move);
 }
 
 bool isMoveValid(const Board &board, Move move) {
