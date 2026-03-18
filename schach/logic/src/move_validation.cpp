@@ -18,7 +18,20 @@ bool isvalidKing(const Board &board, Move move) {
     bool isEnemy = !targetFree && piece->_color != target->_color;
     if (!targetFree && !isEnemy)
         return false;
-    return rowDiff <= 1 && colDiff <= 1 && moved;
+    // Check if target position is next to enemy king
+    for (int r = 0; r < 8; r++) {
+        for (int c = 0; c < 8; c++) {
+            auto field = board.at(r, c);
+            if (field.has_value() && field->_type == PieceType::King &&
+                field->_color != target->_color) {
+                if (abs(move.toRow - r) <= 1 && abs(move.toCol - c) <= 1)
+                    return false;
+            }
+        }
+    }
+    if (rowDiff <= 1 && colDiff <= 1 && moved)
+        return true;
+    return false;
 }
 
 bool isvalidQueen(const Board &board, Move move) {}
