@@ -15,14 +15,16 @@ Board::Board() {
     }
 }
 
+const std::optional<Piece> &Board::at(int row, int col) const { return grid[row][col]; }
+
 bool Board::movePiece(Move move) {
-    if (!isMoveValid(*this, move))
-        return false;
-    // Put piece on target field
+    // if (!isMoveValid(*this, move))
+    //     return false;
+    //  Put piece on target field
     grid[move.toRow][move.toCol] = grid[move.fromRow][move.fromCol];
     grid[move.fromRow][move.fromCol] = std::nullopt;
     // Update piece attribute _move to true;
-    grid[move.fromRow][move.fromCol]->moved();
+    grid[move.toRow][move.toCol]->moved();
     return true;
 }
 
@@ -67,4 +69,5 @@ std::string Board::toFEN() const {
         }
         _fen += "/";
     }
+    return _fen;
 }

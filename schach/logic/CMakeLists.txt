@@ -9,9 +9,10 @@ add_library(schach_lib
     src/board.cpp
     src/game_logic.cpp
     src/move_validation.cpp
+    ../shared/chess_types.cpp
 )
 
-target_link_directories(schach_lib PUBLIC src/)
+target_include_directories(schach_lib PUBLIC include/ ../shared/)
 
 add_executable(tests
     tests/test_board.cpp

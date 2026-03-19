@@ -1,7 +1,5 @@
 #pragma once
 
-#include "board.hpp"
-
 /**
  * @file move_validation.hpp
  *
@@ -13,9 +11,14 @@ struct Move { ///< Merge all source and target positions in one struct for modul
     int toRow, toCol;
 };
 
+class Board;
+
 bool isInbound(int toRow, int toCol); ///< Check if move is on the board
 
 bool isMoveValid(const Board &board, Move move); ///< Manage validation functions
+
+bool isMoveValidRaw(const Board &board,
+                    Move move); ///< Extra validation to prevent infinity loop => seg-fault
 
 bool isvalidKing(const Board &board, Move move); ///< Validate if king movement is possible
 

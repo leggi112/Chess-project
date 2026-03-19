@@ -1,4 +1,5 @@
 #include "game_logic.hpp"
+#include "board.hpp"
 
 // Game is always over, if only 2 kings left
 
@@ -21,7 +22,7 @@ bool isInCheck(Board &board, Color color) {
             auto piece = board.at(r, c);
             if (piece.has_value() &&
                 piece->_color != board.at(position.first, position.second)->_color) {
-                if (isMoveValid(board, move))
+                if (isMoveValidRaw(board, move))
                     return true;
             }
         }
@@ -39,7 +40,7 @@ bool iterateAll(Board &board, Color color) {
                     Move move = {r, c, rp, cp};
                     auto piece = board.at(r, c);
                     if (piece.has_value() && color == piece->_color) {
-                        isValid |= isMoveValid(board, move);
+                        isValid |= isMoveValidRaw(board, move);
                     }
                 }
             }
@@ -66,13 +67,14 @@ GameState makeMove(Board &board, Move move, Color color) {
     // Check if move is valid
     bool isValid = isMoveValid(board, move);
     // If valid move
+    Color enemyColor = (piece->_color == Color::White) ? Color::Black : Color::White;
     if (isValid)
         board.movePiece(move);
     else
         return GameState::Failed;
-    if (isCheckmate(board, color))
+    if (isCheckmate(board, enemyColor))
         return GameState::Checkmate;
-    if (isStalemate(board, color))
+    if (isStalemate(board, enemyColor))
         return GameState::Stalemate;
     if (isInCheck(board, color))
         return GameState::Check;

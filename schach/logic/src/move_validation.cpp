@@ -1,4 +1,5 @@
 #include "move_validation.hpp"
+#include "board.hpp"
 #include "game_logic.hpp"
 #include <optional>
 
@@ -44,18 +45,24 @@ bool isvalidKing(const Board &board, Move move) {
 bool isvalidPawn(const Board &board, Move move) {
     auto piece = board.at(move.fromRow, move.fromCol);
     auto target = board.at(move.toRow, move.toCol);
+    if (!piece.has_value())
+        return false;
     int dir = (piece->_color == Color::White) ? 1 : -1;
     int rowDiff = move.toRow - move.fromRow;
     int colDiff = abs(move.fromCol - move.toCol);
     // Check if no obsticles infront
     bool targetFree = !target.has_value();
-    bool freeDouble = !board.at(move.fromRow + dir, move.fromCol).has_value();
     // Default move
     if (colDiff == 0 && rowDiff == dir && targetFree)
         return true;
     // Special move, if pawn hasn't moved yet
-    if (colDiff == 0 && rowDiff == 2 * dir && !piece->hasMoved() && targetFree && freeDouble)
-        return true;
+    if (colDiff == 0 && rowDiff == 2 * dir && !piece->hasMoved() && targetFree) {
+        // Check if both are free only, when needed else can crash if pawn moves to the end of the
+        // board => double would be outside
+        bool freeDouble = !board.at(move.fromRow + dir, move.fromCol).has_value();
+        if (freeDouble)
+            return true;
+    }
     // Special move, if attack on neighbour column and target is enemy
     bool isEnemy = !targetFree && piece->_color != target->_color;
     if (colDiff == 1 && rowDiff == dir && !targetFree && isEnemy)
@@ -177,6 +184,9 @@ bool isvalidQueen(const Board &board, Move move) {
 }
 
 bool isMoveValid(const Board &board, Move move) {
+    // Must move, non move not possible
+    if (move.fromRow == move.toRow && move.fromCol == move.toCol)
+        return false;
     // Check if move is even on the board
     if (!isInbound(move.toRow, move.toCol))
         return false;
@@ -219,5 +229,40 @@ bool isMoveValid(const Board &board, Move move) {
         tempBoard.movePiece(move);
         return !isInCheck(tempBoard, piece->_color) && moveValid;
     }
+    default:
+        return false;
+    }
+}
+
+bool isMoveValidRaw(const Board &board, Move move) {
+    if (move.fromRow == move.toRow && move.fromCol == move.toCol)
+        return false;
+    // Check if move is even on the board
+    if (!isInbound(move.toRow, move.toCol))
+        return false;
+    auto piece = board.at(move.fromRow, move.fromCol);
+    if (!piece.has_value())
+        return false;
+    switch (piece->_type) {
+    case PieceType::King: {
+        return isvalidKing(board, move);
+    }
+    case PieceType::Queen: {
+        return isvalidQueen(board, move);
+    }
+    case PieceType::Pawn: {
+        return isvalidPawn(board, move);
+    }
+    case PieceType::Knight: {
+        return isvalidKnight(board, move);
+    }
+    case PieceType::Bishop: {
+        return isvalidBishop(board, move);
+    }
+    case PieceType::Rook: {
+        return isvalidRook(board, move);
+    }
+    default:
+        return false;
     }
 }
