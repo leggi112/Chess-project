@@ -2,7 +2,9 @@
 #include "move_validation.hpp"
 #include <gtest/gtest.h>
 
-// Pawn
+//======//
+// Pawn //
+//======//
 TEST(PawnTest, CanMoveOneForward) {
     Board board;
     // Move pawn from default board one field forward
@@ -71,7 +73,9 @@ TEST(PawnTest, CannotMoveForwardEnemyBlocks) {
     EXPECT_EQ(makeMove(board, move, Color::White), GameState::Failed);
 }
 
-// Rook
+//======//
+// Rook //
+//======//
 TEST(RookTest, CanMoveOneDimension) {
     Board board;
     // Move pawn infront away
@@ -131,3 +135,10 @@ TEST(RookTest, CantAttackOwnPiece) {
     Move move = {0, 0, 1, 0};
     EXPECT_EQ(makeMove(board, move, Color::White), GameState::Failed);
 }
+
+//========//
+// Bishop //
+//========//
+// Can only move diagonally
+// Cant jump over own or enemy piece
+// Cant defeat own piece but enemies
