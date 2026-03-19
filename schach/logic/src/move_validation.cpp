@@ -8,7 +8,7 @@
 bool isInbound(int toRow, int toCol) {
     bool validRow = toRow < 8 && toRow >= 0;
     bool validCol = toCol < 8 && toCol >= 0;
-    return validRow == true && validCol == true;
+    return validRow && validCol;
 }
 
 bool isvalidKing(const Board &board, Move move) {
@@ -234,6 +234,7 @@ bool isMoveValid(const Board &board, Move move) {
     }
 }
 
+// Need second validation function to prevent infinity loops => segfaults
 bool isMoveValidRaw(const Board &board, Move move) {
     if (move.fromRow == move.toRow && move.fromCol == move.toCol)
         return false;
