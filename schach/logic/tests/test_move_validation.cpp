@@ -139,6 +139,77 @@ TEST(RookTest, CantAttackOwnPiece) {
 //========//
 // Bishop //
 //========//
-// Can only move diagonally
-// Cant jump over own or enemy piece
+TEST(BishopTest, CanMoveDiagonally) {
+    Board board;
+    // Move pawn out of the way
+    Move move = {1, 3, 2, 3};
+    board.movePiece(move);
+    // Move bishop diagonally into the center of the board
+    move = {0, 2, 2, 4};
+    EXPECT_EQ(makeMove(board, move, Color::White), GameState::Running);
+    EXPECT_EQ(board.at(2, 4)->_type, PieceType::Bishop);
+}
+
+TEST(BishopTest, CantMoveStraigt) {
+    Board board;
+    // Move pawn out of the way
+    Move move = {1, 2, 2, 3};
+    board.movePiece(move);
+    // Move bishop straigt ahead
+    move = {0, 2, 2, 2};
+    EXPECT_EQ(makeMove(board, move, Color::White), GameState::Failed);
+}
+
+TEST(BishopTest, CantJumpOverPieces) {
+    Board board;
+    // Jump over pawn right infront
+    Move move = {0, 2, 2, 2};
+    EXPECT_EQ(makeMove(board, move, Color::White), GameState::Failed);
+    // Switch own to enemy pawn infront
+    move = {1, 2, 2, 3};
+    board.movePiece(move);
+    move = {6, 2, 1, 2};
+    board.movePiece(move);
+    // Jump over enemy pawn right infront
+    move = {0, 2, 2, 2};
+    EXPECT_EQ(makeMove(board, move, Color::White), GameState::Failed);
+}
+
 // Cant defeat own piece but enemies
+TEST(BishopTest, CanOnlyDefeatEnemy) {
+    Board board;
+    // Try defeating own pawn right infront diagonally
+    Move move = {0, 2, 1, 3};
+    EXPECT_EQ(makeMove(board, move, Color::White), GameState::Failed);
+    // Switch own to enemy pawn
+    move = {1, 3, 2, 3};
+    board.movePiece(move);
+    move = {6, 3, 1, 3};
+    board.movePiece(move);
+    // Defeat enemy pawn right infront diagonally
+    move = {0, 2, 1, 3};
+    EXPECT_EQ(makeMove(board, move, Color::White), GameState::Running);
+}
+
+TEST(BishopTest, CanMoveBackwards) {
+    Board board;
+    // Put Bishop infront of enemy line
+    Move move = {0, 2, 5, 2};
+    board.movePiece(move);
+    move = {5, 2, 2, 5};
+    EXPECT_EQ(makeMove(board, move, Color::White), GameState::Running);
+    EXPECT_EQ(board.at(2, 5)->_type, PieceType::Bishop);
+}
+
+//=======//
+// Queen //
+//=======//
+// Doesn't need any tests, is only merging of rook and bishop => Both tested already
+
+//======//
+// King //
+//======//
+
+//========//
+// Knight //
+//========//
