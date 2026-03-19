@@ -188,7 +188,7 @@ bool isMoveValid(const Board &board, Move move) {
     // Create temporary boards to prevent a piece to checkmate it's own king
     // => Simulate each move before and validate
     case PieceType::King: {
-        // Check if piece specific move is valid
+        // Check if piece-specific move is valid
         bool moveValid = isvalidKing(board, move);
         // Move the peace in the simulation first and check its validity
         tempBoard.movePiece(move);

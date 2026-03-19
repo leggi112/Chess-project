@@ -6,6 +6,9 @@ Spiellogik: Marco Benkler
 GUI:
 Netzwerk: Jonathan Kastlmeier
 
+## C++ compiler version
+Requires at least c++17, due to `optional` lib
+
 ## Development Setup
 
 ```
