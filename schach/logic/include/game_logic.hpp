@@ -29,7 +29,13 @@ bool iterateAll(const Board &board, Color color);
 class Game {
   public:
     Board board;
-    Color color = Color::White;           ///< Remember current player
     GameState state = GameState::Running; ///< Current gamestate
     void makeMove(Move move);             ///< Make a move
+    std::string toFEN() const;
+    int getCount() const;
+    Color getColor() const;
+
+  private:
+    Color color = Color::White; ///< Remember current player
+    int _count = 0;
 };

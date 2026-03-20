@@ -113,3 +113,81 @@ void Game::makeMove(Move move) {
     state = GameState::Running;
     return;
 }
+
+int Game::getCount() const { return _count; }
+
+Color Game::getColor() const { return color; }
+
+std::string Game::toFEN() const {
+    std::string _fen = "";
+    for (int row = 0; row < 8; row++) {
+        for (int col = 0; col < 8; col++) {
+            if (!board.at(row, col).has_value()) {
+                _fen += "0";
+                continue;
+            }
+            switch (board.at(row, col)->_type) {
+            case PieceType::King:
+                if (board.at(row, col)->_color == Color::White) {
+                    _fen += "K";
+                    break;
+                }
+                if (board.at(row, col)->_color == Color::Black) {
+                    _fen += "k";
+                    break;
+                }
+            case PieceType::Queen:
+                if (board.at(row, col)->_color == Color::White) {
+                    _fen += "Q";
+                    break;
+                }
+                if (board.at(row, col)->_color == Color::Black) {
+                    _fen += "q";
+                    break;
+                }
+            case PieceType::Pawn:
+                if (board.at(row, col)->_color == Color::White) {
+                    _fen += "P";
+                    break;
+                }
+                if (board.at(row, col)->_color == Color::Black) {
+                    _fen += "p";
+                    break;
+                }
+            case PieceType::Knight:
+                if (board.at(row, col)->_color == Color::White) {
+                    _fen += "N";
+                    break;
+                }
+                if (board.at(row, col)->_color == Color::Black) {
+                    _fen += "n";
+                    break;
+                }
+            case PieceType::Bishop:
+                if (board.at(row, col)->_color == Color::White) {
+                    _fen += "B";
+                    break;
+                }
+                if (board.at(row, col)->_color == Color::Black) {
+                    _fen += "b";
+                    break;
+                }
+            case PieceType::Rook:
+                if (board.at(row, col)->_color == Color::White) {
+                    _fen += "R";
+                    break;
+                }
+                if (board.at(row, col)->_color == Color::Black) {
+                    _fen += "r";
+                    break;
+                }
+            default:
+                _fen += "0";
+            }
+        }
+        if (row < 7)
+            _fen += "/";
+    }
+    _fen += (getColor() == Color::White) ? " w" : " b";
+    return _fen;
+}
