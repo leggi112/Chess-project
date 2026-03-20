@@ -20,5 +20,6 @@ class Board {
     bool movePiece(Move move);                              ///< move a piece
     void promotePawn(int row, int col, PieceType piece);    ///< Promote a pown if at the other side
     const std::optional<Piece> &at(int row, int col) const; ///< access a position
+    void clearField(int row, int col);                      ///< Clear a field after en-passant
     std::string toFEN() const;                              ///< create fen to export to UI
 };

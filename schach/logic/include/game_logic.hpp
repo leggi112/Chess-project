@@ -1,6 +1,7 @@
 #pragma once
 
 #include "board.hpp"
+#include "move_validation.hpp"
 #include <vector>
 
 /**
@@ -35,7 +36,9 @@ class Game {
     std::string toFEN() const; ///< Export entire board and additional information into a FEN string
     int getCount() const;
     Color getColor() const;
-    void confirmUpgrade(); ///< Called when pawn was upgraded to update color and state
+    void pawnUpgrade(int row, int col,
+                     PieceType piece); ///< Called when pawn was upgraded to update color and state
+    std::optional<Move> lastMove;
 
   private:
     Color color = Color::White; ///< Remember current player

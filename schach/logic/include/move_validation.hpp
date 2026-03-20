@@ -15,16 +15,19 @@ class Board;
 
 bool isInbound(int toRow, int toCol); ///< Check if move is on the board
 
-bool isMoveValid(const Board &board, Move move); ///< Manage validation functions
+bool isMoveValid(const Board &board, Move move,
+                 std::optional<Move> lastMove); ///< Manage validation functions
 
-bool isMoveValidRaw(const Board &board,
-                    Move move); ///< Extra validation to prevent infinity loop => seg-fault
+bool isMoveValidRaw(
+    const Board &board, Move move,
+    std::optional<Move> lastMove); ///< Extra validation to prevent infinity loop => seg-fault
 
 bool isvalidKing(const Board &board, Move move); ///< Validate if king movement is possible
 
 bool isvalidQueen(const Board &board, Move move); ///< Validate if queen movement is possible
 
-bool isvalidPawn(const Board &board, Move move); ///< Validate if pawn movement is possible
+bool isvalidPawn(const Board &board, Move move,
+                 std::optional<Move> lastMove); ///< Validate if pawn movement is possible
 
 bool isvalidKnight(const Board &board, Move move); ///< Validate if knight movement is possible
 

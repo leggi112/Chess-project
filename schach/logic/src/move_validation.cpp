@@ -97,7 +97,7 @@ bool isvalidKing(const Board &board, Move move) {
     return false;
 }
 
-bool isvalidPawn(const Board &board, Move move) {
+bool isvalidPawn(const Board &board, Move move, std::optional<Move> lastMove) {
     auto piece = board.at(move.fromRow, move.fromCol);
     auto target = board.at(move.toRow, move.toCol);
     if (!piece.has_value())
@@ -123,6 +123,32 @@ bool isvalidPawn(const Board &board, Move move) {
     if (colDiff == 1 && rowDiff == dir && !targetFree && isEnemy)
         return true;
     // En Passant validation
+    // One move has already been done
+    if (lastMove.has_value()) {
+        // Move was 2 rows
+        if (abs(lastMove.value().fromRow - lastMove.value().toRow) == 2) {
+            // Moved piece was pawn
+            if (board.at(lastMove.value().toRow, lastMove.value().toCol)->_type ==
+                PieceType::Pawn) {
+                // Pawns are on same height
+                if (move.fromRow == lastMove.value().toRow) {
+                    // Pawns are next to each other
+                    if (move.fromCol == lastMove.value().toCol - 1 ||
+                        move.fromCol == lastMove.value().toCol + 1) {
+                        // Pawn jumps on same column
+                        if (move.toCol == lastMove.value().toCol) {
+                            // Pawn jumps right behind enemy pawn
+                            int dir =
+                                (lastMove.value().toRow - lastMove.value().fromRow > 0) ? 1 : -1;
+                            if (move.toRow == lastMove.value().toRow - dir) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
     return false;
 }
 
@@ -239,7 +265,7 @@ bool isvalidQueen(const Board &board, Move move) {
     return isvalidRook(board, move) || isvalidBishop(board, move);
 }
 
-bool isMoveValid(const Board &board, Move move) {
+bool isMoveValid(const Board &board, Move move, std::optional<Move> lastMove) {
     // Must move, non move not possible
     if (move.fromRow == move.toRow && move.fromCol == move.toCol)
         return false;
@@ -266,7 +292,7 @@ bool isMoveValid(const Board &board, Move move) {
         return !isInCheck(tempBoard, piece->_color) && moveValid;
     }
     case PieceType::Pawn: {
-        bool moveValid = isvalidPawn(board, move);
+        bool moveValid = isvalidPawn(board, move, lastMove);
         tempBoard.movePiece(move);
         return !isInCheck(tempBoard, piece->_color) && moveValid;
     }
@@ -291,7 +317,7 @@ bool isMoveValid(const Board &board, Move move) {
 }
 
 // Need second validation function to prevent infinity loops => segfaults
-bool isMoveValidRaw(const Board &board, Move move) {
+bool isMoveValidRaw(const Board &board, Move move, std::optional<Move> lastMove) {
     if (move.fromRow == move.toRow && move.fromCol == move.toCol)
         return false;
     // Check if move is even on the board
@@ -308,7 +334,7 @@ bool isMoveValidRaw(const Board &board, Move move) {
         return isvalidQueen(board, move);
     }
     case PieceType::Pawn: {
-        return isvalidPawn(board, move);
+        return isvalidPawn(board, move, lastMove);
     }
     case PieceType::Knight: {
         return isvalidKnight(board, move);

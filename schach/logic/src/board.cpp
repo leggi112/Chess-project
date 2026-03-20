@@ -29,3 +29,5 @@ bool Board::movePiece(Move move) {
 }
 
 void Board::promotePawn(int row, int col, PieceType piece) { grid[row][col]->_type = piece; }
+
+void Board::clearField(int row, int col) { grid[row][col] = std::nullopt; }

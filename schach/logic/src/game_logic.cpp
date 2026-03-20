@@ -20,7 +20,7 @@ bool isInCheck(const Board &board, Color color) {
             auto piece = board.at(r, c);
             if (piece.has_value() &&
                 piece->_color != board.at(position.first, position.second)->_color) {
-                if (isMoveValidRaw(board, move))
+                if (isMoveValidRaw(board, move, std::nullopt))
                     return true;
             }
         }
@@ -38,7 +38,7 @@ bool iterateAll(const Board &board, Color color) {
                     Move move = {r, c, rp, cp};
                     auto piece = board.at(r, c);
                     if (piece.has_value() && color == piece->_color) {
-                        isValid |= isMoveValidRaw(board, move);
+                        isValid |= isMoveValidRaw(board, move, std::nullopt);
                     }
                 }
             }
@@ -79,10 +79,13 @@ void Game::makeMove(Move move) {
         return;
     }
     // Check if move is valid
-    bool isValid = isMoveValid(board, move);
+    bool isValid = isMoveValid(board, move, lastMove);
     // If valid move
     Color enemyColor = (piece->_color == Color::White) ? Color::Black : Color::White;
     if (isValid) {
+        // Update lastMove for en-passant checking
+        lastMove = move;
+        auto target = board.at(move.toRow, move.toCol);
         board.movePiece(move);
         auto specPiece = board.at(move.toRow, move.toCol);
         // Check if moved piece was king and move 2 tiles
@@ -98,11 +101,15 @@ void Game::makeMove(Move move) {
         }
         // Check if moved piece was pawn
         else if (specPiece->_type == PieceType::Pawn) {
-            // Check if pawn moved to last enemy line
+            // Check if pawn moved to last enemy line to upgrade
             int lastLine = (color == Color::White) ? 7 : 0;
             if (move.toRow == lastLine) {
                 state = GameState::Upgrade;
                 return;
+            }
+            // Check if it was en pessant
+            if (!target && abs(move.fromCol - move.toCol) == 1) {
+                board.clearField(lastMove.value().toRow, lastMove.value().toCol);
             }
         }
         color = (color == Color::White) ? Color::Black : Color::White;
@@ -122,11 +129,14 @@ void Game::makeMove(Move move) {
         state = GameState::Check;
         return;
     }
+    if (color == Color::White)
+        _count++;
     state = GameState::Running;
     return;
 }
 
-void Game::confirmUpgrade() {
+void Game::pawnUpgrade(int row, int col, PieceType piece) {
+    board.promotePawn(row, col, piece);
     color = (color == Color::Black) ? Color::White : Color::Black;
     state = GameState::Running;
 }
