@@ -189,5 +189,31 @@ std::string Game::toFEN() const {
             _fen += "/";
     }
     _fen += (getColor() == Color::White) ? " w" : " b";
+    switch (state) {
+    case GameState::Running: {
+        _fen += " r";
+        break;
+    }
+    case GameState::Check: {
+        _fen += " c";
+        break;
+    }
+    case GameState::Failed: {
+        _fen += " f";
+        break;
+    }
+    case GameState::Stalemate: {
+        _fen += " s";
+        break;
+    }
+    case GameState::Checkmate: {
+        _fen += " cm";
+        break;
+    }
+    case GameState::Upgrade: {
+        _fen += " u";
+        break;
+    }
+    }
     return _fen;
 }
