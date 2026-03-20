@@ -220,15 +220,91 @@ TEST(KingTest, CanMoveForwardAndBackwards) {
     EXPECT_EQ(game.state, GameState::Running);
 }
 
+TEST(KingTest, CanMoveDiagonally) {
+    Game game;
+    // Move King in free space
+    game.board.movePiece({0, 3, 3, 3});
+    // Move one forward diagonally
+    game.makeMove({3, 3, 4, 4});
+    EXPECT_EQ(game.state, GameState::Running);
+    // Dummy move
+    game.makeMove({6, 1, 5, 1});
+    // Move one backwards
+    game.makeMove({4, 4, 3, 5});
+    EXPECT_EQ(game.state, GameState::Running);
+}
+
 TEST(KingTest, CanRochadeLeft) {
     Game game;
     // Move Bishop away
     game.board.movePiece({0, 2, 2, 2});
     // Move knight away
     game.board.movePiece({0, 1, 2, 1});
+    // Move Queen away
+    game.board.movePiece({0, 3, 2, 4});
     // Do rochade
-    game.makeMove({0, 3, 0, 1});
+    game.makeMove({0, 4, 0, 2});
     EXPECT_EQ(game.state, GameState::Running);
+    EXPECT_EQ(game.board.at(0, 2)->_type, PieceType::King);
+    EXPECT_EQ(game.board.at(0, 3)->_type, PieceType::Rook);
+}
+
+TEST(KingTest, CanRochadeRight) {
+    Game game;
+    // Move Bishop away
+    game.board.movePiece({0, 5, 2, 5});
+    // Move knight away
+    game.board.movePiece({0, 6, 2, 6});
+    // Do rochade
+    game.makeMove({0, 4, 0, 6});
+    EXPECT_EQ(game.state, GameState::Running);
+    EXPECT_EQ(game.board.at(0, 6)->_type, PieceType::King);
+    EXPECT_EQ(game.board.at(0, 5)->_type, PieceType::Rook);
+}
+
+TEST(KingTest, CantBeatOwnPiece) {
+    Game game;
+    // Move in pawn infront
+    game.makeMove({0, 4, 1, 4});
+    EXPECT_EQ(game.state, GameState::Failed);
+}
+
+TEST(KingTest, CanBeatEnemy) {
+    Game game;
+    // Put pawn and king next to each other in the middel of the board
+    game.board.movePiece({0, 4, 3, 2});
+    game.board.movePiece({6, 1, 3, 1});
+    // Beat enemy pawn
+    game.makeMove({3, 2, 3, 1});
+    EXPECT_EQ(game.state, GameState::Running);
+}
+
+TEST(KingTest, CantWalkTwo) {
+    Game game;
+    // Place king infront of pawn row
+    game.board.movePiece({0, 4, 2, 4});
+    // Move king two field straight ahead
+    game.makeMove({2, 4, 4, 4});
+    EXPECT_EQ(game.state, GameState::Failed);
+}
+
+TEST(KingTest, CantWalkNextToEnemyKing) {
+    Game game;
+    // Place kings in one line, one filed space in between
+    game.board.movePiece({7, 4, 4, 4});
+    game.board.movePiece({0, 4, 2, 4});
+    game.makeMove({2, 4, 3, 4});
+    EXPECT_EQ(game.state, GameState::Failed);
+}
+TEST(KingTest, CantMoveInCheck) {
+    Game game;
+    // Move pawn infront of rook away
+    game.board.movePiece({6, 0, 5, 1});
+    // Move king next to rook col
+    game.board.movePiece({0, 4, 2, 1});
+    // Move king in rook column
+    game.makeMove({2, 1, 2, 0});
+    EXPECT_EQ(game.state, GameState::Failed);
 }
 
 //========//

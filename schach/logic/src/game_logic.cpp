@@ -77,10 +77,10 @@ void Game::makeMove(Move move) {
         if (specPiece->_type == PieceType::King && (abs(move.toCol - move.fromCol) == 2)) {
             int dir = (move.toCol - move.fromCol > 0) ? 1 : -1;
             if (dir == 1) {
-                Move rookMove = {move.fromRow, 7, move.fromRow, 4};
+                Move rookMove = {move.fromRow, 7, move.fromRow, 5};
                 board.movePiece(rookMove);
             } else {
-                Move rookMove = {move.fromRow, 0, move.fromRow, 2};
+                Move rookMove = {move.fromRow, 0, move.fromRow, 3};
                 board.movePiece(rookMove);
             }
         }
