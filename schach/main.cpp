@@ -17,6 +17,8 @@ int main(int argc, char *argv[]) {
 
     QObject::connect(&w, &Widget::disconnect, &network, &Network::disconnect);
 
+    QObject::connect(&network, &Network::toGui, &w, &Widget::fromNetwork);
+
     w.show();
     return a.exec();
 }
