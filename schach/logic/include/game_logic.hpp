@@ -22,6 +22,7 @@ enum class GameState {
 bool isInCheck(const Board &board, Color color);               ///< Check if king is in check
 std::pair<int, int> findKing(const Board &board, Color color); ///< Find the king on the board
 
+int countPieces(const Board &board);               /// <Count all pieces on the board
 bool isCheckmate(const Board &board, Color color); ///< Check if game is won/lost
 bool isStalemate(const Board &board, Color color); ///< Check if game is a tie
 bool iterateAll(const Board &board, Color color);
@@ -31,9 +32,10 @@ class Game {
     Board board;
     GameState state = GameState::Running; ///< Current gamestate
     void makeMove(Move move);             ///< Make a move
-    std::string toFEN() const;
+    std::string toFEN() const; ///< Export entire board and additional information into a FEN string
     int getCount() const;
     Color getColor() const;
+    void confirmUpgrade(); ///< Called when pawn was upgraded to update color and state
 
   private:
     Color color = Color::White; ///< Remember current player

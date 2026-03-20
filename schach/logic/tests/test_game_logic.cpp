@@ -54,3 +54,8 @@ TEST(IsInCheck, Check) {
     game.board.movePiece({6, 0, 5, 2});
     EXPECT_EQ(isInCheck(game.board, Color::White), true);
 }
+
+TEST(CountPieces, count) {
+    Game game;
+    EXPECT_EQ(countPieces(game.board), 32);
+}

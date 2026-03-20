@@ -18,6 +18,7 @@ class Board {
   public:
     Board();                                                ///< Konstructor of the board instance
     bool movePiece(Move move);                              ///< move a piece
+    void promotePawn(int row, int col, PieceType piece);    ///< Promote a pown if at the other side
     const std::optional<Piece> &at(int row, int col) const; ///< access a position
     std::string toFEN() const;                              ///< create fen to export to UI
 };

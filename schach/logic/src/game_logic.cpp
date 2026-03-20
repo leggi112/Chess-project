@@ -1,8 +1,6 @@
 #include "game_logic.hpp"
 #include "board.hpp"
 
-// Game is always over, if only 2 kings left
-
 std::pair<int, int> findKing(const Board &board, Color color) {
     for (int r = 0; r < 8; r++) {
         for (int c = 0; c < 8; c++) {
@@ -54,7 +52,21 @@ bool isCheckmate(const Board &board, Color color) {
     return !iterateAll(board, color) && isInCheck(board, color);
 }
 
+int countPieces(const Board &board) {
+    int count = 0;
+    for (int r = 0; r < 8; r++) {
+        for (int c = 0; c < 8; c++) {
+            if (board.at(r, c).has_value())
+                count++;
+        }
+    }
+    return count;
+}
+
 bool isStalemate(const Board &board, Color color) {
+    // Check if only the two kings remain
+    if (countPieces(board) == 2)
+        return true;
     // Stalemate, if no piece can move an king is not in check
     return !iterateAll(board, color) && !isInCheck(board, color);
 }
@@ -112,6 +124,11 @@ void Game::makeMove(Move move) {
     }
     state = GameState::Running;
     return;
+}
+
+void Game::confirmUpgrade() {
+    color = (color == Color::Black) ? Color::White : Color::Black;
+    state = GameState::Running;
 }
 
 int Game::getCount() const { return _count; }

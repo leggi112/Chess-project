@@ -27,3 +27,5 @@ bool Board::movePiece(Move move) {
     grid[move.toRow][move.toCol]->moved();
     return true;
 }
+
+void Board::promotePawn(int row, int col, PieceType piece) { grid[row][col]->_type = piece; }
