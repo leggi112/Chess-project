@@ -22,7 +22,7 @@ void Network::startServer(QString port) {
         return;
     }
     _role = Behaviour::Server;
-    startServer(valPort);
+    runServer(valPort);
     emit toGui(1, "Server listening on port " + port, true);
 
     connect(_server, &QTcpServer::newConnection, this, &Network::onConnection);
@@ -164,6 +164,6 @@ bool Network::validateMessage(QByteArray message) const {
     return true;
 }
 
-bool Network::startServer(qint16 port) { return _server->listen(QHostAddress::Any, port); }
+bool Network::runServer(qint16 port) { return _server->listen(QHostAddress::Any, port); }
 
 void Network::connectTo(QString ip, qint16 port) { _socket->connectToHost(ip, port); }

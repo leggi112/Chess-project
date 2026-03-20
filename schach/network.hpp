@@ -37,7 +37,7 @@ class Network : public QObject {
     Behaviour _role;
 
     bool validateMessage(QByteArray message) const;
-    bool startServer(qint16 port);
+    bool runServer(qint16 port);
     void connectTo(QString ip, qint16 port);
 };
 #endif
