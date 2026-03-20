@@ -26,4 +26,10 @@ bool isCheckmate(const Board &board, Color color); ///< Check if game is won/los
 bool isStalemate(const Board &board, Color color); ///< Check if game is a tie
 bool iterateAll(const Board &board, Color color);
 
-GameState makeMove(Board &board, Move move, Color color); ///< Make a move
+class Game {
+  public:
+    Board board;
+    Color color = Color::White;           ///< Remember current player
+    GameState state = GameState::Running; ///< Current gamestate
+    void makeMove(Move move);             ///< Make a move
+};

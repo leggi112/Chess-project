@@ -59,11 +59,13 @@ bool isStalemate(const Board &board, Color color) {
     return !iterateAll(board, color) && !isInCheck(board, color);
 }
 
-GameState makeMove(Board &board, Move move, Color color) {
+void Game::makeMove(Move move) {
     // Can only move own pieces
     auto piece = board.at(move.fromRow, move.fromCol);
-    if (!piece.has_value() || piece->_color != color)
-        return GameState::Failed;
+    if (!piece.has_value() || piece->_color != color) {
+        state = GameState::Failed;
+        return;
+    }
     // Check if move is valid
     bool isValid = isMoveValid(board, move);
     // If valid move
@@ -87,16 +89,27 @@ GameState makeMove(Board &board, Move move, Color color) {
             // Check if pawn moved to last enemy line
             int lastLine = (color == Color::White) ? 7 : 0;
             if (move.toRow == lastLine) {
-                return GameState::Upgrade;
+                state = GameState::Upgrade;
+                return;
             }
         }
-    } else
-        return GameState::Failed;
-    if (isCheckmate(board, enemyColor))
-        return GameState::Checkmate;
-    if (isStalemate(board, enemyColor))
-        return GameState::Stalemate;
-    if (isInCheck(board, color))
-        return GameState::Check;
-    return GameState::Running;
+        color = (color == Color::White) ? Color::Black : Color::White;
+    } else {
+        state = GameState::Failed;
+        return;
+    }
+    if (isCheckmate(board, enemyColor)) {
+        state = GameState::Checkmate;
+        return;
+    }
+    if (isStalemate(board, enemyColor)) {
+        state = GameState::Stalemate;
+        return;
+    }
+    if (isInCheck(board, enemyColor)) {
+        state = GameState::Check;
+        return;
+    }
+    state = GameState::Running;
+    return;
 }
