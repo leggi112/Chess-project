@@ -20,12 +20,12 @@ class Widget : public QWidget {
     ~Widget();
 
   signals:
-    void startServer(QString port);
-    void startClient(QString ip, QString port);
+    void startServer(QString &port);
+    void startClient(QString &ip, QString &port);
     void disconnect();
 
   public slots:
-    void fromNetwork(qint8 type, QString message, bool positve);
+    void fromNetwork(qint8 &type, QString &message, bool &positve); //type = 1: connect, 2 disconnect, positive =true good, positive = false, smth unexpected
 
   private slots:
 
@@ -71,5 +71,8 @@ class Widget : public QWidget {
     qint8 _playerType;
     QString _ip;
     QString _port;
+    QString _networkMsg;
+    qint8 _connectionType;
+    //bool _positive;
 };
 #endif // WIDGET_HPP
