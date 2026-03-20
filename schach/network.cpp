@@ -19,19 +19,15 @@ void Network::startServer(QString port) {
     qint16 valPort = port.toUShort(&portValid);
     if (!portValid) {
         emit toGui(1, "Invalid port!", false);
+        qDebug() << port + " is invalid port!";
         return;
     }
     _role = Behaviour::Server;
     runServer(valPort);
     emit toGui(1, "Server listening on port " + port, true);
+    qDebug() << "Server listening on port " + port;
 
     connect(_server, &QTcpServer::newConnection, this, &Network::onConnection);
-
-    connect(_socket, &QTcpSocket::readyRead, this, &Network::receive);
-
-    connect(_socket, &QTcpSocket::disconnected, this, &Network::onDisconnection);
-
-    connect(_socket, &QTcpSocket::errorOccurred, this, &Network::socketError);
 }
 
 void Network::startClient(QString ip, QString port) {
@@ -39,12 +35,15 @@ void Network::startClient(QString ip, QString port) {
     qint16 valPort = port.toUShort(&portValid);
     if (!portValid) {
         emit toGui(1, "Invalid port!", false);
+        qDebug() << port + " is invalid port!";
         return;
     }
+    qDebug() << "Connecting to " + ip + ":" + port;
     _role = Behaviour::Client;
     _socket = new QTcpSocket();
 
     connect(_socket, &QTcpSocket::errorOccurred, this, &Network::socketError);
+    qDebug() << "Connection established";
 
     emit toGui(2, "Trying to connect to " + ip + ":" + port, true);
     connectTo(ip, valPort);
@@ -64,6 +63,7 @@ void Network::startClient(QString ip, QString port) {
 void Network::disconnect() {
     if (!_socket) {
         emit toGui(2, "No active connection", false);
+        qDebug() << "No active connection";
         return;
     }
     _socket->disconnectFromHost();
@@ -71,9 +71,11 @@ void Network::disconnect() {
 
     if (_role == Behaviour::Server) {
         emit toGui(2, "Client disconnected", true);
+        qDebug() << "Client disconnected";
     } else {
 
         emit toGui(2, "Disconnected from server", true);
+        qDebug() << "Disconnected from server";
     }
 }
 
@@ -106,6 +108,8 @@ void Network::onConnection() {
         connect(_socket, &QTcpSocket::readyRead, this, &Network::receive);
 
         connect(_socket, &QTcpSocket::disconnected, this, &Network::onDisconnection);
+
+        connect(_socket, &QTcpSocket::errorOccurred, this, &Network::socketError);
 
         emit toGui(1, "New connection from " + _socket->peerAddress().toString(), true);
     }
