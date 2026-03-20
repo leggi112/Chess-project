@@ -15,7 +15,8 @@ enum class GameState {
     Check,
     Checkmate,
     Stalemate,
-    Failed
+    Failed,
+    Upgrade
 }; ///< All possible states of the game
 
 bool isInCheck(const Board &board, Color color);               ///< Check if king is in check

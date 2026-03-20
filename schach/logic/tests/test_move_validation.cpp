@@ -210,6 +210,19 @@ TEST(BishopTest, CanMoveBackwards) {
 // King //
 //======//
 
+TEST(KingTest, CanRochadeLeft) {
+    Board board;
+    // Move Bishop away
+    Move move = {0, 2, 2, 2};
+    board.movePiece(move);
+    // Move knight away
+    move = {0, 1, 2, 1};
+    board.movePiece(move);
+    // Do rochade
+    move = {0, 3, 0, 1};
+    EXPECT_EQ(makeMove(board, move, Color::White), GameState::Running);
+}
+
 //========//
 // Knight //
 //========//

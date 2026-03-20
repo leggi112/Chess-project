@@ -68,9 +68,29 @@ GameState makeMove(Board &board, Move move, Color color) {
     bool isValid = isMoveValid(board, move);
     // If valid move
     Color enemyColor = (piece->_color == Color::White) ? Color::Black : Color::White;
-    if (isValid)
+    if (isValid) {
         board.movePiece(move);
-    else
+        auto specPiece = board.at(move.toRow, move.toCol);
+        // Check if moved piece was king and move 2 tiles
+        if (specPiece->_type == PieceType::King && (abs(move.toCol - move.fromCol) == 2)) {
+            int dir = (move.toCol - move.fromCol > 0) ? 1 : -1;
+            if (dir == 1) {
+                Move rookMove = {move.fromRow, 7, move.fromRow, 4};
+                board.movePiece(rookMove);
+            } else {
+                Move rookMove = {move.fromRow, 0, move.fromRow, 2};
+                board.movePiece(rookMove);
+            }
+        }
+        // Check if moved piece was pawn
+        else if (specPiece->_type == PieceType::Pawn) {
+            // Check if pawn moved to last enemy line
+            int lastLine = (color == Color::White) ? 7 : 0;
+            if (move.toRow == lastLine) {
+                return GameState::Upgrade;
+            }
+        }
+    } else
         return GameState::Failed;
     if (isCheckmate(board, enemyColor))
         return GameState::Checkmate;
