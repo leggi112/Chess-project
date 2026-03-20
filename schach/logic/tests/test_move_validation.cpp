@@ -310,3 +310,27 @@ TEST(KingTest, CantMoveInCheck) {
 //========//
 // Knight //
 //========//
+TEST(KnightTest, CanMoveIntended) {
+    Game game;
+    game.makeMove({0, 1, 2, 2});
+    EXPECT_EQ(game.state, GameState::Running);
+}
+
+TEST(KnightTest, CantMoveUnintended) {
+    Game game;
+    game.makeMove({0, 1, 2, 1});
+    EXPECT_EQ(game.state, GameState::Failed);
+}
+
+TEST(KnightTest, CantBeatOwnPieces) {
+    Game game;
+    game.makeMove({0, 1, 1, 3});
+    EXPECT_EQ(game.state, GameState::Failed);
+}
+
+TEST(KnightTest, CanBeatEnemy) {
+    Game game;
+    game.board.movePiece({0, 1, 4, 1});
+    game.makeMove({4, 1, 6, 0});
+    EXPECT_EQ(game.state, GameState::Running);
+}
