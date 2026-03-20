@@ -4,23 +4,19 @@
  *  @file chess_types.hpp
  *  @brief Deklaration of all chess piece types.
  *
- *  Deklaration is split into base class and inherited classe.
- *  The derived classes represent the concrete chess types
- *      -Pawn
- *      -Knight
- *      -Bishop
- *      -Rook
- *      -Queen
- *      -King
- *
  **/
 
-enum class Color { white, black };
+enum class PieceType { King, Queen, Pawn, Knight, Bishop, Rook };
+enum class Color { White, Black };
 
 class Piece {
-public:
-  virtual bool isValidMove();
+  public:
+    Piece(PieceType type, Color color);
+    PieceType _type;
+    Color _color;
+    bool hasMoved();
+    void moved();
 
-private:
-  bool _color;
+  private:
+    bool _moved = false;
 };

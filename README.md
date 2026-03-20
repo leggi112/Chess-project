@@ -2,11 +2,14 @@
 
 ## Aufgabenverteilung
 
-Spiellogik:
+Spiellogik: Marco Benkler
 GUI:
 Netzwerk: Jonathan Kastlmeier
 
-## Setup
+## C++ compiler version
+Requires at least c++17, due to `optional` lib
+
+## Development Setup
 
 ```
 pip install pre-commit

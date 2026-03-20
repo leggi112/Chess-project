@@ -1,0 +1,82 @@
+#include "game_logic.hpp"
+#include "board.hpp"
+
+// Game is always over, if only 2 kings left
+
+std::pair<int, int> findKing(Board &board, Color color) {
+    for (int r = 0; r < 8; r++) {
+        for (int c = 0; c < 8; c++) {
+            auto target = board.at(r, c);
+            if (target.has_value() && target->_type == PieceType::King && target->_color == color)
+                return std::pair<int, int>(r, c);
+        }
+    }
+    return std::pair<int, int>(-1, -1); // Should never occure
+}
+
+bool isInCheck(Board &board, Color color) {
+    std::pair<int, int> position = findKing(board, color);
+    for (int r = 0; r < 8; r++) {
+        for (int c = 0; c < 8; c++) {
+            Move move = {r, c, position.first, position.second};
+            auto piece = board.at(r, c);
+            if (piece.has_value() &&
+                piece->_color != board.at(position.first, position.second)->_color) {
+                if (isMoveValidRaw(board, move))
+                    return true;
+            }
+        }
+    }
+    return false;
+}
+
+bool iterateAll(Board &board, Color color) {
+    // Iterate with all pieces over all fields to check if any movement is possible at all
+    bool isValid = false;
+    for (int r = 0; r < 8; r++) {
+        for (int c = 0; c < 8; c++) {
+            for (int rp = 0; rp < 8; rp++) {
+                for (int cp = 0; cp < 8; cp++) {
+                    Move move = {r, c, rp, cp};
+                    auto piece = board.at(r, c);
+                    if (piece.has_value() && color == piece->_color) {
+                        isValid |= isMoveValidRaw(board, move);
+                    }
+                }
+            }
+        }
+    }
+    return isValid;
+}
+
+bool isCheckmate(Board &board, Color color) {
+    // Checkmate, if king is in check an no piece can move
+    return !iterateAll(board, color) && isInCheck(board, color);
+}
+
+bool isStalemate(Board &board, Color color) {
+    // Stalemate, if no piece can move an king is not in check
+    return !iterateAll(board, color) && !isInCheck(board, color);
+}
+
+GameState makeMove(Board &board, Move move, Color color) {
+    // Can only move own pieces
+    auto piece = board.at(move.fromRow, move.fromCol);
+    if (!piece.has_value() || piece->_color != color)
+        return GameState::Failed;
+    // Check if move is valid
+    bool isValid = isMoveValid(board, move);
+    // If valid move
+    Color enemyColor = (piece->_color == Color::White) ? Color::Black : Color::White;
+    if (isValid)
+        board.movePiece(move);
+    else
+        return GameState::Failed;
+    if (isCheckmate(board, enemyColor))
+        return GameState::Checkmate;
+    if (isStalemate(board, enemyColor))
+        return GameState::Stalemate;
+    if (isInCheck(board, color))
+        return GameState::Check;
+    return GameState::Running;
+}
