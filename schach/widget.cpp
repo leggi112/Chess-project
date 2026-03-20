@@ -1,6 +1,5 @@
 #include "widget.hpp"
 #include "ui_widget.h"
-#include "network.hpp"
 #include <QMessageBox>
 #include <QPushButton>
 #include <QGraphicsScene>
@@ -33,7 +32,7 @@ Widget::Widget(QWidget *parent) : QWidget(parent), ui(new Ui::Widget), _clickCon
 
 Widget::~Widget() { delete ui; }
 
-void Widget::fromNetwork(qint8 &type, QString &message, bool &positve){
+void Widget::fromNetwork(qint8 &type, QString &message, bool &positive){
     _connectionType = type;
     _networkMsg = message;
     _sucessConnect = positive;
@@ -187,10 +186,10 @@ void Widget::on_connectButton_clicked()
 
     if (_playerType == 1 ) {
         //Network::serverconnect(port);
-        emit serverStart(_port);
+        emit startServer(_port);
     } else if (_playerType == 2 ){
         //Network::clientCOnnect(ip,port);
-        emit clientStart(_ip,_port);
+        emit startClient(_ip,_port);
     } else {
         ui->statusDisplay->append("Pls identify yourself!");
         qDebug() << "Pls identify yourself!";
