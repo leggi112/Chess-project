@@ -1,6 +1,7 @@
 #pragma once
 
 #include "board.hpp"
+#include <vector>
 
 /**
  * @file game_logic.hpp
@@ -17,10 +18,11 @@ enum class GameState {
     Failed
 }; ///< All possible states of the game
 
-bool isInCheck(Board &board, Color color);               ///< Check if king is in check
-std::pair<int, int> findKing(Board &board, Color color); ///< Find the king on the board
+bool isInCheck(const Board &board, Color color);               ///< Check if king is in check
+std::pair<int, int> findKing(const Board &board, Color color); ///< Find the king on the board
 
-bool isCheckmate(Board &board, Color color); ///< Check if game is won/lost
-bool isStalemate(Board &board, Color color); ///< Check if game is a tie
+bool isCheckmate(const Board &board, Color color); ///< Check if game is won/lost
+bool isStalemate(const Board &board, Color color); ///< Check if game is a tie
+bool iterateAll(const Board &board, Color color);
 
 GameState makeMove(Board &board, Move move, Color color); ///< Make a move

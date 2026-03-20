@@ -3,7 +3,7 @@
 
 // Game is always over, if only 2 kings left
 
-std::pair<int, int> findKing(Board &board, Color color) {
+std::pair<int, int> findKing(const Board &board, Color color) {
     for (int r = 0; r < 8; r++) {
         for (int c = 0; c < 8; c++) {
             auto target = board.at(r, c);
@@ -14,7 +14,7 @@ std::pair<int, int> findKing(Board &board, Color color) {
     return std::pair<int, int>(-1, -1); // Should never occure
 }
 
-bool isInCheck(Board &board, Color color) {
+bool isInCheck(const Board &board, Color color) {
     std::pair<int, int> position = findKing(board, color);
     for (int r = 0; r < 8; r++) {
         for (int c = 0; c < 8; c++) {
@@ -30,7 +30,7 @@ bool isInCheck(Board &board, Color color) {
     return false;
 }
 
-bool iterateAll(Board &board, Color color) {
+bool iterateAll(const Board &board, Color color) {
     // Iterate with all pieces over all fields to check if any movement is possible at all
     bool isValid = false;
     for (int r = 0; r < 8; r++) {
@@ -49,12 +49,12 @@ bool iterateAll(Board &board, Color color) {
     return isValid;
 }
 
-bool isCheckmate(Board &board, Color color) {
+bool isCheckmate(const Board &board, Color color) {
     // Checkmate, if king is in check an no piece can move
     return !iterateAll(board, color) && isInCheck(board, color);
 }
 
-bool isStalemate(Board &board, Color color) {
+bool isStalemate(const Board &board, Color color) {
     // Stalemate, if no piece can move an king is not in check
     return !iterateAll(board, color) && !isInCheck(board, color);
 }

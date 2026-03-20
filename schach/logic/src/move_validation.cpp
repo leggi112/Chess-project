@@ -16,11 +16,11 @@ bool isvalidKing(const Board &board, Move move) {
     auto target = board.at(move.toRow, move.toCol);
     int rowDiff = abs(move.fromRow - move.toRow);
     int colDiff = abs(move.fromCol - move.toCol);
-    bool moved = rowDiff != 0 || colDiff != 0;
     // Check if target is enemy
     bool targetFree = !target.has_value();
     bool isEnemy = !targetFree && piece->_color != target->_color;
-    if (!targetFree && !isEnemy)
+    bool singleStep = rowDiff <= 1 && colDiff <= 1;
+    if (!targetFree && !isEnemy && singleStep)
         return false;
     // Check if target position is next to enemy king
     // Find enemy king an check if target is next to him
@@ -37,8 +37,63 @@ bool isvalidKing(const Board &board, Move move) {
         }
     }
     // target field is next to kings position
-    if (rowDiff <= 1 && colDiff <= 1 && moved)
+    if (singleStep)
         return true;
+
+    // Rochade validation
+    int dir = (move.toCol - move.fromCol > 0) ? 1 : -1;
+    // Check if rook is tried
+    if (rowDiff != 0 || colDiff != 2)
+        return false;
+    // King not moved yet
+    if (piece->hasMoved())
+        return false;
+
+    // King is not in check
+    Color color_ = piece->_color;
+    if (isInCheck(board, color_))
+        return false;
+    // Rook not moved yet
+    // Rook on the right
+    if (dir == 1) {
+        // Check if rook exists there
+        auto rook = board.at(move.fromRow, 7);
+        if (!rook.has_value() || rook->hasMoved())
+            return false;
+        // Check if all fields between are empty
+        for (int col = move.fromCol + 1; col < 7; col++) {
+            if (board.at(move.fromRow, col).has_value())
+                return false;
+            // Check if king is in check on any field
+        }
+        for (int col = move.fromCol + 1; col < 8; col++) {
+            Board tempBoard = board;
+            Move tempMove = {move.fromRow, move.fromCol + 1, move.fromRow, col};
+            tempBoard.movePiece(tempMove);
+            if (isInCheck(tempBoard, color_))
+                return false;
+        }
+        return true;
+    } else { // Rook on the left
+        auto rook = board.at(move.fromRow, 0);
+        if (!rook.has_value() || rook->hasMoved())
+            return false;
+        // Check if all fields between are empty
+        for (int col = move.fromCol - 1; col > 0; col--) {
+            if (board.at(move.fromRow, col).has_value())
+                return false;
+        }
+        // Check if king is in check on any field
+        for (int col = move.fromCol - 1; col >= 0; col--) {
+            Board tempBoard = board;
+            Move tempMove = {move.fromRow, move.fromCol - 1, move.fromRow, col};
+            tempBoard.movePiece(tempMove);
+            if (isInCheck(tempBoard, color_))
+                return false;
+        }
+        return true;
+    }
+
     return false;
 }
 
@@ -67,6 +122,7 @@ bool isvalidPawn(const Board &board, Move move) {
     bool isEnemy = !targetFree && piece->_color != target->_color;
     if (colDiff == 1 && rowDiff == dir && !targetFree && isEnemy)
         return true;
+    // En Passant validation
     return false;
 }
 
