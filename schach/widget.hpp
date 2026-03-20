@@ -25,7 +25,7 @@ class Widget : public QWidget {
     void disconnect();
 
   public slots:
-    void fromNetwork(qint8 &type, QString &message, bool &positive); //type = 1: connect, 2 disconnect, positive =true good, positive = false, smth unexpected
+    void fromNetwork(qint8 type, QString message, bool positive); //type = 1: connect, 2 disconnect, positive =true good, positive = false, smth unexpected
 
   private slots:
 

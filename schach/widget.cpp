@@ -32,7 +32,7 @@ Widget::Widget(QWidget *parent) : QWidget(parent), ui(new Ui::Widget), _clickCon
 
 Widget::~Widget() { delete ui; }
 
-void Widget::fromNetwork(qint8 &type, QString &message, bool &positive){
+void Widget::fromNetwork(qint8 type, QString message, bool positive){
     _connectionType = type;
     _networkMsg = message;
     _sucessConnect = positive;
