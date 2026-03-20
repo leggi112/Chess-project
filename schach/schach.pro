@@ -1,6 +1,7 @@
-QT       += core gui
 
-greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
+\QT       += core gui network
+
+greaterThan(QT_MAJOR_VERSION, 4): QT += widgets network
 
 CONFIG += c++17
 
@@ -10,13 +11,16 @@ CONFIG += c++17
 
 SOURCES += \
     main.cpp \
-    widget.cpp
+    widget.cpp \
+    network.cpp
 
 HEADERS += \
-    widget.hpp
+    widget.hpp \
+    network.hpp
 
 FORMS += \
     widget.ui
+
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
