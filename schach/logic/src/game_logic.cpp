@@ -74,14 +74,19 @@ bool isStalemate(const Board &board, Color color) {
 void Game::makeMove(Move move) {
     // Can only move own pieces
     auto piece = board.at(move.fromRow, move.fromCol);
-    if (!piece.has_value() || piece->_color != color) {
-        state = GameState::Failed;
+    if (!piece.has_value()) {
+        state = GameState::FailedNoPiece;
+        return;
+    }
+    if (piece->_color != color) {
+        state = GameState::FailedNotYourTurn;
         return;
     }
     // Check if move is valid
     bool isValid = isMoveValid(board, move, lastMove);
     // If valid move
     Color enemyColor = (piece->_color == Color::White) ? Color::Black : Color::White;
+    _lastMoveWasCapture = false;
     if (isValid) {
         // Update lastMove for en-passant checking
         lastMove = move;
@@ -105,6 +110,9 @@ void Game::makeMove(Move move) {
             int lastLine = (color == Color::White) ? 7 : 0;
             if (move.toRow == lastLine) {
                 state = GameState::Upgrade;
+                if (target.has_value()) {
+                    _lastMoveWasCapture = true;
+                }
                 return;
             }
             // Check if it was en pessant
@@ -113,10 +121,14 @@ void Game::makeMove(Move move) {
             }
         }
         color = (color == Color::White) ? Color::Black : Color::White;
+        if (target.has_value()) {
+            _lastMoveWasCapture = true;
+        }
     } else {
-        state = GameState::Failed;
+        state = GameState::FailedMoveIllegal;
         return;
     }
+    state = _lastMoveWasCapture ? GameState::Capture : GameState::Running;
     if (isCheckmate(board, enemyColor)) {
         state = GameState::Checkmate;
         return;
@@ -131,7 +143,6 @@ void Game::makeMove(Move move) {
     }
     if (color == Color::White)
         _count++;
-    state = GameState::Running;
     return;
 }
 
@@ -225,10 +236,6 @@ std::string Game::toFEN() const {
         _fen += " c";
         break;
     }
-    case GameState::Failed: {
-        _fen += " f";
-        break;
-    }
     case GameState::Stalemate: {
         _fen += " s";
         break;
@@ -241,8 +248,85 @@ std::string Game::toFEN() const {
         _fen += " u";
         break;
     }
+    default: {
+        _fen += " -";
+        break;
+    }
     }
     return _fen;
 }
 
-std::vector<uint8_t> Game::exportTCP() {}
+std::vector<uint8_t> Game::exportTCPMove(Move move) {
+    std::vector<uint8_t> TCPMove;
+    // Add movement information
+    TCPMove.push_back(0x03);
+    TCPMove.push_back(move.fromCol);
+    TCPMove.push_back(move.fromRow);
+    TCPMove.push_back(move.toCol);
+    TCPMove.push_back(move.toRow);
+    // Add additional information
+    uint8_t additional = 0x00;
+
+    //====Consequences====//
+    // Check if rochade was made
+    if (board.at(move.toRow, move.toCol)->_type == PieceType::King &&
+        abs(move.toCol - move.fromCol) == 2) {
+        additional |= 0x04;
+    }
+    // Check if capture and checkmate is correkt
+    else if (_lastMoveWasCapture && state == GameState::Checkmate) {
+        additional |= 0x03;
+    } else if (state == GameState::Checkmate) {
+        additional |= 0x02;
+    } else if (_lastMoveWasCapture) {
+        additional |= 0x01;
+    }
+
+    //====PawnUpgrade====//
+    if (state == GameState::Upgrade) {
+        // First determine, how to upgrade for bishop etc
+    }
+    TCPMove.push_back(additional);
+    return TCPMove;
+}
+
+std::vector<uint8_t> Game::exportTCPResponse() {
+    std::vector<uint8_t> TCPResponse;
+    TCPResponse.push_back(0x04);
+    uint8_t status;
+    switch (state) {
+    case GameState::Running: {
+        status = 0x00;
+        break;
+    }
+    case GameState::Capture: {
+        status = 0x01;
+        break;
+    }
+    case GameState::Checkmate: {
+        status = 0x02;
+        break;
+    }
+    case GameState::FailedNoPiece: {
+        status = 0x03;
+        break;
+    }
+    case GameState::FailedMoveIllegal: {
+        status = 0x04;
+        break;
+    }
+    case GameState::FailedDefeat: {
+        status = 0x06;
+        break;
+    }
+    case GameState::FailedNotYourTurn: {
+        status = 0x07;
+        break;
+    }
+    case GameState::FailedNotCheckMate: {
+        status = 0x08;
+        break;
+    }
+    }
+    TCPResponse.push_back(status);
+}

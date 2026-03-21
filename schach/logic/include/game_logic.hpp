@@ -22,7 +22,7 @@ enum class GameState {
     FailedMoveIllegal,  ///< 0x04
     FailedDefeat,       ///< 0x06
     FailedNotYourTurn,  ///< 0x07
-    FailedNotCheckMate, ///< 0x08
+    FailedNotCheckMate, ///< 0x08 should be handeled by network part
 
     Upgrade ///< internal to signal upgrading is possible
 };          ///< All possible states of the game
@@ -46,9 +46,11 @@ class Game {
     void pawnUpgrade(int row, int col,
                      PieceType piece); ///< Called when pawn was upgraded to update color and state
     std::optional<Move> lastMove;
-    std::vector<uint8_t> exportTCP(); ///< Export entire gamestate to network vector
+    std::vector<uint8_t> exportTCPMove(Move move); ///< Export entire gamestate to network vector
+    std::vector<uint8_t> exportTCPResponse();      ///< Export entire gamestate to network vector
 
   private:
     Color color = Color::White; ///< Remember current player
     int _count = 0;
+    bool _lastMoveWasCapture;
 };

@@ -15,14 +15,6 @@ TEST(FENExport, ExportPlayed) {
               "RNBQKBNR/PPP0PPPP/00000000/000P0000/00000000/00000000/pppppppp/rnbqkbnr b r");
 }
 
-TEST(FENExport, ExportFailed) {
-    Game game;
-    // Move pawn in own piece, trigger failed state
-    game.makeMove({0, 0, 1, 0});
-    EXPECT_EQ(game.toFEN(),
-              "RNBQKBNR/PPPPPPPP/00000000/00000000/00000000/00000000/pppppppp/rnbqkbnr w f");
-}
-
 TEST(FENExport, ExportUpgrade) {
     Game game;
     // Remove enemy pieces
