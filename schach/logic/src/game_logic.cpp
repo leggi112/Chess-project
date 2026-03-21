@@ -244,3 +244,5 @@ std::string Game::toFEN() const {
     }
     return _fen;
 }
+
+std::vector<uint8_t> Game::exportTCP() {}

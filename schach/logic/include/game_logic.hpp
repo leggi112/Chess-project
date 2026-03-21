@@ -12,13 +12,20 @@
  */
 
 enum class GameState {
-    Running,
-    Check,
-    Checkmate,
-    Stalemate,
-    Failed,
-    Upgrade
-}; ///< All possible states of the game
+    Running,            ///< 0x00
+    Capture,            ///< 0x01
+    Check,              ///< internal to signal king is in check
+    Checkmate,          ///< 0x02
+    Stalemate,          ///< 0x02
+    Failed,             ///<
+    FailedNoPiece,      ///< 0x03
+    FailedMoveIllegal,  ///< 0x04
+    FailedDefeat,       ///< 0x06
+    FailedNotYourTurn,  ///< 0x07
+    FailedNotCheckMate, ///< 0x08
+
+    Upgrade ///< internal to signal upgrading is possible
+};          ///< All possible states of the game
 
 bool isInCheck(const Board &board, Color color);               ///< Check if king is in check
 std::pair<int, int> findKing(const Board &board, Color color); ///< Find the king on the board
@@ -39,6 +46,7 @@ class Game {
     void pawnUpgrade(int row, int col,
                      PieceType piece); ///< Called when pawn was upgraded to update color and state
     std::optional<Move> lastMove;
+    std::vector<uint8_t> exportTCP(); ///< Export entire gamestate to network vector
 
   private:
     Color color = Color::White; ///< Remember current player

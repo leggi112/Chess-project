@@ -1,4 +1,5 @@
 #pragma once
+#include <optional>
 
 /**
  * @file move_validation.hpp
