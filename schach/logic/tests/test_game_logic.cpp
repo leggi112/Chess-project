@@ -77,6 +77,29 @@ TEST(GameStates, Checkmate) {
     EXPECT_EQ(game.state, GameState::Checkmate);
 }
 
+TEST(GameStates, Stalemate) {
+    Game game;
+    // Empty board from black except black king
+    for (int r = 0; r < 8; r++) {
+        for (int c = 0; c < 8; c++) {
+            auto piece = game.board.at(r, c);
+            if (piece.has_value() && piece->_type != PieceType::King &&
+                piece->_color == Color::Black)
+                game.board.clearField(r, c);
+        }
+    }
+    // Move King in position where he cannot move at all
+    // Move King in corner
+    game.board.movePiece({7, 4, 7, 0});
+    // Trap in row by rook
+    game.board.movePiece({0, 7, 6, 7});
+    // Prep other rook to make final move
+    game.board.movePiece({0, 0, 2, 2});
+    // Prison black king
+    game.makeMove({2, 2, 2, 1});
+    EXPECT_EQ(game.state, GameState::Stalemate);
+}
+
 TEST(ExportTCPMove, MovePawn1030) {
     Game game;
     // Move pawn 2 tiles ahead

@@ -232,6 +232,10 @@ std::string Game::toFEN() const {
         _fen += " r";
         break;
     }
+    case GameState::Capture: {
+        _fen += " r";
+        break;
+    }
     case GameState::Check: {
         _fen += " c";
         break;
@@ -241,13 +245,20 @@ std::string Game::toFEN() const {
         break;
     }
     case GameState::Checkmate: {
-        _fen += " cm";
+        _fen += " m";
         break;
     }
     case GameState::Upgrade: {
         _fen += " u";
         break;
     }
+    case GameState::FailedNoPiece:
+    case GameState::FailedMoveIllegal:
+    case GameState::FailedDefeat:
+    case GameState::FailedNotYourTurn:
+    case GameState::FailedNotCheckMate:
+        _fen += " f";
+        break;
     default: {
         _fen += " -";
         break;
