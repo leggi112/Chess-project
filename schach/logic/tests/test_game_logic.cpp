@@ -100,6 +100,28 @@ TEST(GameStates, Stalemate) {
     EXPECT_EQ(game.state, GameState::Stalemate);
 }
 
+TEST(GameStates, MoveIllegal) {
+    Game game;
+    // Move to far
+    game.makeMove({1, 0, 4, 0});
+    EXPECT_EQ(game.state, GameState::FailedMoveIllegal);
+}
+
+TEST(GameStates, MoveIllegalOutOfRange) {
+    Game game;
+    // Move out of the board
+    game.makeMove({0, 0, 0, -2});
+    EXPECT_EQ(game.state, GameState::FailedMoveIllegal);
+}
+
+TEST(GameStates, DefeatEnemy) {
+    Game game;
+    // Move enemy pawn to own pawn line
+    game.board.movePiece({6, 0, 2, 0});
+    game.makeMove({1, 1, 2, 0});
+    EXPECT_EQ(game.state, GameState::Capture);
+}
+
 TEST(ExportTCPMove, MovePawn1030) {
     Game game;
     // Move pawn 2 tiles ahead
