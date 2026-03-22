@@ -38,7 +38,7 @@ bool iterateAll(const Board &board, Color color) {
                     Move move = {r, c, rp, cp};
                     auto piece = board.at(r, c);
                     if (piece.has_value() && color == piece->_color) {
-                        isValid |= isMoveValidRaw(board, move, std::nullopt);
+                        isValid |= isMoveValid(board, move, std::nullopt);
                     }
                 }
             }
@@ -260,6 +260,7 @@ std::vector<uint8_t> Game::exportTCPMove(Move move) {
     std::vector<uint8_t> TCPMove;
     // Add movement information
     TCPMove.push_back(0x03);
+    TCPMove.push_back(0x05);
     TCPMove.push_back(move.fromCol);
     TCPMove.push_back(move.fromRow);
     TCPMove.push_back(move.toCol);
@@ -327,6 +328,11 @@ std::vector<uint8_t> Game::exportTCPResponse() {
         status = 0x08;
         break;
     }
+    default: {
+        status = 0x09;
+        break;
+    }
     }
     TCPResponse.push_back(status);
+    return TCPResponse;
 }

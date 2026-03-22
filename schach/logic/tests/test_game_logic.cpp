@@ -51,3 +51,36 @@ TEST(CountPieces, count) {
     Game game;
     EXPECT_EQ(countPieces(game.board), 32);
 }
+
+TEST(GameStates, NotYourTurn) {
+    Game game;
+    game.makeMove({1, 0, 2, 0});
+    // Move a white piece as black
+    game.makeMove({1, 1, 2, 1});
+    EXPECT_EQ(game.state, GameState::FailedNotYourTurn);
+}
+
+TEST(GameStates, NoPiece) {
+    Game game;
+    // Try moving an empty field
+    game.makeMove({2, 0, 3, 0});
+    EXPECT_EQ(game.state, GameState::FailedNoPiece);
+}
+
+TEST(GameStates, Checkmate) {
+    Game game;
+    // Fool's Mate - checkmate in 4 moves
+    game.makeMove({1, 5, 2, 5}); // White f-pawn one forward
+    game.makeMove({6, 4, 4, 4}); // Black e-pawn two forward
+    game.makeMove({1, 6, 3, 6}); // White g-pawn two forward
+    game.makeMove({7, 3, 3, 7}); // Black queen checkmates
+    EXPECT_EQ(game.state, GameState::Checkmate);
+}
+
+TEST(ExportTCPMove, MovePawn1030) {
+    Game game;
+    // Move pawn 2 tiles ahead
+    game.makeMove({1, 0, 3, 0});
+    std::vector<uint8_t> tcpMove = {0x03, 0x05, 0x00, 0x01, 0x00, 0x03, 0x00};
+    EXPECT_EQ(game.exportTCPMove({1, 0, 3, 0}), tcpMove);
+}

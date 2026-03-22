@@ -25,9 +25,11 @@ TEST(PawnTest, CannotMoveTwoForwardAlreadyMoved) {
     Game game;
     // Move pawn once to take advanced move away
     game.makeMove({1, 3, 2, 3});
+    // Dummy move to switch back to color white
+    game.makeMove({6, 1, 5, 1});
     // Move pawn two fields ahead
     game.makeMove({2, 3, 4, 3});
-    EXPECT_EQ(game.state, GameState::Failed);
+    EXPECT_EQ(game.state, GameState::FailedMoveIllegal);
 }
 
 TEST(PawnTest, CanMoveDiagonallyWithEnemy) {
@@ -38,7 +40,7 @@ TEST(PawnTest, CanMoveDiagonallyWithEnemy) {
     game.board.movePiece({1, 3, 3, 3});
     // Move on enemy
     game.makeMove({3, 3, 4, 2});
-    EXPECT_EQ(game.state, GameState::Running);
+    EXPECT_EQ(game.state, GameState::Capture);
     EXPECT_EQ(game.board.at(4, 2)->_type, PieceType::Pawn);
     EXPECT_EQ(game.board.at(4, 2)->_color, Color::White);
 }
@@ -47,7 +49,7 @@ TEST(PawnTest, CannotMoveDiagonallyWithoutEnemy) {
     // Can't attack diagonally, if an enemy doesn't occupy the field
     Game game;
     game.makeMove({1, 3, 2, 2});
-    EXPECT_EQ(game.state, GameState::Failed);
+    EXPECT_EQ(game.state, GameState::FailedMoveIllegal);
 }
 
 TEST(PawnTest, CannotMoveBackwards) {
@@ -56,7 +58,7 @@ TEST(PawnTest, CannotMoveBackwards) {
     game.board.movePiece({1, 3, 4, 3});
     // Move backwards
     game.makeMove({4, 3, 3, 3});
-    EXPECT_EQ(game.state, GameState::Failed);
+    EXPECT_EQ(game.state, GameState::FailedMoveIllegal);
 }
 
 TEST(PawnTest, CannotMoveForwardEnemyBlocks) {
@@ -65,7 +67,7 @@ TEST(PawnTest, CannotMoveForwardEnemyBlocks) {
     game.board.movePiece({6, 3, 2, 3});
     // Move on enemy piece
     game.makeMove({1, 3, 2, 3});
-    EXPECT_EQ(game.state, GameState::Failed);
+    EXPECT_EQ(game.state, GameState::FailedMoveIllegal);
 }
 
 TEST(PawnTest, CanUpgrade) {
@@ -103,7 +105,7 @@ TEST(RookTest, IsBlocked) {
     Game game;
     // Blocked by own piece
     game.makeMove({0, 0, 3, 0});
-    EXPECT_EQ(game.state, GameState::Failed);
+    EXPECT_EQ(game.state, GameState::FailedMoveIllegal);
     // Blocked by enemy piece
     // Move pawn infront of rook away
     game.board.movePiece({1, 0, 2, 1});
@@ -111,7 +113,7 @@ TEST(RookTest, IsBlocked) {
     game.board.movePiece({6, 0, 1, 0});
     // Move over the enemy pawn
     game.makeMove({0, 0, 3, 0});
-    EXPECT_EQ(game.state, GameState::Failed);
+    EXPECT_EQ(game.state, GameState::FailedMoveIllegal);
 }
 
 TEST(RookTest, CanBeatEnemy) {
@@ -120,7 +122,7 @@ TEST(RookTest, CanBeatEnemy) {
     game.board.movePiece({1, 0, 2, 1});
     // Attack pawn directly on the opposite boardside
     game.makeMove({0, 0, 6, 0});
-    EXPECT_EQ(game.state, GameState::Running);
+    EXPECT_EQ(game.state, GameState::Capture);
     EXPECT_EQ(game.board.at(6, 0)->_type, PieceType::Rook);
 }
 
@@ -130,14 +132,14 @@ TEST(RookTest, CantMoveDiagonally) {
     game.board.movePiece({1, 1, 2, 1});
     // Move in field diagonally infront of him
     game.makeMove({0, 0, 1, 1});
-    EXPECT_EQ(game.state, GameState::Failed);
+    EXPECT_EQ(game.state, GameState::FailedMoveIllegal);
 }
 
 TEST(RookTest, CantAttackOwnPiece) {
     // Move rook into pawn infront of him
     Game game;
     game.makeMove({0, 0, 1, 0});
-    EXPECT_EQ(game.state, GameState::Failed);
+    EXPECT_EQ(game.state, GameState::FailedMoveIllegal);
 }
 
 //========//
@@ -159,20 +161,20 @@ TEST(BishopTest, CantMoveStraigt) {
     game.board.movePiece({1, 2, 2, 3});
     // Move bishop straigt ahead
     game.makeMove({0, 2, 2, 2});
-    EXPECT_EQ(game.state, GameState::Failed);
+    EXPECT_EQ(game.state, GameState::FailedMoveIllegal);
 }
 
 TEST(BishopTest, CantJumpOverPieces) {
     Game game;
     // Jump over pawn right infront
     game.makeMove({0, 2, 2, 2});
-    EXPECT_EQ(game.state, GameState::Failed);
+    EXPECT_EQ(game.state, GameState::FailedMoveIllegal);
     // Switch own to enemy pawn infront
     game.board.movePiece({1, 2, 2, 3});
     game.board.movePiece({6, 2, 1, 2});
     // Jump over enemy pawn right infront
     game.makeMove({0, 2, 2, 2});
-    EXPECT_EQ(game.state, GameState::Failed);
+    EXPECT_EQ(game.state, GameState::FailedMoveIllegal);
 }
 
 // Cant defeat own piece but enemies
@@ -180,13 +182,13 @@ TEST(BishopTest, CanOnlyDefeatEnemy) {
     Game game;
     // Try defeating own pawn right infront diagonally
     game.makeMove({0, 2, 1, 3});
-    EXPECT_EQ(game.state, GameState::Failed);
+    EXPECT_EQ(game.state, GameState::FailedMoveIllegal);
     // Switch own to enemy pawn
     game.board.movePiece({1, 3, 2, 3});
     game.board.movePiece({6, 3, 1, 3});
     // Defeat enemy pawn right infront diagonally
     game.makeMove({0, 2, 1, 3});
-    EXPECT_EQ(game.state, GameState::Running);
+    EXPECT_EQ(game.state, GameState::Capture);
 }
 
 TEST(BishopTest, CanMoveBackwards) {
@@ -266,7 +268,7 @@ TEST(KingTest, CantBeatOwnPiece) {
     Game game;
     // Move in pawn infront
     game.makeMove({0, 4, 1, 4});
-    EXPECT_EQ(game.state, GameState::Failed);
+    EXPECT_EQ(game.state, GameState::FailedMoveIllegal);
 }
 
 TEST(KingTest, CanBeatEnemy) {
@@ -276,7 +278,7 @@ TEST(KingTest, CanBeatEnemy) {
     game.board.movePiece({6, 1, 3, 1});
     // Beat enemy pawn
     game.makeMove({3, 2, 3, 1});
-    EXPECT_EQ(game.state, GameState::Running);
+    EXPECT_EQ(game.state, GameState::Capture);
 }
 
 TEST(KingTest, CantWalkTwo) {
@@ -285,7 +287,7 @@ TEST(KingTest, CantWalkTwo) {
     game.board.movePiece({0, 4, 2, 4});
     // Move king two field straight ahead
     game.makeMove({2, 4, 4, 4});
-    EXPECT_EQ(game.state, GameState::Failed);
+    EXPECT_EQ(game.state, GameState::FailedMoveIllegal);
 }
 
 TEST(KingTest, CantWalkNextToEnemyKing) {
@@ -294,7 +296,7 @@ TEST(KingTest, CantWalkNextToEnemyKing) {
     game.board.movePiece({7, 4, 4, 4});
     game.board.movePiece({0, 4, 2, 4});
     game.makeMove({2, 4, 3, 4});
-    EXPECT_EQ(game.state, GameState::Failed);
+    EXPECT_EQ(game.state, GameState::FailedMoveIllegal);
 }
 TEST(KingTest, CantMoveInCheck) {
     Game game;
@@ -304,7 +306,7 @@ TEST(KingTest, CantMoveInCheck) {
     game.board.movePiece({0, 4, 2, 1});
     // Move king in rook column
     game.makeMove({2, 1, 2, 0});
-    EXPECT_EQ(game.state, GameState::Failed);
+    EXPECT_EQ(game.state, GameState::FailedMoveIllegal);
 }
 
 //========//
@@ -319,18 +321,18 @@ TEST(KnightTest, CanMoveIntended) {
 TEST(KnightTest, CantMoveUnintended) {
     Game game;
     game.makeMove({0, 1, 2, 1});
-    EXPECT_EQ(game.state, GameState::Failed);
+    EXPECT_EQ(game.state, GameState::FailedMoveIllegal);
 }
 
 TEST(KnightTest, CantBeatOwnPieces) {
     Game game;
     game.makeMove({0, 1, 1, 3});
-    EXPECT_EQ(game.state, GameState::Failed);
+    EXPECT_EQ(game.state, GameState::FailedMoveIllegal);
 }
 
 TEST(KnightTest, CanBeatEnemy) {
     Game game;
     game.board.movePiece({0, 1, 4, 1});
     game.makeMove({4, 1, 6, 0});
-    EXPECT_EQ(game.state, GameState::Running);
+    EXPECT_EQ(game.state, GameState::Capture);
 }
