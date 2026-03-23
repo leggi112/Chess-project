@@ -6,10 +6,8 @@
 #include <QTcpSocket>
 
 Network::Network(QObject *parent)
-    : QObject(parent),
-
-      _server(nullptr), _socket(nullptr), _buffer(QByteArray()), _lastSent(QByteArray()),
-      _connected(false), _retries(2),
+    : QObject(parent), _server(nullptr), _socket(nullptr), _buffer(QByteArray()),
+      _lastSent(QByteArray()), _connected(false), _retries(2),
       _validHeads{0x01, 0x02, 0x03, 0x04, 0xff} // Bei Protokolländerungen hier erstes Byte einfügen
 {}
 
@@ -40,7 +38,6 @@ void Network::startClient(QString ip, QString port) {
     if (_connected) {
         return;
     }
-
     bool portValid = false;
     qint16 valPort = port.toUShort(&portValid);
     if (!portValid) {

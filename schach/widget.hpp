@@ -6,8 +6,8 @@
 #include <QGraphicsView>
 #include <QWidget>
 
-enum class PlayerRole : qint8 {None,Server,Client}; //None = 0, Server = 1,..
-enum class GameState : int {Menu, Connecting, Playing, Finished};
+enum class PlayerRole : qint8 { None, Server, Client }; // None = 0, Server = 1,..
+enum class GameState : int { Menu, Connecting, Playing, Finished };
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -27,16 +27,14 @@ class Widget : public QWidget {
 
     void startServer(QString port);
     void startClient(QString ip, QString port);
-    void disconnectGame();
+    void requestDisconnect();
 
     void connecting();
-
 
   public slots:
     void fromNetwork(qint8 type, QString message,
                      bool positive); // type = 1: connect, 2 disconnect, positive =true good,
                                      // positive = false, smth unexpected
-
 
   private slots:
 
@@ -63,6 +61,7 @@ class Widget : public QWidget {
     void networkResponse();
 
     void updateUIMenu(GameState state);
+
   protected:
     void resizeEvent(QResizeEvent *event) override;
     void showEvent(QShowEvent *event) override;
@@ -80,10 +79,8 @@ class Widget : public QWidget {
     bool _clickConnect;  // can only click disconnect after clicking connect
     bool _sucessConnect; // connected?
 
-    bool _clickPlay;     // yeah
+    bool _clickPlay; // yeah
     bool _playerTypeSel;
-
-
 
     // qint8 _inst;
     QString _ip;
