@@ -22,10 +22,12 @@ class Widget : public QWidget {
   signals:
     void startServer(QString &port);
     void startClient(QString &ip, QString &port);
-    void disconnect();
+    void requestDisconnect();
 
   public slots:
-    void fromNetwork(qint8 type, QString message, bool positive); //type = 1: connect, 2 disconnect, positive =true good, positive = false, smth unexpected
+    void fromNetwork(qint8 type, QString message,
+                     bool positive); // type = 1: connect, 2 disconnect, positive =true good,
+                                     // positive = false, smth unexpected
 
   private slots:
 
@@ -73,6 +75,6 @@ class Widget : public QWidget {
     QString _port;
     QString _networkMsg;
     qint8 _connectionType;
-    //bool _positive;
+    // bool _positive;
 };
 #endif // WIDGET_HPP
