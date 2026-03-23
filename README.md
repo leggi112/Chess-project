@@ -3,7 +3,7 @@
 ## Aufgabenverteilung
 
 Spiellogik: Marco Benkler
-GUI:
+GUI: Kai Yin
 Netzwerk: Jonathan Kastlmeier
 
 ## C++ compiler version

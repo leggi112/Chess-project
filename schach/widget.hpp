@@ -6,6 +6,9 @@
 #include <QGraphicsView>
 #include <QWidget>
 
+enum class PlayerRole : qint8 {None,Server,Client}; //None = 0, Server = 1,..
+enum class GameState : int {Menu, Connecting, Playing, Finished};
+
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class Widget;
@@ -18,16 +21,22 @@ class Widget : public QWidget {
   public:
     Widget(QWidget *parent = nullptr);
     ~Widget();
+    void setNewWindow();
 
   signals:
-    void startServer(QString &port);
-    void startClient(QString &ip, QString &port);
-    void requestDisconnect();
+
+    void startServer(QString port);
+    void startClient(QString ip, QString port);
+    void disconnectGame();
+
+    void connecting();
+
 
   public slots:
     void fromNetwork(qint8 type, QString message,
                      bool positive); // type = 1: connect, 2 disconnect, positive =true good,
                                      // positive = false, smth unexpected
+
 
   private slots:
 
@@ -39,6 +48,7 @@ class Widget : public QWidget {
 
     void initMenu();
     void initBoard();
+    void clickBoard(int i, int j);
 
     void on_playButton_clicked();
 
@@ -50,6 +60,9 @@ class Widget : public QWidget {
 
     void on_clientConnect_clicked();
 
+    void networkResponse();
+
+    void updateUIMenu(GameState state);
   protected:
     void resizeEvent(QResizeEvent *event) override;
     void showEvent(QShowEvent *event) override;
@@ -64,14 +77,19 @@ class Widget : public QWidget {
     QAction *randStart;
 
     // menu params
-    bool _playerTypeSel;
     bool _clickConnect;  // can only click disconnect after clicking connect
     bool _sucessConnect; // connected?
+
     bool _clickPlay;     // yeah
+    bool _playerTypeSel;
+
+
+
     // qint8 _inst;
-    qint8 _whodis;
-    qint8 _playerType;
     QString _ip;
+    qint8 _whodis;
+    PlayerRole _playerType;
+
     QString _port;
     QString _networkMsg;
     qint8 _connectionType;
