@@ -1,0 +1,4 @@
+0x81 : 0xab : <String>    // Chatprotokoll zur Übertragung von Nachrichten mit maximal 255 Zeichen
+0x82 : 0xab : <String>    // Namensübertragung zum anderen Spiel
+
+0xff : 0x01 : 0xab    // Syntaxfehler, ausgelöst vom Netzwerk. 0xab Fehlercode zur Fehlerunterscheidung(Hier nur allgemein, ohne Fehlerunterscheidung implementiert.(0xab = 0x01))
