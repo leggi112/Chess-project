@@ -12,11 +12,13 @@ CONFIG += c++17
 SOURCES += \
     main.cpp \
     widget.cpp \
-    network.cpp
+    network.cpp \
+    udpBc.cpp
 
 HEADERS += \
     widget.hpp \
-    network.hpp
+    network.hpp \
+    udpBc.hpp
 
 FORMS += \
     widget.ui

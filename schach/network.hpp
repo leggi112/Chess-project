@@ -1,6 +1,7 @@
 #ifndef NETWORK_HPP
 #define NETWORK_HPP
 
+#include "udpBc.hpp"
 #include <QDataStream>
 #include <QObject>
 #include <QTcpServer>
@@ -8,7 +9,8 @@
 #include <QTimer>
 #include <QUdpSocket>
 
-enum class Behaviour { Server, Client };
+constexpr quint8 MAX_MSG_SIZE = 128;
+
 class Network : public QObject {
     Q_OBJECT
 
@@ -36,8 +38,6 @@ class Network : public QObject {
     void socketError();
     void connectionSuccess();
     void connectionFailure();
-    void broadcast();
-    void handleUdpInputs();
 
   private:
     QTcpServer *_server;
@@ -48,13 +48,11 @@ class Network : public QObject {
     Behaviour _role;
     int _retries;
     std::vector<quint8> _validHeads;
-    QUdpSocket *_bcSendingSocket;
-    QUdpSocket *_bcListeningSocket;
-    QTimer *_bcTimer;
-    QByteArray _bcMessage;
-    const quint16 _bcPort;
+    UdpSocket *_udpSocket;
 
     bool isValidMessage(const QByteArray &message) const;
     bool isValidHead(quint8 byte) const;
+
+    void udpCleanUp();
 };
 #endif

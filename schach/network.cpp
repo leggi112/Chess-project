@@ -1,21 +1,17 @@
 #include "network.hpp"
+#include "udpBc.hpp"
 
 #include <QDataStream>
 #include <QObject>
 #include <QTcpServer>
 #include <QTcpSocket>
-#include <QTimer>
-#include <QUdpSocket>
-#include <map>
-#include <tuple>
 
 Network::Network(QObject *parent)
     : QObject(parent), _server(nullptr), _socket(nullptr), _buffer(QByteArray()),
       _lastSent(QByteArray()), _connected(false), _retries(2),
       _validHeads{0x01, 0x02, 0x03, 0x04,
                   0xff}, // Bei Protokolländerungen in _validHeads erstes Byte einfügen
-      _bcSendingSocket(nullptr), _bcListeningSocket(nullptr), _bcTimer(nullptr),
-      _bcMessage(QByteArray()), _bcPort(54545) {}
+      _udpSocket(nullptr) {}
 
 void Network::startServer(QString port) {
     bool portValid = false;
@@ -26,11 +22,15 @@ void Network::startServer(QString port) {
         return;
     }
     _role = Behaviour::Server;
+    if (_server) {
+        _server->close();
+        delete _server;
+        _server = nullptr;
+    }
     _server = new QTcpServer(this);
     if (!_server->listen(QHostAddress::Any, valPort)) {
         emit toGui(1, "Server startup failed", false);
         qDebug() << "Server startup failed";
-        _server->deleteLater();
         _server = nullptr;
         return;
     }
@@ -53,6 +53,10 @@ void Network::startClient(QString ip, QString port) {
     }
     qDebug() << "Connecting to " << ip << ":" << port;
     _role = Behaviour::Client;
+    if (_socket) {
+        delete _socket;
+        _socket = nullptr;
+    }
     _socket = new QTcpSocket(this);
 
     connect(_socket, &QTcpSocket::connected, this, &Network::connectionSuccess);
@@ -69,6 +73,11 @@ void Network::connectionSuccess() {
     emit toGui(1, "Connected successfully", true);
     _connected = true;
     _retries = 2;
+
+    if (_udpSocket) {
+        _udpSocket->stop();
+        _udpSocket = nullptr;
+    }
 }
 
 void Network::connectionFailure() {
@@ -119,145 +128,97 @@ void Network::startBroadcast(QString name, QString gamePort) {
         emit toGui(3, "Client is not allowed to start a broadcast!", false);
         return;
     }
-    if (_bcSendingSocket) {
-        qDebug("Undeleted sending UDP socket on starting a new one");
-        return;
-    }
     bool portValidTcp = false;
-    gamePort.toUShort(&portValidTcp);
+    quint16 valPortTcp = gamePort.toUShort(&portValidTcp);
     if (!portValidTcp) {
         emit toGui(3, "Invalid Game-port", false);
         qDebug() << gamePort << " is invalid TCP-port!";
         return;
     }
-
-    QString sanName = name.replace(";", "");
-
-    _bcSendingSocket = new QUdpSocket(this);
-    _bcTimer = new QTimer(this);
-
-    _bcMessage = (sanName + ";" + gamePort).toUtf8();
-
-    connect(_bcTimer, &QTimer::timeout, this, &Network::broadcast);
-    emit toGui(3, "Started UDP-broadcast on port " + QString::number(_bcPort), true);
-    _bcTimer->start(3000);
+    udpCleanUp();
+    _udpSocket = new UdpSocket(this);
+    _udpSocket->startBroadcast(name, valPortTcp);
 }
 
 void Network::startListeningForBc() {
-    if (_connected || _role == Behaviour::Server) {
-        return;
-    }
-
-    _bcListeningSocket = new QUdpSocket(this);
-
-    _bcListeningSocket->bind(_bcPort, QUdpSocket::ShareAddress | QUdpSocket::ReuseAddressHint);
-
-    connect(_bcListeningSocket, &QUdpSocket::readyRead, this, &Network::handleUdpInputs);
-    qDebug() << "Startet listening for UDP-broadcast servers";
-}
-void Network::broadcast() {
     if (_connected) {
-        _bcSendingSocket->deleteLater();
-        _bcSendingSocket = nullptr;
-        _bcTimer->stop();
-        _bcTimer->deleteLater();
-        _bcTimer = nullptr;
+        emit toGui(3, "No need to start a broadcast if already connected!", false);
         return;
     }
-    _bcSendingSocket->writeDatagram(_bcMessage, QHostAddress::Broadcast, _bcPort);
-    qDebug() << "Sent " << _bcMessage << " via UDP!";
-}
-
-void Network::handleUdpInputs() {
-
-    if (_connected) {
-        _bcListeningSocket->deleteLater();
-        _bcListeningSocket = nullptr;
+    if (_role == Behaviour::Server) {
+        emit toGui(3, "Server is not allowed to listen for a broadcast!", false);
         return;
     }
-
-    auto sources = std::map<QString, QString>();
-
-    while (_bcListeningSocket->hasPendingDatagrams()) {
-        QByteArray datagram;
-        datagram.resize(_bcListeningSocket->pendingDatagramSize());
-        QHostAddress sender;
-        quint16 udpPort;
-
-        _bcListeningSocket->readDatagram(datagram.data(), datagram.size(), &sender, &udpPort);
-
-        sources[sender.toString()] = QString(datagram);
-    }
-
-    auto results = QList<std::tuple<QString, QString, QString>>();
-    std::tuple<QString, QString, QString> element;
-
-    for (auto [sender, message] : sources) {
-        QStringList parts = message.split(";");
-
-        // Impliziert eine fehlerhafte oder böshafte Verbindung
-        if (parts.length() != 2) {
-            continue;
-        }
-
-        element = {parts[0], sender, parts[1]};
-        results.append(element);
-    }
-    emit UdpHostsToGui(results);
+    _udpSocket = new UdpSocket(this);
+    _udpSocket->startListening();
+    connect(_udpSocket, &UdpSocket::sendUdpHosts, this, &Network::UdpHostsToGui);
 }
 
 void Network::receive() {
 
-    if (!_socket) {
+    if (!_socket || _socket->state() != QAbstractSocket::ConnectedState) {
         emit connectionFailure();
         return;
     }
     _buffer.append(_socket->readAll());
 
-    if (_buffer.length() < 2) {
-        return;
-    }
-    quint8 msgLength = _buffer[1];
-    if (msgLength + 2 > _buffer.length()) {
-        return;
-    }
-
-    QByteArray message = _buffer.mid(0, msgLength + 2);
-
-    if (!isValidMessage(message)) {
-        QByteArray errorMsg;
-        errorMsg.push_back(0xff);
-        quint8 b = 0;
-        errorMsg.push_back(b);
-        _socket->write(errorMsg);
-
-        while (!_buffer.isEmpty()) {
-            _buffer.remove(0, 1);
-            if (!_buffer.isEmpty() && isValidHead(_buffer[0])) {
-                break;
-            }
-        }
-        return;
-    }
-
-    quint8 head = _buffer[0];
-    if (head == 0xff) {
-        if (_lastSent.isEmpty()) {
+    while (true) {
+        if (_buffer.length() < 2) {
             return;
         }
-        if (!isValidMessage(_lastSent)) {
-            qDebug() << "Last message from logic has wrong syntax" << message;
+        quint8 msgLength = _buffer[1];
+        if (msgLength > MAX_MSG_SIZE) {
+            _buffer.clear();
+            return;
         }
-        _socket->write(_lastSent);
-        // gibt nach zwei hintereinander folgenden Übertragungsfehlern auf und trennt die Verbindung
-        if (--_retries == 0) {
-            emit requestDisconnect();
+        if (msgLength + 2 > _buffer.length()) {
+            return;
         }
-    } else {
-        _retries = 2;
-        emit toGame(message);
+
+        QByteArray message = _buffer.mid(0, msgLength + 2);
+
+        if (!isValidMessage(message)) {
+            QByteArray errorMsg;
+            errorMsg.push_back(0xff);
+            quint8 b = 0;
+            errorMsg.push_back(b);
+            _socket->write(errorMsg);
+
+            int index = -1;
+            for (int i = 1; i < _buffer.size(); ++i) {
+                if (isValidHead(_buffer[i])) {
+                    index = i;
+                    break;
+                }
+            }
+            if (index >= 0) {
+                _buffer = _buffer.mid(index);
+            } else {
+                _buffer.clear();
+            }
+            return;
+        }
+
+        quint8 head = _buffer[0];
+        if (head == 0xff) {
+            if (_lastSent.isEmpty()) {
+                return;
+            }
+            if (!isValidMessage(_lastSent)) {
+                qDebug() << "Last message from logic has wrong syntax" << message;
+            }
+            _socket->write(_lastSent);
+            // gibt nach zwei hintereinander folgenden Übertragungsfehlern auf und trennt die
+            // Verbindung
+            if (--_retries == 0) {
+                requestDisconnect();
+            }
+        } else {
+            _retries = 2;
+            emit toGame(message);
+        }
+        _buffer.remove(0, msgLength + 2);
     }
-    _buffer.remove(0, msgLength + 2);
 }
 
 void Network::incomingConnection() {
@@ -279,6 +240,8 @@ void Network::incomingConnection() {
         connect(_socket, &QTcpSocket::disconnected, this, &Network::incomingDisconnection);
 
         connect(_socket, &QTcpSocket::errorOccurred, this, &Network::socketError);
+
+        udpCleanUp();
 
         emit toGui(1, "New connection from " + _socket->peerAddress().toString(), true);
     }
@@ -321,4 +284,12 @@ bool Network::isValidMessage(const QByteArray &message) const {
     }
 
     return true;
+}
+
+void Network::udpCleanUp() {
+    if (_udpSocket) {
+        _udpSocket->stop();
+        _udpSocket->deleteLater();
+        _udpSocket = nullptr;
+    }
 }
