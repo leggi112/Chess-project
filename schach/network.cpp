@@ -4,12 +4,18 @@
 #include <QObject>
 #include <QTcpServer>
 #include <QTcpSocket>
+#include <QTimer>
+#include <QUdpSocket>
+#include <map>
+#include <tuple>
 
 Network::Network(QObject *parent)
     : QObject(parent), _server(nullptr), _socket(nullptr), _buffer(QByteArray()),
       _lastSent(QByteArray()), _connected(false), _retries(2),
-      _validHeads{0x01, 0x02, 0x03, 0x04, 0xff} // Bei Protokolländerungen hier erstes Byte einfügen
-{}
+      _validHeads{0x01, 0x02, 0x03, 0x04,
+                  0xff}, // Bei Protokolländerungen in _validHeads erstes Byte einfügen
+      _bcSendingSocket(nullptr), _bcListeningSocket(nullptr), _bcTimer(nullptr),
+      _bcMessage(QByteArray()), _bcPort(54545) {}
 
 void Network::startServer(QString port) {
     bool portValid = false;
@@ -102,6 +108,102 @@ void Network::fromGame(const QByteArray &message) {
     }
     _lastSent = message;
     _socket->write(message);
+}
+
+void Network::startBroadcast(QString name, QString gamePort) {
+    if (_connected) {
+        emit toGui(3, "No need to start a broadcast if already connected!", false);
+        return;
+    }
+    if (_role == Behaviour::Client) {
+        emit toGui(3, "Client is not allowed to start a broadcast!", false);
+        return;
+    }
+    if (_bcSendingSocket) {
+        qDebug("Undeleted sending UDP socket on starting a new one");
+        return;
+    }
+    bool portValidTcp = false;
+    gamePort.toUShort(&portValidTcp);
+    if (!portValidTcp) {
+        emit toGui(3, "Invalid Game-port", false);
+        qDebug() << gamePort << " is invalid TCP-port!";
+        return;
+    }
+
+    QString sanName = name.replace(";", "");
+
+    _bcSendingSocket = new QUdpSocket(this);
+    _bcTimer = new QTimer(this);
+
+    _bcMessage = (sanName + ";" + gamePort).toUtf8();
+
+    connect(_bcTimer, &QTimer::timeout, this, &Network::broadcast);
+    emit toGui(3, "Started UDP-broadcast on port " + QString::number(_bcPort), true);
+    _bcTimer->start(3000);
+}
+
+void Network::startListeningForBc() {
+    if (_connected || _role == Behaviour::Server) {
+        return;
+    }
+
+    _bcListeningSocket = new QUdpSocket(this);
+
+    _bcListeningSocket->bind(_bcPort, QUdpSocket::ShareAddress | QUdpSocket::ReuseAddressHint);
+
+    connect(_bcListeningSocket, &QUdpSocket::readyRead, this, &Network::handleUdpInputs);
+    qDebug() << "Startet listening for UDP-broadcast servers";
+}
+void Network::broadcast() {
+    if (_connected) {
+        _bcSendingSocket->deleteLater();
+        _bcSendingSocket = nullptr;
+        _bcTimer->stop();
+        _bcTimer->deleteLater();
+        _bcTimer = nullptr;
+        return;
+    }
+    _bcSendingSocket->writeDatagram(_bcMessage, QHostAddress::Broadcast, _bcPort);
+    qDebug() << "Sent " << _bcMessage << " via UDP!";
+}
+
+void Network::handleUdpInputs() {
+
+    if (_connected) {
+        _bcListeningSocket->deleteLater();
+        _bcListeningSocket = nullptr;
+        return;
+    }
+
+    auto sources = std::map<QString, QString>();
+
+    while (_bcListeningSocket->hasPendingDatagrams()) {
+        QByteArray datagram;
+        datagram.resize(_bcListeningSocket->pendingDatagramSize());
+        QHostAddress sender;
+        quint16 udpPort;
+
+        _bcListeningSocket->readDatagram(datagram.data(), datagram.size(), &sender, &udpPort);
+
+        sources[sender.toString()] = QString(datagram);
+    }
+
+    auto results = QList<std::tuple<QString, QString, QString>>();
+    std::tuple<QString, QString, QString> element;
+
+    for (auto [sender, message] : sources) {
+        QStringList parts = message.split(";");
+
+        // Impliziert eine fehlerhafte oder böshafte Verbindung
+        if (parts.length() != 2) {
+            continue;
+        }
+
+        element = {parts[0], sender, parts[1]};
+        results.append(element);
+    }
+    emit UdpHostsToGui(results);
 }
 
 void Network::receive() {
