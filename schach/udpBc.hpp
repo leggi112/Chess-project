@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QTimer>
 #include <QUdpSocket>
+#include <set>
 
 enum class Behaviour { Server, Client };
 
@@ -31,5 +32,6 @@ class UdpSocket : public QObject {
     QTimer *_timer;
     QByteArray _message;
     Behaviour _role;
+    std::set<QString> _sources;
 };
 #endif
