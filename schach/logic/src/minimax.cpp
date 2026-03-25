@@ -5,4 +5,80 @@ Move bestMove(Board board, int depth, Color color) {}
 
 int minimax(Board board, int depth, bool maximizing) {}
 
-int evaluate(const Board &board) {}
+int evaluate(const Board &board) {
+    // Calculate in which state the game is ((0) early-, (1) mid-, (2) lategame)
+    int currState;
+    int pieceCount = countPieces(board);
+    if (pieceCount > 28)
+        currState = 0;
+    else if (pieceCount > 14)
+        currState = 1;
+    else
+        currState = 2;
+    // Sum of all piece values combined with pieceSquareTables
+    int pieceSum = 0;
+    for (int r = 0; r < 8; r++) {
+        for (int c = 0; c < 8; c++) {
+            auto piece = board.at(r, c);
+            if (!piece.has_value())
+                continue;
+            switch (piece->_type) {
+            case PieceType::King: {
+                int row = (piece->_color == Color::White) ? r : 7 - r;
+                int tableVal = (currState == 0)   ? kingEarly[row][c]
+                               : (currState == 1) ? kingMid[row][c]
+                                                  : kingLate[row][c];
+                int sign = (piece->_color == Color::White) ? 1 : -1;
+                pieceSum += sign * (20000 + tableVal);
+                break;
+            }
+            case PieceType::Queen: {
+                int row = (piece->_color == Color::White) ? r : 7 - r;
+                int tableVal = (currState == 0)   ? queenEarly[row][c]
+                               : (currState == 1) ? queenMid[row][c]
+                                                  : queenLate[row][c];
+                int sign = (piece->_color == Color::White) ? 1 : -1;
+                pieceSum += sign * (900 + tableVal);
+                break;
+            }
+            case PieceType::Rook: {
+                int row = (piece->_color == Color::White) ? r : 7 - r;
+                int tableVal = (currState == 0)   ? rookEarly[row][c]
+                               : (currState == 1) ? rookMid[row][c]
+                                                  : rookLate[row][c];
+                int sign = (piece->_color == Color::White) ? 1 : -1;
+                pieceSum += sign * (500 + tableVal);
+                break;
+            }
+            case PieceType::Bishop: {
+                int row = (piece->_color == Color::White) ? r : 7 - r;
+                int tableVal = (currState == 0)   ? bishopEarly[row][c]
+                               : (currState == 1) ? bishopMid[row][c]
+                                                  : bishopLate[row][c];
+                int sign = (piece->_color == Color::White) ? 1 : -1;
+                pieceSum += sign * (330 + tableVal);
+                break;
+            }
+            case PieceType::Knight: {
+                int row = (piece->_color == Color::White) ? r : 7 - r;
+                int tableVal = (currState == 0)   ? knightEarly[row][c]
+                               : (currState == 1) ? knightMid[row][c]
+                                                  : knightLate[row][c];
+                int sign = (piece->_color == Color::White) ? 1 : -1;
+                pieceSum += sign * (320 + tableVal);
+                break;
+            }
+            case PieceType::Pawn: {
+                int row = (piece->_color == Color::White) ? r : 7 - r;
+                int tableVal = (currState == 0)   ? pawnEarly[row][c]
+                               : (currState == 1) ? pawnMid[row][c]
+                                                  : pawnLate[row][c];
+                int sign = (piece->_color == Color::White) ? 1 : -1;
+                pieceSum += sign * (100 + tableVal);
+                break;
+            }
+            }
+        }
+    }
+    return pieceSum;
+}
