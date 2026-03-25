@@ -6,7 +6,10 @@
 #include <QGraphicsScene>
 #include <QGraphicsSvgItem>
 #include <QGraphicsView>
+#include <QListWidgetItem>
+#include <QObject>
 #include <QWidget>
+#include <tuple>
 
 enum class PlayerRole : qint8 { None, Server, Client }; // None = 0, Server = 1,..
 enum class GameState : int { Menu, Connecting, Playing, Finished, StartSelect };
@@ -43,6 +46,8 @@ class Widget : public QWidget {
 
     void startServer(QString port);
     void startClient(QString ip, QString port);
+    void startUdpServer(QString name, QString gameport);
+    void startUdpClient();
     void requestDisconnect();
     void sendMove(quint8, quint8, quint8, quint8);
 
@@ -53,6 +58,8 @@ class Widget : public QWidget {
                      bool positive); // type = 1: connect, 2 disconnect, positive =true good,
                                      // positive = false, smth unexpected
     void fromGame(QString currentBoard);
+
+    void UdpHostList(QList<std::tuple<QString, QString, QString>> hosts);
 
   private slots:
 
@@ -79,7 +86,7 @@ class Widget : public QWidget {
 
     void updateUIMenu(GameState state);
 
-
+    void onUdpItemClicked(QListWidgetItem *item);
 
   protected:
     void resizeEvent(QResizeEvent *event) override;
@@ -92,8 +99,8 @@ class Widget : public QWidget {
     QGraphicsView *view;
     QGraphicsRectItem *grid;
 
-    Piece* _gridPieces[8][8];
-    Piece* _selectedPiece = nullptr;
+    Piece *_gridPieces[8][8];
+    Piece *_selectedPiece = nullptr;
 
     QAction *serverStart;
     QAction *clientStart;
