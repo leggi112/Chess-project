@@ -51,7 +51,7 @@ bool isMoveValidRaw(const Board &board, Move move, std::optional<Move> lastMove)
  * @brief Validate if king move is possible
  *
  * @param board Reference to the entire board
- * @param move struct with sourve and target position
+ * @param move struct with source and target position
  */
 bool isvalidKing(const Board &board, Move move);
 
@@ -59,7 +59,7 @@ bool isvalidKing(const Board &board, Move move);
  * @brief Validate if queen move is possible
  *
  * @param board Reference to the entire board
- * @param move struct with sourve and target position
+ * @param move struct with source and target position
  */
 bool isvalidQueen(const Board &board, Move move);
 
@@ -67,7 +67,7 @@ bool isvalidQueen(const Board &board, Move move);
  * @brief Validate if pawn move is possible
  *
  * @param board Reference to the entire board
- * @param move struct with sourve and target position
+ * @param move struct with source and target position
  * @param lastMove Last move to check en-passant
  */
 bool isvalidPawn(const Board &board, Move move, std::optional<Move> lastMove);
@@ -76,7 +76,7 @@ bool isvalidPawn(const Board &board, Move move, std::optional<Move> lastMove);
  * @brief Validate if knight move is possible
  *
  * @param board Reference to the entire board
- * @param move struct with sourve and target position
+ * @param move struct with source and target position
  */
 bool isvalidKnight(const Board &board, Move move);
 
@@ -84,7 +84,7 @@ bool isvalidKnight(const Board &board, Move move);
  * @brief Validate if bishop move is possible
  *
  * @param board Reference to the entire board
- * @param move struct with sourve and target position
+ * @param move struct with source and target position
  */
 bool isvalidBishop(const Board &board, Move move);
 
@@ -92,6 +92,6 @@ bool isvalidBishop(const Board &board, Move move);
  * @brief Validate if rook move is possible
  *
  * @param board Reference to the entire board
- * @param move struct with sourve and target position
+ * @param move struct with source and target position
  */
 bool isvalidRook(const Board &board, Move move);
