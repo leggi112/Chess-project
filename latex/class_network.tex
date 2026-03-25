@@ -18,8 +18,14 @@ void {\bfseries start\+Client} (QString ip, QString port)
 \Hypertarget{class_network_ae4bb56f598489165e8b29a683d147037}\label{class_network_ae4bb56f598489165e8b29a683d147037}
 void {\bfseries request\+Disconnect} ()
 \item
-\Hypertarget{class_network_a941bc854846a0ea501e59d3cb6800fb2}\label{class_network_a941bc854846a0ea501e59d3cb6800fb2}
-void {\bfseries from\+Game} (const QByte\+Array \&message)
+\Hypertarget{class_network_aa030b85812c6f44b2dd1474e74188972}\label{class_network_aa030b85812c6f44b2dd1474e74188972}
+void {\bfseries from\+Game} (QByte\+Array message)
+\item
+\Hypertarget{class_network_a069c2fb4252897c311840e50469cfbe1}\label{class_network_a069c2fb4252897c311840e50469cfbe1}
+void {\bfseries start\+Broadcast} (QString name, QString game\+Port)
+\item
+\Hypertarget{class_network_a057517f17f8a1317630b9cc8dc45bacb}\label{class_network_a057517f17f8a1317630b9cc8dc45bacb}
+void {\bfseries start\+Listening\+For\+Bc} ()
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Signals}
 \begin{DoxyCompactItemize}
@@ -29,6 +35,9 @@ void {\bfseries to\+Gui} (qint8 type, QString message, bool positive)
 \item
 \Hypertarget{class_network_a129d8025e65baa590bce6a999b7c32ce}\label{class_network_a129d8025e65baa590bce6a999b7c32ce}
 void {\bfseries to\+Game} (QByte\+Array message)
+\item
+\Hypertarget{class_network_acd698484e1516e7f8c8a825181135844}\label{class_network_acd698484e1516e7f8c8a825181135844}
+void {\bfseries Udp\+Hosts\+To\+Gui} (QList$<$ std::\+tuple$<$ QString, QString, QString $>$ $>$ hosts)
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}

@@ -9,6 +9,7 @@ var class_game =
     [ "makeMove", "class_game.html#a07b0d484a17d3737d7d3accd7485fb9a", null ],
     [ "pawnUpgrade", "class_game.html#a92edb33240061d50b8ab77d4dc1a0e53", null ],
     [ "setGroupNumber", "class_game.html#a42b215aceaf5a9ac89256f51d2ab41cf", null ],
+    [ "TCPToVector", "class_game.html#a8e27ba4d2152639bac7a17ed1e7cb5fd", null ],
     [ "toFEN", "class_game.html#a4be0bbfc29c68aec37e61626ebfe1414", null ],
     [ "board", "class_game.html#af5bc546b0c766ecf2f7e008f750832ed", null ],
     [ "lastMove", "class_game.html#a34fc103b899b7789684ebb135b1b7520", null ],
