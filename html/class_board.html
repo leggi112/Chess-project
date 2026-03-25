@@ -94,25 +94,188 @@ $(function(){initNavTree('class_board.html','','class_board-members'); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a9ee491d4fea680cf69b033374a9fdfcb" id="r_a9ee491d4fea680cf69b033374a9fdfcb"><td class="memItemLeft"><a id="a9ee491d4fea680cf69b033374a9fdfcb" name="a9ee491d4fea680cf69b033374a9fdfcb"></a>
-&#160;</td><td class="memItemRight"><b>Board</b> ()</td></tr>
-<tr class="memdesc:a9ee491d4fea680cf69b033374a9fdfcb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Konstructor of the board instance. <br /></td></tr>
-<tr class="memitem:ad7d3fa823fc6501f92222354853e4e86" id="r_ad7d3fa823fc6501f92222354853e4e86"><td class="memItemLeft"><a id="ad7d3fa823fc6501f92222354853e4e86" name="ad7d3fa823fc6501f92222354853e4e86"></a>
-bool&#160;</td><td class="memItemRight"><b>movePiece</b> (<a class="el" href="struct_move.html">Move</a> move)</td></tr>
-<tr class="memdesc:ad7d3fa823fc6501f92222354853e4e86"><td class="mdescLeft">&#160;</td><td class="mdescRight">move a piece <br /></td></tr>
-<tr class="memitem:aa4cbb8397aed250d280cd95768ee9c17" id="r_aa4cbb8397aed250d280cd95768ee9c17"><td class="memItemLeft"><a id="aa4cbb8397aed250d280cd95768ee9c17" name="aa4cbb8397aed250d280cd95768ee9c17"></a>
-void&#160;</td><td class="memItemRight"><b>promotePawn</b> (int row, int col, PieceType piece)</td></tr>
-<tr class="memdesc:aa4cbb8397aed250d280cd95768ee9c17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Promote a pown if at the other side. <br /></td></tr>
-<tr class="memitem:ad5b436ca96cf522bbe33b58065114c96" id="r_ad5b436ca96cf522bbe33b58065114c96"><td class="memItemLeft"><a id="ad5b436ca96cf522bbe33b58065114c96" name="ad5b436ca96cf522bbe33b58065114c96"></a>
-const std::optional&lt; <a class="el" href="class_piece.html">Piece</a> &gt; &amp;&#160;</td><td class="memItemRight"><b>at</b> (int row, int col) const</td></tr>
-<tr class="memdesc:ad5b436ca96cf522bbe33b58065114c96"><td class="mdescLeft">&#160;</td><td class="mdescRight">access a position <br /></td></tr>
-<tr class="memitem:a1168a8f6e191768d822c387621ef4010" id="r_a1168a8f6e191768d822c387621ef4010"><td class="memItemLeft"><a id="a1168a8f6e191768d822c387621ef4010" name="a1168a8f6e191768d822c387621ef4010"></a>
-void&#160;</td><td class="memItemRight"><b>clearField</b> (int row, int col)</td></tr>
-<tr class="memdesc:a1168a8f6e191768d822c387621ef4010"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear a field after en-passant. <br /></td></tr>
-<tr class="memitem:ab2c295a70e0705a584f7c3cfd0f2222b" id="r_ab2c295a70e0705a584f7c3cfd0f2222b"><td class="memItemLeft"><a id="ab2c295a70e0705a584f7c3cfd0f2222b" name="ab2c295a70e0705a584f7c3cfd0f2222b"></a>
-std::string&#160;</td><td class="memItemRight"><b>toFEN</b> () const</td></tr>
-<tr class="memdesc:ab2c295a70e0705a584f7c3cfd0f2222b"><td class="mdescLeft">&#160;</td><td class="mdescRight">create fen to export to UI <br /></td></tr>
+<tr class="memitem:a9ee491d4fea680cf69b033374a9fdfcb" id="r_a9ee491d4fea680cf69b033374a9fdfcb"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9ee491d4fea680cf69b033374a9fdfcb">Board</a> ()</td></tr>
+<tr class="memdesc:a9ee491d4fea680cf69b033374a9fdfcb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes the board with the standard chess starting position.  <br /></td></tr>
+<tr class="memitem:ad7d3fa823fc6501f92222354853e4e86" id="r_ad7d3fa823fc6501f92222354853e4e86"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad7d3fa823fc6501f92222354853e4e86">movePiece</a> (<a class="el" href="struct_move.html">Move</a> move)</td></tr>
+<tr class="memdesc:ad7d3fa823fc6501f92222354853e4e86"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves a piece from one position to another without validation.  <br /></td></tr>
+<tr class="memitem:aa4cbb8397aed250d280cd95768ee9c17" id="r_aa4cbb8397aed250d280cd95768ee9c17"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa4cbb8397aed250d280cd95768ee9c17">promotePawn</a> (int row, int col, PieceType piece)</td></tr>
+<tr class="memdesc:aa4cbb8397aed250d280cd95768ee9c17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Promotes a pawn to a different piece type.  <br /></td></tr>
+<tr class="memitem:ad5b436ca96cf522bbe33b58065114c96" id="r_ad5b436ca96cf522bbe33b58065114c96"><td class="memItemLeft">const std::optional&lt; <a class="el" href="class_piece.html">Piece</a> &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ad5b436ca96cf522bbe33b58065114c96">at</a> (int row, int col) const</td></tr>
+<tr class="memdesc:ad5b436ca96cf522bbe33b58065114c96"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a read-only reference to the piece at the given position.  <br /></td></tr>
+<tr class="memitem:a1168a8f6e191768d822c387621ef4010" id="r_a1168a8f6e191768d822c387621ef4010"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1168a8f6e191768d822c387621ef4010">clearField</a> (int row, int col)</td></tr>
+<tr class="memdesc:a1168a8f6e191768d822c387621ef4010"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears a field by removing any piece on it.  <br /></td></tr>
+<tr class="memitem:ab2c295a70e0705a584f7c3cfd0f2222b" id="r_ab2c295a70e0705a584f7c3cfd0f2222b"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#ab2c295a70e0705a584f7c3cfd0f2222b">toFEN</a> () const</td></tr>
+<tr class="memdesc:ab2c295a70e0705a584f7c3cfd0f2222b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exports the current board state as a FEN position string.  <br /></td></tr>
 </table>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a9ee491d4fea680cf69b033374a9fdfcb" name="a9ee491d4fea680cf69b033374a9fdfcb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ee491d4fea680cf69b033374a9fdfcb">&#9670;&#160;</a></span>Board()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Board::Board </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Initializes the board with the standard chess starting position. </p>
+<p>White pieces on rows 0–1, black pieces on rows 6–7. </p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="ad5b436ca96cf522bbe33b58065114c96" name="ad5b436ca96cf522bbe33b58065114c96"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5b436ca96cf522bbe33b58065114c96">&#9670;&#160;</a></span>at()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::optional&lt; <a class="el" href="class_piece.html">Piece</a> &gt; &amp; Board::at </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>row</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>col</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns a read-only reference to the piece at the given position. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">row</td><td>Row index (0–7). </td></tr>
+    <tr><td class="paramname">col</td><td>Column index (0–7). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to an optional <a class="el" href="class_piece.html">Piece</a> — empty if the field is unoccupied. </dd></dl>
+
+</div>
+</div>
+<a id="a1168a8f6e191768d822c387621ef4010" name="a1168a8f6e191768d822c387621ef4010"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1168a8f6e191768d822c387621ef4010">&#9670;&#160;</a></span>clearField()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Board::clearField </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>row</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>col</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Clears a field by removing any piece on it. </p>
+<p>Used for en passant captures, where the captured pawn does not occupy the destination field of the capturing move.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">row</td><td>Row of the field to clear. </td></tr>
+    <tr><td class="paramname">col</td><td>Column of the field to clear. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ad7d3fa823fc6501f92222354853e4e86" name="ad7d3fa823fc6501f92222354853e4e86"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7d3fa823fc6501f92222354853e4e86">&#9670;&#160;</a></span>movePiece()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Board::movePiece </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_move.html">Move</a></td>          <td class="paramname"><span class="paramname"><em>move</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Moves a piece from one position to another without validation. </p>
+<p>Overwrites the target field and clears the source field. Marks the moved piece as having moved (relevant for castling and pawn double moves).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">move</td><td>Source and destination coordinates. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true (always succeeds; validation is the caller's responsibility). </dd></dl>
+
+</div>
+</div>
+<a id="aa4cbb8397aed250d280cd95768ee9c17" name="aa4cbb8397aed250d280cd95768ee9c17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4cbb8397aed250d280cd95768ee9c17">&#9670;&#160;</a></span>promotePawn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Board::promotePawn </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>row</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>col</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">PieceType</td>          <td class="paramname"><span class="paramname"><em>piece</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Promotes a pawn to a different piece type. </p>
+<p>Called by <a class="el" href="class_game.html#a92edb33240061d50b8ab77d4dc1a0e53" title="Called when pawn was upgraded to update color, state and piece.">Game::pawnUpgrade()</a> after the user has selected the promotion piece.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">row</td><td>Row of the pawn to promote. </td></tr>
+    <tr><td class="paramname">col</td><td>Column of the pawn to promote. </td></tr>
+    <tr><td class="paramname">piece</td><td>The piece type to promote to. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ab2c295a70e0705a584f7c3cfd0f2222b" name="ab2c295a70e0705a584f7c3cfd0f2222b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2c295a70e0705a584f7c3cfd0f2222b">&#9670;&#160;</a></span>toFEN()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string Board::toFEN </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Exports the current board state as a FEN position string. </p>
+<p>Uses single characters per piece (uppercase = white, lowercase = black). Empty squares are represented as '0'.</p>
+<dl class="section return"><dt>Returns</dt><dd>FEN position string for the current board. </dd></dl>
+
+</div>
+</div>
 <hr/>The documentation for this class was generated from the following files:<ul>
 <li>schach/logic/include/<a class="el" href="board_8hpp_source.html">board.hpp</a></li>
 <li>schach/logic/src/<b>board.cpp</b></li>

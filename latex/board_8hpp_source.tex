@@ -9,18 +9,23 @@
 \DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <array>}}
 \DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <optional>}}
 \DoxyCodeLine{00007\ }
-\DoxyCodeLine{00013\ }
-\DoxyCodeLine{00014\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_board_a9ee491d4fea680cf69b033374a9fdfcb}{Board}}\ \{}
-\DoxyCodeLine{00015\ \ \ \textcolor{keyword}{private}:}
-\DoxyCodeLine{00016\ \ \ \ \ std::array<std::array<std::optional<Piece>,\ 8>,\ 8>\ grid;}
-\DoxyCodeLine{00017\ }
-\DoxyCodeLine{00018\ \ \ \textcolor{keyword}{public}:}
-\DoxyCodeLine{00019\ \ \ \ \ \doxymbox{\hyperlink{class_board_a9ee491d4fea680cf69b033374a9fdfcb}{Board}}();\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_board_ad7d3fa823fc6501f92222354853e4e86}{movePiece}}(\doxymbox{\hyperlink{struct_move}{Move}}\ move);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_board_aa4cbb8397aed250d280cd95768ee9c17}{promotePawn}}(\textcolor{keywordtype}{int}\ row,\ \textcolor{keywordtype}{int}\ col,\ PieceType\ piece);\ \ \ \ }
-\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keyword}{const}\ std::optional<Piece>\ \&\doxymbox{\hyperlink{class_board_ad5b436ca96cf522bbe33b58065114c96}{at}}(\textcolor{keywordtype}{int}\ row,\ \textcolor{keywordtype}{int}\ col)\ \textcolor{keyword}{const};\ }
-\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_board_a1168a8f6e191768d822c387621ef4010}{clearField}}(\textcolor{keywordtype}{int}\ row,\ \textcolor{keywordtype}{int}\ col);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{00024\ \ \ \ \ std::string\ \doxymbox{\hyperlink{class_board_ab2c295a70e0705a584f7c3cfd0f2222b}{toFEN}}()\ \textcolor{keyword}{const};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{00025\ \};}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_board_a9ee491d4fea680cf69b033374a9fdfcb}{Board}}\ \{}
+\DoxyCodeLine{00017\ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00023\ \ \ \ \ \doxymbox{\hyperlink{class_board_a9ee491d4fea680cf69b033374a9fdfcb}{Board}}();}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_board_ad7d3fa823fc6501f92222354853e4e86}{movePiece}}(\doxymbox{\hyperlink{struct_move}{Move}}\ move);}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_board_aa4cbb8397aed250d280cd95768ee9c17}{promotePawn}}(\textcolor{keywordtype}{int}\ row,\ \textcolor{keywordtype}{int}\ col,\ PieceType\ piece);}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keyword}{const}\ std::optional<Piece>\ \&\doxymbox{\hyperlink{class_board_ad5b436ca96cf522bbe33b58065114c96}{at}}(\textcolor{keywordtype}{int}\ row,\ \textcolor{keywordtype}{int}\ col)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_board_a1168a8f6e191768d822c387621ef4010}{clearField}}(\textcolor{keywordtype}{int}\ row,\ \textcolor{keywordtype}{int}\ col);}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00075\ \ \ \ \ std::string\ \doxymbox{\hyperlink{class_board_ab2c295a70e0705a584f7c3cfd0f2222b}{toFEN}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00078\ \ \ \ \ std::array<std::array<std::optional<Piece>,\ 8>,\ 8>\ grid;\ }
+\DoxyCodeLine{00079\ \};}
 
 \end{DoxyCode}

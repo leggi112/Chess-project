@@ -41,20 +41,25 @@
 \DoxyCodeLine{00043\ \ \ \ \ std::string\ \doxymbox{\hyperlink{class_game_a4be0bbfc29c68aec37e61626ebfe1414}{toFEN}}()\ \textcolor{keyword}{const};\ }
 \DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordtype}{int}\ getCount()\ \textcolor{keyword}{const};}
 \DoxyCodeLine{00045\ \ \ \ \ Color\ getColor()\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_game_a92edb33240061d50b8ab77d4dc1a0e53}{pawnUpgrade}}(PieceType\ piece);\ }
-\DoxyCodeLine{00047\ \ \ \ \ std::optional<Move>\ lastMove;}
-\DoxyCodeLine{00048\ \ \ \ \ std::vector<uint8\_t>\ \doxymbox{\hyperlink{class_game_a7a606df8636b706ccc5382788234a2f8}{exportTCPMove}}();\ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{00049\ \ \ \ \ std::vector<uint8\_t>\ \doxymbox{\hyperlink{class_game_a1c388d030ae9f05bfc2deefd206cf56d}{exportTCPResponse}}();\ \ \ \ \ \ \ }
-\DoxyCodeLine{00050\ \ \ \ \ std::vector<uint8\_t>\ \doxymbox{\hyperlink{class_game_a924f17f9440907cc73274e4bd1cffe26}{exportTCPStart}}(\textcolor{keywordtype}{int}\ starter,\ \textcolor{keywordtype}{int}\ groupNumber);\ }
-\DoxyCodeLine{00051\ \ \ \ \ std::vector<uint8\_t>\ \doxymbox{\hyperlink{class_game_a6d44ddbcfb11ca5ac8128e02bc647823}{exportTCPStartResponse}}();\ \ }
-\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_game_a42b215aceaf5a9ac89256f51d2ab41cf}{setGroupNumber}}(\textcolor{keywordtype}{int}\ groupNumber);\ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{00053\ }
-\DoxyCodeLine{00054\ \ \ \textcolor{keyword}{private}:}
-\DoxyCodeLine{00055\ \ \ \ \ Color\ color\ =\ Color::White;\ }
-\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordtype}{int}\ \_count\ =\ 0;}
-\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_lastMoveWasCapture\ =\ \textcolor{keyword}{false};}
-\DoxyCodeLine{00058\ \ \ \ \ std::optional<PieceType>\ \_promotedPiece;\ }
-\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keywordtype}{int}\ \_groupNumber\ =\ 0;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{00060\ \};}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_game_a92edb33240061d50b8ab77d4dc1a0e53}{pawnUpgrade}}(}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ PieceType\ piece);\ }
+\DoxyCodeLine{00048\ \ \ \ \ std::optional<Move>\ lastMove;}
+\DoxyCodeLine{00049\ \ \ \ \ std::vector<uint8\_t>}
+\DoxyCodeLine{00050\ \ \ \ \ \doxymbox{\hyperlink{class_game_a7a606df8636b706ccc5382788234a2f8}{exportTCPMove}}();\ }
+\DoxyCodeLine{00051\ \ \ \ \ std::vector<uint8\_t>}
+\DoxyCodeLine{00052\ \ \ \ \ \doxymbox{\hyperlink{class_game_a1c388d030ae9f05bfc2deefd206cf56d}{exportTCPResponse}}();\ }
+\DoxyCodeLine{00053\ \ \ \ \ std::vector<uint8\_t>\ \doxymbox{\hyperlink{class_game_a924f17f9440907cc73274e4bd1cffe26}{exportTCPStart}}(\textcolor{keywordtype}{int}\ starter,}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ groupNumber);\ }
+\DoxyCodeLine{00055\ \ \ \ \ std::vector<uint8\_t>}
+\DoxyCodeLine{00056\ \ \ \ \ \doxymbox{\hyperlink{class_game_a6d44ddbcfb11ca5ac8128e02bc647823}{exportTCPStartResponse}}();\ }
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_game_a42b215aceaf5a9ac89256f51d2ab41cf}{setGroupNumber}}(\textcolor{keywordtype}{int}\ groupNumber);\ }
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00060\ \ \ \ \ Color\ color\ =\ Color::White;\ }
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keywordtype}{int}\ \_count\ =\ 0;}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_lastMoveWasCapture\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00063\ \ \ \ \ std::optional<PieceType>\ \_promotedPiece;\ }
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordtype}{int}\ \_groupNumber\ =\ 0;\ }
+\DoxyCodeLine{00065\ \};}
 
 \end{DoxyCode}

@@ -38,9 +38,18 @@ bool iterateAll(const Board &board, Color color);
 
 class Game {
   public:
-    Board board;
+    Board board;                          ///< Construct the board
     GameState state = GameState::Running; ///< Current gamestate
-    void makeMove(Move move);             ///< Make a move
+    /**
+     * @brief Manage the validation and execution of a move.
+     *
+     * This function if the core of the entire chess logic.
+     * Check if the move is possible, if so update the board,
+     *
+     *
+     * @param move Source and destination coordinates.
+     */
+    void makeMove(Move move);
     std::string toFEN() const; ///< Export entire board and additional information into a FEN string
     int getCount() const;
     Color getColor() const;
