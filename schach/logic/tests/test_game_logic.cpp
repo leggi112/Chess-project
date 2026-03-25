@@ -127,5 +127,5 @@ TEST(ExportTCPMove, MovePawn1030) {
     // Move pawn 2 tiles ahead
     game.makeMove({1, 0, 3, 0});
     std::vector<uint8_t> tcpMove = {0x03, 0x05, 0x00, 0x01, 0x00, 0x03, 0x00};
-    EXPECT_EQ(game.exportTCPMove({1, 0, 3, 0}), tcpMove);
+    EXPECT_EQ(game.exportTCPMove(), tcpMove);
 }
