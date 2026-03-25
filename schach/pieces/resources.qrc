@@ -1,0 +1,16 @@
+<RCC>
+    <qresource prefix="/">
+        <file>bishop-b.svg</file>
+        <file>bishop-w.svg</file>
+        <file>king-b.svg</file>
+        <file>king-w.svg</file>
+        <file>knight-b.svg</file>
+        <file>knight-w.svg</file>
+        <file>pawn-b.svg</file>
+        <file>pawn-w.svg</file>
+        <file>queen-b.svg</file>
+        <file>queen-w.svg</file>
+        <file>rook-b.svg</file>
+        <file>rook-w.svg</file>
+    </qresource>
+</RCC>

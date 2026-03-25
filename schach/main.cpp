@@ -8,11 +8,11 @@ int main(int argc, char *argv[]) {
     QApplication a(argc, argv);
     Widget w;
 
-    if (argc > 1) {
-        w.setNewWindow();
-        w.setWindowTitle("Cool Chess - " + QString(argv[1]));
-        // TODO: make window title for original window as well
-    };
+    // if (argc > 1) {
+    //     w.setNewWindow(QString(argv[1]));
+    //     w.setWindowTitle("Cool Chess - " + QString(argv[1]));
+    //     // TODO: make window title for original window as well
+    // };
 
     Network network = Network();
 

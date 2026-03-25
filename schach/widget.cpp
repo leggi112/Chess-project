@@ -13,16 +13,23 @@
 #include <QPushButton>
 #include <QRandomGenerator>
 
+
 // TODO:
 /* Get signal from logic: where pieces are, who starts, if stuff like en passant possible
  * Send signal back to logic: where pieces are right now
  *
+ *
  *  */
 
 Widget::Widget(QWidget *parent)
-    : QWidget(parent), ui(new Ui::Widget), _clickConnect(false), _sucessConnect(true),
-      _clickPlay(false), _playerTypeSel(false), _ip("0"), _playerType(PlayerRole::None) {
+    : QWidget(parent), ui(new Ui::Widget), _ip("0"), _playerType(PlayerRole::None),_isClone(false) {
     ui->setupUi(this);
+
+    for (int i = 0; i<8;i++) {
+        for (int j=0; j<8;j++){
+            _gridPieces[i][j] = nullptr;
+        }
+    }
 
     initMenu();
     initBoard();
@@ -32,7 +39,21 @@ Widget::Widget(QWidget *parent)
 
 Widget::~Widget() { delete ui; }
 
+
+//------Network Connection------//
+
 void Widget::fromNetwork(qint8 type, QString message, bool positive) {
+    if (type == 2) {
+        ui->statusDisplay->append("Disconnected");
+
+        if(_isClone) {
+            this->close();
+        } else {
+            initMenu();
+            ui->statusDisplay->append("Disconnected from network, game ended automatically.");
+        }
+        return;
+    }
     _connectionType = type;
     _networkMsg = message;
     _sucessConnect = positive;
@@ -42,23 +63,28 @@ void Widget::fromNetwork(qint8 type, QString message, bool positive) {
 
 void Widget::networkResponse() {
     ui->statusDisplay->append(_networkMsg);
+
     if (_sucessConnect) {
-        ui->statusDisplay->append("Connection successful!");
-        updateUIMenu(GameState::Playing);
-        //_clickConnect = true;
+        //ui->statusDisplay->append("Connection successful!"); //I let network handle the msg display
+        updateUIMenu(GameState::StartSelect);
 
     } else {
-        ui->statusDisplay->append("CONNECTION UNSUCCESSFUL!!!");
+        //ui->statusDisplay->append("Please check IP/Port input and select a desired role again.");
         updateUIMenu(GameState::Menu);
     };
 }
 
+//------Logic Connection------//
+
+
+
+
+//------MENU------//
 void Widget::initMenu() {
 
     _playerType = PlayerRole::None;
     _ip = "0";
     _port = "0";
-    //_clickConnect = false;
 
     ui->ipBox->clear();
     ui->portBox->clear();
@@ -66,14 +92,7 @@ void Widget::initMenu() {
 
     updateUIMenu(GameState::Menu); // buttons
 
-    /*
-    if(_playerTypeSel) {
-        ui->connectButton->setEnabled(true);
-    }
-    if(_clickConnect) {
-        ui->disconnectButton->setEnabled(true);
-    }
-    */
+
 }
 
 void Widget::updateUIMenu(GameState state) {
@@ -95,7 +114,13 @@ void Widget::updateUIMenu(GameState state) {
         ui->disconnectButton->setEnabled(true);
         ui->connectionType->setEnabled(false);
         ui->playButton->setEnabled(true);
-        ui->statusDisplay->append("Ready to play!");
+        //ui->statusDisplay->append("Ready to play!");
+        break;
+    case GameState::StartSelect:
+        ui->connectButton->setEnabled(false);
+        ui->disconnectButton->setEnabled(true);
+        ui->connectionType->setEnabled(false);
+        ui->playButton->setEnabled(false);
         break;
     case GameState::Finished:
         break;
@@ -103,81 +128,6 @@ void Widget::updateUIMenu(GameState state) {
         break;
     };
 }
-
-void Widget::clickBoard(int i, int j) {
-    qDebug() << "Button clicked on row: " << i << "col: " << j;
-    /*
-     TODO:
-        - REcognise piece clicked
-        - Move piece to destination
-        - (opt. show available paths)
-     */
-}
-
-void Widget::initBoard() {
-    // CHESSBOARD
-    board = new QGraphicsScene(this);
-
-    // make 64 grids, make 8x8 push buttons and .addWidget
-    int gridSize = 8;
-    int x;
-    int y;
-
-    for (int i = 0; i < 8; i++) {
-        for (int j = 0; j < 8; j++) {
-            x = j * gridSize;
-            y = i * gridSize;
-            QGraphicsRectItem *grid = board->addRect(x, y, gridSize, gridSize);
-            QPushButton *button = new QPushButton();
-
-            if ((i + j) % 2 == 0) {
-                grid->setBrush(QBrush(QColor(238, 238, 210)));
-                grid->setPen(Qt::NoPen);
-            } else {
-                grid->setBrush(QBrush(QColor(118, 150, 86)));
-                grid->setPen(Qt::NoPen);
-            }
-
-            button->setFixedSize(gridSize, gridSize);
-            button->setStyleSheet("background: transparent; border:none; color: transparent;");
-
-            QGraphicsProxyWidget *bomba = board->addWidget(button);
-            bomba->setPos(x, y);
-
-            connect(button, &QPushButton::clicked, this, [this, i, j]() { clickBoard(i, j); });
-        }
-    };
-
-    // map board onto a container
-    ui->boardContainer->setScene(board);
-
-    /*
-    QGraphicsView *view = new QGraphicsView(board,this);
-    view->show();
-    */
-
-    // END CHESSBOARD
-}
-
-//------EVENTS------
-// auto fit the board to container
-void Widget::showEvent(QShowEvent *event) {
-    QWidget::showEvent(event);
-    ui->boardContainer->fitInView(board->sceneRect(), Qt::KeepAspectRatio);
-}
-
-// auto fit when resize window
-void Widget::resizeEvent(QResizeEvent *event) {
-    QWidget::resizeEvent(event);
-
-    if (board) {
-        ui->boardContainer->fitInView(board->sceneRect(), Qt::KeepAspectRatio);
-    };
-}
-
-void Widget::on_groupBox_clicked() {}
-
-// THE START MENU!!!
 
 void Widget::on_serverConnect_clicked() {
     _playerType = PlayerRole::Server;
@@ -220,19 +170,27 @@ void Widget::on_connectButton_clicked() {
 
 void Widget::on_disconnectButton_clicked() {
 
-    // _clickConnect = false;
-    // _playerTypeSel = false;
     ui->statusDisplay->append("Disconnected.");
+    if (_otherWin) {
+        _otherWin->fromNetwork(2, "Opp disconnected",true); //fake signal from network, to disconnect the other window
+        _otherWin->_otherWin = nullptr; //ptr to main set to null
+        _otherWin = nullptr;
+    }
     // send signal to network
     emit requestDisconnect();
-    initMenu();
+    if (_isClone) {
+        this->close(); //close newly opened window
+    } else {
+        initMenu();
+    };
+
 }
 
 void Widget::gamemodeSelect() {
     QMenu *startSel = new QMenu(this);
 
-    serverStart = new QAction("Server", this);
-    clientStart = new QAction("Client", this);
+    serverStart = new QAction("Server (White)", this);
+    clientStart = new QAction("Client (Black)", this);
     randStart = new QAction("Random", this);
     startSel->addAction(serverStart);
     startSel->addAction(clientStart);
@@ -242,72 +200,194 @@ void Widget::gamemodeSelect() {
 
     connect(serverStart, &QAction::triggered, this, [this]() {
         qDebug() << "Game starts w/ Server (White)";
+        updateUIMenu(GameState::Playing);
         // display to box
         _whodis = 0;
-        ui->gamemodeButton->setText("Sever");
+        ui->gamemodeButton->setText("Sever (White)");
     });
 
     connect(clientStart, &QAction::triggered, this, [this]() {
         qDebug() << "Game starts w/ Client (Black)";
+        updateUIMenu(GameState::Playing);
         // display to box
         _whodis = 1;
-        ui->gamemodeButton->setText("Client");
+        ui->gamemodeButton->setText("Client (Black)");
     });
 
     connect(randStart, &QAction::triggered, this, [this]() {
+        updateUIMenu(GameState::Playing);
         _whodis = QRandomGenerator::global()->bounded(0, 2);
         ui->gamemodeButton->setText("Random");
 
-        // if (_whodis == 0){
-        //     qDebug() << "Game starts w/ Server (White)";
-        //     //display to box
-
-        // } else {
-        //     qDebug() << "Game starts w/ Client (Black)";
-        //     //display to box
-        // }
     });
 }
 
-void Widget::playStatus() {
-    ui->statusDisplay->append("Game starts!");
-    (_whodis == 0) ? ui->statusDisplay->append("Server's turn!")
-                   : ui->statusDisplay->append("Client's turn!");
-}
-
 void Widget::on_playButton_clicked() {
-    // if(_clickConnect){
-    //     _clickPlay = true;
-    //
-    //     playStatus();
 
-    // } else {
-    //     //display: gotta connect first!
-    //     ui->statusDisplay->append("you gotta connect first!");
-    // }
 
     ui->statusDisplay->append("Game started!!!");
     QString start = (_whodis == 0) ? "Server" : "Client";
     ui->statusDisplay->append(start + " moves first.");
     ui->playButton->setEnabled(false);
 
-    // open another window
-    QString program = QCoreApplication::applicationFilePath(); // for setProgram
-    QStringList args;                                          // for setArguments
-    args = (_playerType == PlayerRole::Client) ? args << "server" : args << "client";
-    QProcess::startDetached(program, args);
+           // open another window
+           // QString program = QCoreApplication::applicationFilePath(); // for setProgram
+           // QStringList args;                                          // for setArguments
+           // args = (_playerType == PlayerRole::Client) ? args << "server" : args << "client";
+           // QProcess::startDetached(program, args); //this hinders the network connection by creating two indep. networks
 
-    // ui->statusDisplay->append("Opened another window for " + ));
+
+    Widget *oppWindow = new Widget();
+
+    if (this->_playerType == PlayerRole::Client) {
+        oppWindow->setNewWindow("server");
+        oppWindow->setWindowTitle("Cool Chess - Server (White)");
+
+    } else {
+        oppWindow->setNewWindow("client");
+        oppWindow->setWindowTitle("Cool Chess - Client (Black)");
+    }
+    //connect the two windows tgt
+    oppWindow->_otherWin = this;
+    this->_otherWin = oppWindow;
+    oppWindow->show();
+
 }
 
-void Widget::setNewWindow() {
-    switch (_playerType) {
-    case PlayerRole::Client:
+
+//------BOARD------
+void Widget::clickBoard(int i, int j) {
+    qDebug() << "Button clicked on row: " << i << "col: " << j;
+    /*
+     TODO:
+        - Check if a piece is clicked
+        - Move piece to destination
+        - (opt. show available paths)
+     */
+}
+
+void Widget::initBoard() {
+    // CHESSBOARD
+    board = new QGraphicsScene(this);
+
+    // make 64 grids, make 8x8 push buttons and .addWidget
+    int gridSize = 8;
+    int x;
+    int y;
+
+    for (int i = 0; i < 8; i++) {
+        for (int j = 0; j < 8; j++) {
+            x = j * gridSize;
+            y = i * gridSize;
+            QGraphicsRectItem *grid = board->addRect(x, y, gridSize, gridSize);
+            QPushButton *button = new QPushButton();
+
+            if ((i + j) % 2 == 0) {
+                grid->setBrush(QBrush(QColor(238, 238, 210)));
+                grid->setPen(Qt::NoPen);
+            } else {
+                grid->setBrush(QBrush(QColor(118, 150, 86)));
+                grid->setPen(Qt::NoPen);
+            }
+
+            button->setFixedSize(gridSize, gridSize);
+            button->setStyleSheet("background: transparent; border:none; color: transparent;");
+
+            QGraphicsProxyWidget *bomba = board->addWidget(button);
+            bomba->setPos(x, y);
+
+            connect(button, &QPushButton::clicked, this, [this, i, j]() { clickBoard(i, j); });
+        }
+    };
+
+    //Pieces test
+    QString testPath = ":/queen-w.svg";
+
+    int size = 8;
+    _gridPieces[4][4] = new Piece(board,size,testPath,4,4,"Q",Side::White);
+
+
+    // map board onto a container
+    ui->boardContainer->setScene(board);
+
+    // END CHESSBOARD
+}
+
+//------PIECES------
+Piece::Piece(QGraphicsScene *board, int gridSize, const QString &filename, int row, int col, QString type, Side colour)
+    :_row(row), _col(col), _type(type),_colour(colour)
+{
+    _pieceIcon = new QGraphicsSvgItem(filename);
+    board->addItem(_pieceIcon);
+
+    //scale the pieces
+    qreal targetSize = 0.85*gridSize;
+    qreal currentSize = _pieceIcon->boundingRect().width();
+
+    if (currentSize > 0 ){
+        qreal ratio = targetSize/currentSize;
+        _pieceIcon->setScale(ratio);
+    }
+
+    //center
+    qreal offset = (gridSize-targetSize) / 2.0;
+
+    _pieceIcon->setPos(col*gridSize+offset,row*gridSize+offset);
+    _pieceIcon->setZValue(1); //on top of board
+}
+
+
+
+//------STATUS BOX------
+void Widget::playStatus() {
+    ui->statusDisplay->append("Game starts!");
+    (_whodis == 0) ? ui->statusDisplay->append("Server's turn!")
+                   : ui->statusDisplay->append("Client's turn!");
+}
+
+
+
+//------EVENTS------
+// auto fit the board to container
+void Widget::showEvent(QShowEvent *event) {
+    QWidget::showEvent(event);
+    ui->boardContainer->fitInView(board->sceneRect(), Qt::KeepAspectRatio);
+}
+
+// auto fit when resize window
+void Widget::resizeEvent(QResizeEvent *event) {
+    QWidget::resizeEvent(event);
+
+    if (board) {
+        ui->boardContainer->fitInView(board->sceneRect(), Qt::KeepAspectRatio);
+    };
+}
+
+//disconnect when one window closes
+void Widget::closeEvent(QCloseEvent *event){
+    QWidget::closeEvent(event);
+    on_disconnectButton_clicked();
+    event->accept();
+}
+
+
+
+
+
+
+
+
+//------MISC------
+void Widget::setNewWindow(QString role) {
+    _isClone = true;
+    if (role == "client") {
         ui->statusDisplay->append("You are the CLIENT.");
-        break;
-    case PlayerRole::Server:
+        _mySide = Side::Black;
+        _playerType = PlayerRole::Client;
+    } else {
         ui->statusDisplay->append("You are the SERVER.");
-        break;
+        _mySide = Side::White;
+        _playerType = PlayerRole::Server;
     }
     updateUIMenu(GameState::Playing);
 }

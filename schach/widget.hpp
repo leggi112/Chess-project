@@ -4,10 +4,25 @@
 #include <QEvent>
 #include <QGraphicsScene>
 #include <QGraphicsView>
+#include <QGraphicsItem>
+#include <QGraphicsSvgItem>
 #include <QWidget>
 
 enum class PlayerRole : qint8 { None, Server, Client }; // None = 0, Server = 1,..
-enum class GameState : int { Menu, Connecting, Playing, Finished };
+enum class GameState : int { Menu, Connecting, Playing, Finished, StartSelect };
+enum class Side : int { White, Black, None}; //white or black
+
+class Piece {
+    QGraphicsSvgItem* _pieceIcon;
+    int _row;
+    int _col;
+    QString _type; //e.g. 'P' for pawn, 'B' for bishop
+    Side _colour;
+
+  public:
+    Piece(QGraphicsScene *board, int gridSize, const QString &filename, int row, int col, QString type, Side colour);
+    void movePiece(int row, int col);
+};
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -21,7 +36,7 @@ class Widget : public QWidget {
   public:
     Widget(QWidget *parent = nullptr);
     ~Widget();
-    void setNewWindow();
+    void setNewWindow(QString role);
 
   signals:
 
@@ -38,7 +53,7 @@ class Widget : public QWidget {
 
   private slots:
 
-    void on_groupBox_clicked();
+
 
     void on_connectButton_clicked();
 
@@ -65,31 +80,38 @@ class Widget : public QWidget {
   protected:
     void resizeEvent(QResizeEvent *event) override;
     void showEvent(QShowEvent *event) override;
+    void closeEvent(QCloseEvent *event) override;
 
   private:
     Ui::Widget *ui;
     QGraphicsScene *board = nullptr;
     QGraphicsView *view;
     QGraphicsRectItem *grid;
+    Piece* _gridPieces[8][8];
     QAction *serverStart;
     QAction *clientStart;
     QAction *randStart;
+
+    Widget* _otherWin = nullptr;
 
     // menu params
     bool _clickConnect;  // can only click disconnect after clicking connect
     bool _sucessConnect; // connected?
 
+
     bool _clickPlay; // yeah
     bool _playerTypeSel;
+    Side _mySide; //which side is the current window on
 
-    // qint8 _inst;
+
     QString _ip;
     qint8 _whodis;
-    PlayerRole _playerType;
-
     QString _port;
+    PlayerRole _playerType;
+    bool _isClone; //control of new window
     QString _networkMsg;
     qint8 _connectionType;
-    // bool _positive;
+
+
 };
 #endif // WIDGET_HPP
