@@ -12,6 +12,7 @@
 #include <QProcess>
 #include <QPushButton>
 #include <QRandomGenerator>
+#include <tuple>
 
 // TODO:
 /* Get signal from logic: where pieces are, who starts, if stuff like en passant possible
@@ -28,6 +29,7 @@ Widget::Widget(QWidget *parent)
     initBoard();
     gamemodeSelect();
     connect(this, &Widget::connecting, this, &Widget::networkResponse);
+    connect(ui->udpList, &QListWidget::itemClicked, this, &Widget::onUdpItemClicked);
 }
 
 Widget::~Widget() { delete ui; }
@@ -42,17 +44,31 @@ void Widget::fromNetwork(qint8 type, QString message, bool positive) {
 
 void Widget::networkResponse() {
     ui->statusDisplay->append(_networkMsg);
+    if (_connectionType > 2) {
+        return;
+    }
     if (_sucessConnect) {
-        ui->statusDisplay->append("Connection successful!");
+        // ui->statusDisplay->append("Connection successful!");
         updateUIMenu(GameState::Playing);
         //_clickConnect = true;
 
     } else {
-        ui->statusDisplay->append("CONNECTION UNSUCCESSFUL!!!");
+        // ui->statusDisplay->append("CONNECTION UNSUCCESSFUL!!!");
         updateUIMenu(GameState::Menu);
     };
 }
 
+void Widget::UdpHostList(QList<std::tuple<QString, QString, QString>> hosts) {
+    ui->udpList->clear();
+
+    QString name, ip, port;
+    for (auto connection : hosts) {
+        name = std::get<0>(connection);
+        ip = std::get<1>(connection);
+        port = std::get<2>(connection);
+        ui->udpList->addItem(name + " : " + ip + " : " + port);
+    };
+}
 void Widget::initMenu() {
 
     _playerType = PlayerRole::None;
@@ -191,8 +207,13 @@ void Widget::on_clientConnect_clicked() {
     _playerType = PlayerRole::Client;
     //_playerTypeSel = true;
     ui->statusDisplay->append("You are the client, pls enter IP and port.");
+    ui->nameBox->setEnabled(false);
     ui->connectButton->setEnabled(true);
     ui->ipBox->setEnabled(true);
+
+    if (ui->udpCheck->isChecked()) {
+        emit startUdpClient();
+    }
 }
 
 void Widget::on_connectButton_clicked() {
@@ -210,6 +231,9 @@ void Widget::on_connectButton_clicked() {
 
     if (_playerType == PlayerRole::Server) {
         emit startServer(_port);
+        if (ui->udpCheck->isChecked()) {
+            emit startUdpServer(ui->nameBox->text(), ui->portBox->text());
+        }
     } else if (_playerType == PlayerRole::Client) {
         emit startClient(_ip, _port);
     } else {
@@ -310,4 +334,12 @@ void Widget::setNewWindow() {
         break;
     }
     updateUIMenu(GameState::Playing);
+}
+
+void Widget::onUdpItemClicked(QListWidgetItem *item) {
+    QStringList parts = item->text().split(" : ");
+    QString ip = parts[1];
+    QString port = parts[2];
+    ui->ipBox->setText(ip);
+    ui->portBox->setText(port);
 }

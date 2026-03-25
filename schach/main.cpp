@@ -19,12 +19,12 @@ int main(int argc, char *argv[]) {
     // Connect internal signals
 
     QObject::connect(&w, &Widget::startServer, &network, &Network::startServer);
-
     QObject::connect(&w, &Widget::startClient, &network, &Network::startClient);
-
     QObject::connect(&w, &Widget::requestDisconnect, &network, &Network::requestDisconnect);
-
     QObject::connect(&network, &Network::toGui, &w, &Widget::fromNetwork);
+    QObject::connect(&w, &Widget::startUdpServer, &network, &Network::startBroadcast);
+    QObject::connect(&w, &Widget::startUdpClient, &network, &Network::startListeningForBc);
+    QObject::connect(&network, &Network::UdpHostsToGui, &w, &Widget::UdpHostList);
 
     w.show();
     return a.exec();

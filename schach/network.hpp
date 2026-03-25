@@ -21,7 +21,7 @@ class Network : public QObject {
   signals:
     void toGui(qint8 type, QString message, bool positive);
     void toGame(QByteArray message);
-    void UdpHostsToGui(QList<std::tuple<QString, QString, QString>> connections);
+    void UdpHostsToGui(QList<std::tuple<QString, QString, QString>> hosts);
 
   public slots:
     void startServer(QString port);

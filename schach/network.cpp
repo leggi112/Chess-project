@@ -138,6 +138,7 @@ void Network::startBroadcast(QString name, QString gamePort) {
     udpCleanUp();
     _udpSocket = new UdpSocket(this);
     _udpSocket->startBroadcast(name, valPortTcp);
+    emit toGui(3, "Started UDP broadcast", true);
 }
 
 void Network::startListeningForBc() {
@@ -145,13 +146,10 @@ void Network::startListeningForBc() {
         emit toGui(3, "No need to start a broadcast if already connected!", false);
         return;
     }
-    if (_role == Behaviour::Server) {
-        emit toGui(3, "Server is not allowed to listen for a broadcast!", false);
-        return;
-    }
     _udpSocket = new UdpSocket(this);
     _udpSocket->startListening();
     connect(_udpSocket, &UdpSocket::sendUdpHosts, this, &Network::UdpHostsToGui);
+    emit toGui(3, "Started listening for UDP connections", true);
 }
 
 void Network::receive() {

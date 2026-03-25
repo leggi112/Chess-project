@@ -4,7 +4,10 @@
 #include <QEvent>
 #include <QGraphicsScene>
 #include <QGraphicsView>
+#include <QListWidgetItem>
+#include <QObject>
 #include <QWidget>
+#include <tuple>
 
 enum class PlayerRole : qint8 { None, Server, Client }; // None = 0, Server = 1,..
 enum class GameState : int { Menu, Connecting, Playing, Finished };
@@ -27,6 +30,8 @@ class Widget : public QWidget {
 
     void startServer(QString port);
     void startClient(QString ip, QString port);
+    void startUdpServer(QString name, QString gameport);
+    void startUdpClient();
     void requestDisconnect();
 
     void connecting();
@@ -35,6 +40,8 @@ class Widget : public QWidget {
     void fromNetwork(qint8 type, QString message,
                      bool positive); // type = 1: connect, 2 disconnect, positive =true good,
                                      // positive = false, smth unexpected
+
+    void UdpHostList(QList<std::tuple<QString, QString, QString>> hosts);
 
   private slots:
 
@@ -61,6 +68,8 @@ class Widget : public QWidget {
     void networkResponse();
 
     void updateUIMenu(GameState state);
+
+    void onUdpItemClicked(QListWidgetItem *item);
 
   protected:
     void resizeEvent(QResizeEvent *event) override;
