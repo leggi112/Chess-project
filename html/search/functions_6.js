@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['makemove_0',['makeMove',['../class_game.html#a07b0d484a17d3737d7d3accd7485fb9a',1,'Game']]],
-  ['movepiece_1',['movePiece',['../class_board.html#ad7d3fa823fc6501f92222354853e4e86',1,'Board']]]
+  ['hasmoved_0',['hasMoved',['../class_piece.html#a1cb9df579ee384823edc41d9021744e0',1,'Piece']]]
 ];

@@ -155,7 +155,11 @@ class Game {
      * @param groupNumber Common number to set the server-client pair
      */
     void setGroupNumber(int groupNumber);
-    // Method to convert bit vector in move
+
+    /**
+     * @brief Convert bit vector in a move and executes directly
+     */
+    void TCPToVector(const std::vector<uint8_t> &data);
 
   private:
     Color color = Color::White;              ///< Remember current player
