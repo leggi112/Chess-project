@@ -62,6 +62,7 @@ class Widget : public QWidget {
 
     void initMenu();
     void initBoard();
+    void initPieces();
     void clickBoard(int i, int j);
 
     void on_playButton_clicked();
@@ -78,6 +79,8 @@ class Widget : public QWidget {
 
     void updateUIMenu(GameState state);
 
+
+
   protected:
     void resizeEvent(QResizeEvent *event) override;
     void showEvent(QShowEvent *event) override;
@@ -88,7 +91,10 @@ class Widget : public QWidget {
     QGraphicsScene *board = nullptr;
     QGraphicsView *view;
     QGraphicsRectItem *grid;
-    Piece *_gridPieces[8][8];
+
+    Piece* _gridPieces[8][8];
+    Piece* _selectedPiece = nullptr;
+
     QAction *serverStart;
     QAction *clientStart;
     QAction *randStart;
