@@ -1,7 +1,39 @@
 #include "minimax.hpp"
 #include "piece_square_tables.hpp"
 
-Move bestMove(Board board, int depth, Color color) {}
+Move bestMove(Board board, int depth, Color color) {
+    int best = INT_MIN;
+    Move bestMove = {0, 0, 0, 0};
+    for (int r = 0; r < 8; r++) {
+        // Access all pieces
+        for (int c = 0; c < 8; c++) {
+            auto piece = board.at(r, c);
+            // Check if piece should be moved at all
+            if (!piece.has_value() || piece->_color != color)
+                continue;
+            // Check all field for this piece
+            for (int tr = 0; tr < 8; tr++) {
+                for (int tc = 0; tc < 8; tc++) {
+                    Move move = {r, c, tr, tc};
+                    // Check if current move is valid
+                    if (!isMoveValid(board, move, std::nullopt))
+                        continue;
+                    // Copy board
+                    Board copy = board;
+                    // Execute the move
+                    copy.movePiece(move);
+                    // Enter tree deeper
+                    int value = minimax(copy, depth - 1, false);
+                    if (value > best) {
+                        best = value;
+                        bestMove = move;
+                    }
+                }
+            }
+        }
+    }
+    return bestMove;
+}
 
 int minimax(Board board, int depth, bool maximizing) {
     if (depth == 0)
@@ -24,8 +56,12 @@ int minimax(Board board, int depth, bool maximizing) {
                     // Check if current move is valid
                     if (!isMoveValid(board, move, std::nullopt))
                         continue;
+                    // Copy board
+                    Board copy = board;
+                    // Execute the move
+                    copy.movePiece(move);
                     // Enter tree deeper
-                    int value = minimax(board, depth - 1, !maximizing);
+                    int value = minimax(copy, depth - 1, !maximizing);
                     best = maximizing ? std::max(best, value) : std::min(best, value);
                 }
             }
