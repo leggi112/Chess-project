@@ -44,7 +44,8 @@ class Game {
     std::string toFEN() const; ///< Export entire board and additional information into a FEN string
     int getCount() const;
     Color getColor() const;
-    void pawnUpgrade(PieceType piece); ///< Called when pawn was upgraded to update color and state
+    void pawnUpgrade(
+        PieceType piece); ///< Called when pawn was upgraded to update color, state and piece
     std::optional<Move> lastMove;
     std::vector<uint8_t>
     exportTCPMove(); ///< [0x03] Export last move (call after makeMove succeeded)

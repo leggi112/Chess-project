@@ -118,7 +118,7 @@ void Game::makeMove(Move move) {
             }
             // Check if it was en pessant
             if (!target && abs(move.fromCol - move.toCol) == 1) {
-                board.clearField(lastMove.value().toRow, lastMove.value().toCol);
+                board.clearField(move.fromRow, move.toCol);
             }
         }
         color = (color == Color::White) ? Color::Black : Color::White;
@@ -156,6 +156,19 @@ void Game::pawnUpgrade(PieceType piece) {
     board.promotePawn(lastMove->toRow, lastMove->toCol, piece);
     // Change color
     color = (color == Color::Black) ? Color::White : Color::Black;
+    // Check if upgrade puts enemy in checkmate
+    if (isCheckmate(board, color)) {
+        state = GameState::Checkmate;
+        return;
+    }
+    if (isStalemate(board, color)) {
+        state = GameState::Stalemate;
+        return;
+    }
+    if (isInCheck(board, color)) {
+        state = GameState::Check;
+        return;
+    }
     // Continue normal
     state = GameState::Running;
 }
