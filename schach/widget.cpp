@@ -321,7 +321,7 @@ Piece::Piece(QGraphicsScene *board, int gridSize, const QString &filename, int r
     board->addItem(_pieceIcon);
 
     //scale the pieces
-    qreal targetSize = 0.85*gridSize;
+    qreal targetSize = 0.9*gridSize;
     qreal currentSize = _pieceIcon->boundingRect().width();
 
     if (currentSize > 0 ){
@@ -335,6 +335,18 @@ Piece::Piece(QGraphicsScene *board, int gridSize, const QString &filename, int r
     _pieceIcon->setPos(col*gridSize+offset,row*gridSize+offset);
     _pieceIcon->setZValue(1); //on top of board
 }
+
+void initPieces(int gridSize) {
+    QList<QString> names = {"rook","knight","bishop","queen","king","bishop", "knight", "rook","pawn"};
+    //white
+    for (int i =0, i<8;i++){
+        QString filename = ":/" + names.at(i) + "-w.svg";
+        _gridPieces[0][i] = new Piece(board,gridSize,filename,)
+    }
+}
+
+
+
 
 
 
