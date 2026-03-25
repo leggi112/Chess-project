@@ -22,7 +22,7 @@ class Network : public QObject {
     void startServer(QString port);
     void startClient(QString ip, QString port);
     void requestDisconnect();
-    void fromGame(const QByteArray &message);
+    void fromGame(QByteArray message);
 
   private slots:
     void receive();

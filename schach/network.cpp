@@ -54,7 +54,7 @@ void Network::startClient(QString ip, QString port) {
     connect(_socket, &QTcpSocket::readyRead, this, &Network::receive);
     connect(_socket, &QTcpSocket::disconnected, this, &Network::incomingDisconnection);
 
-    emit toGui(2, "Trying to connect to " + ip + ":" + port, true);
+    emit toGui(1, "Trying to connect to " + ip + ":" + port, true);
     _socket->connectToHost(ip, valPort);
 }
 
@@ -96,7 +96,7 @@ void Network::requestDisconnect() {
     }
 }
 
-void Network::fromGame(const QByteArray &message) {
+void Network::fromGame(QByteArray message) {
     if (!_connected) {
         return;
     }

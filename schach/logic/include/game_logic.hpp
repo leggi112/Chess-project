@@ -2,6 +2,7 @@
 
 #include "board.hpp"
 #include "move_validation.hpp"
+#include <cinttypes>
 #include <vector>
 
 /**

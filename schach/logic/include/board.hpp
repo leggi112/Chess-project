@@ -4,6 +4,7 @@
 #include "move_validation.hpp"
 #include <array>
 #include <optional>
+#include <string>
 
 /**
  * @file board.hpp
