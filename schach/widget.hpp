@@ -9,10 +9,10 @@
 #include <QWidget>
 
 enum class PlayerRole : qint8 { None, Server, Client }; // None = 0, Server = 1,..
-enum class GameState : int { Menu, Connecting, Playing, Finished, StartSelect };
+enum class UIGameState : int { Menu, Connecting, Playing, Finished, StartSelect };
 enum class Side : int { White, Black, None }; // white or black
 
-class Piece {
+class UIPiece {
     QGraphicsSvgItem *_pieceIcon;
     int _row;
     int _col;
@@ -20,7 +20,7 @@ class Piece {
     Side _colour;
 
   public:
-    Piece(QGraphicsScene *board, int gridSize, const QString &filename, int row, int col,
+    UIPiece(QGraphicsScene *board, int gridSize, const QString &filename, int row, int col,
           QString type, Side colour);
     void movePiece(int row, int col);
 };
@@ -52,7 +52,7 @@ class Widget : public QWidget {
     void fromNetwork(qint8 type, QString message,
                      bool positive); // type = 1: connect, 2 disconnect, positive =true good,
                                      // positive = false, smth unexpected
-    void fromGame(QString currentBoard);
+    //void fromGame(QString currentBoard);
 
   private slots:
 
@@ -62,7 +62,7 @@ class Widget : public QWidget {
 
     void initMenu();
     void initBoard();
-    void initPieces();
+    void initPieces(int gridSize);
     void clickBoard(int i, int j);
 
     void on_playButton_clicked();
@@ -77,7 +77,7 @@ class Widget : public QWidget {
 
     void networkResponse();
 
-    void updateUIMenu(GameState state);
+    void updateUIMenu(UIGameState state);
 
 
 
@@ -92,8 +92,8 @@ class Widget : public QWidget {
     QGraphicsView *view;
     QGraphicsRectItem *grid;
 
-    Piece* _gridPieces[8][8];
-    Piece* _selectedPiece = nullptr;
+    UIPiece* _gridPieces[8][8];
+    UIPiece* _selectedPiece = nullptr;
 
     QAction *serverStart;
     QAction *clientStart;

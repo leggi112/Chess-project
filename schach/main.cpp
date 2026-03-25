@@ -30,11 +30,11 @@ int main(int argc, char *argv[]) {
 
     QObject::connect(&network, &Network::toGame, &game, &GameHandler::toNetwork);
 
-    QObject::connect(&game, &GameHandler::toNetwork, &network, &Network::fromGame);
+    //QObject::connect(&game, &GameHandler::toNetwork, &network, &Network::fromGame);
 
-    QObject::connect(&game, &GameHandler::toGui, &w, &Widget::fromGame);
+    //QObject::connect(&game, &GameHandler::toGui, &w, &Widget::fromGame);
 
-    QObject::connect(&w, &Widget::sendMove, &game, &GameHandler::fromGui);
+    //QObject::connect(&w, &Widget::sendMove, &game, &GameHandler::fromGui);
 
     w.show();
     return a.exec();

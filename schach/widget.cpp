@@ -66,11 +66,11 @@ void Widget::networkResponse() {
 
     if (_sucessConnect) {
         //ui->statusDisplay->append("Connection successful!"); //I let network handle the msg display
-        updateUIMenu(GameState::StartSelect);
+        updateUIMenu(UIGameState::StartSelect);
 
     } else {
         //ui->statusDisplay->append("Please check IP/Port input and select a desired role again.");
-        updateUIMenu(GameState::Menu);
+        updateUIMenu(UIGameState::Menu);
     };
 }
 
@@ -90,39 +90,39 @@ void Widget::initMenu() {
     ui->portBox->clear();
     ui->statusDisplay->append("Game reset! Select a role to start.");
 
-    updateUIMenu(GameState::Menu); // buttons
+    updateUIMenu(UIGameState::Menu); // buttons
 
 
 }
 
-void Widget::updateUIMenu(GameState state) {
+void Widget::updateUIMenu(UIGameState state) {
     switch (state) {
-    case GameState::Menu:
+    case UIGameState::Menu:
         ui->connectionType->setEnabled(true);
         ui->connectButton->setEnabled(false);
         ui->disconnectButton->setEnabled(false);
         ui->playButton->setEnabled(false);
         break;
-    case GameState::Connecting:
+    case UIGameState::Connecting:
         ui->connectButton->setEnabled(false);
         ui->disconnectButton->setEnabled(true);
         ui->connectionType->setEnabled(false);
         ui->statusDisplay->append("Connecting...");
         break;
-    case GameState::Playing:
+    case UIGameState::Playing:
         ui->connectButton->setEnabled(false);
         ui->disconnectButton->setEnabled(true);
         ui->connectionType->setEnabled(false);
         ui->playButton->setEnabled(true);
         //ui->statusDisplay->append("Ready to play!");
         break;
-    case GameState::StartSelect:
+    case UIGameState::StartSelect:
         ui->connectButton->setEnabled(false);
         ui->disconnectButton->setEnabled(true);
         ui->connectionType->setEnabled(false);
         ui->playButton->setEnabled(false);
         break;
-    case GameState::Finished:
+    case UIGameState::Finished:
         break;
     default:
         break;
@@ -155,7 +155,7 @@ void Widget::on_connectButton_clicked() {
         ui->statusDisplay->append("Pls enter a port!");
         return;
     }
-    updateUIMenu(GameState::Connecting);
+    updateUIMenu(UIGameState::Connecting);
     emit connecting();
 
     if (_playerType == PlayerRole::Server) {
@@ -172,9 +172,12 @@ void Widget::on_disconnectButton_clicked() {
 
     ui->statusDisplay->append("Disconnected.");
     if (_otherWin) {
+        //Widget* _windowToClose = _otherWin;
+        //_otherWin = nullptr;
+        //_windowToClose->_otherWin = nullptr; //ptr to main set to null
+
         _otherWin->fromNetwork(2, "Opp disconnected",true); //fake signal from network, to disconnect the other window
-        _otherWin->_otherWin = nullptr; //ptr to main set to null
-        _otherWin = nullptr;
+
     }
     // send signal to network
     emit requestDisconnect();
@@ -200,7 +203,7 @@ void Widget::gamemodeSelect() {
 
     connect(serverStart, &QAction::triggered, this, [this]() {
         qDebug() << "Game starts w/ Server (White)";
-        updateUIMenu(GameState::Playing);
+        updateUIMenu(UIGameState::Playing);
         // display to box
         _whodis = 0;
         ui->gamemodeButton->setText("Sever (White)");
@@ -208,14 +211,14 @@ void Widget::gamemodeSelect() {
 
     connect(clientStart, &QAction::triggered, this, [this]() {
         qDebug() << "Game starts w/ Client (Black)";
-        updateUIMenu(GameState::Playing);
+        updateUIMenu(UIGameState::Playing);
         // display to box
         _whodis = 1;
         ui->gamemodeButton->setText("Client (Black)");
     });
 
     connect(randStart, &QAction::triggered, this, [this]() {
-        updateUIMenu(GameState::Playing);
+        updateUIMenu(UIGameState::Playing);
         _whodis = QRandomGenerator::global()->bounded(0, 2);
         ui->gamemodeButton->setText("Random");
 
@@ -304,9 +307,10 @@ void Widget::initBoard() {
     QString testPath = ":/queen-w.svg";
 
     int size = 8;
-    _gridPieces[4][4] = new Piece(board,size,testPath,4,4,"Q",Side::White);
+    _gridPieces[4][4] = new UIPiece(board,size,testPath,4,4,"Q",Side::White);
 
 
+    initPieces(gridSize);
     // map board onto a container
     ui->boardContainer->setScene(board);
 
@@ -314,7 +318,7 @@ void Widget::initBoard() {
 }
 
 //------PIECES------
-Piece::Piece(QGraphicsScene *board, int gridSize, const QString &filename, int row, int col, QString type, Side colour)
+UIPiece::UIPiece(QGraphicsScene *board, int gridSize, const QString &filename, int row, int col, QString type, Side colour)
     :_row(row), _col(col), _type(type),_colour(colour)
 {
     _pieceIcon = new QGraphicsSvgItem(filename);
@@ -336,13 +340,21 @@ Piece::Piece(QGraphicsScene *board, int gridSize, const QString &filename, int r
     _pieceIcon->setZValue(1); //on top of board
 }
 
-void initPieces(int gridSize) {
+void Widget::initPieces(int gridSize) {
     QList<QString> names = {"rook","knight","bishop","queen","king","bishop", "knight", "rook","pawn"};
-    //white
-    for (int i =0, i<8;i++){
-        QString filename = ":/" + names.at(i) + "-w.svg";
-        _gridPieces[0][i] = new Piece(board,gridSize,filename,)
-    }
+
+    for (int i =0; i<8;i++){
+        QString typePiece = names.at(i);
+        QString symbol = (typePiece=="knight") ? 'N' : typePiece.at(0).toUpper();
+        //black
+        _gridPieces[0][i] = new UIPiece(board,gridSize,":/" + typePiece + "-b.svg",0,i,symbol,Side::Black);
+        _gridPieces[1][i] = new UIPiece(board,gridSize,":/pawn-b.svg",1,i,"P",Side::Black);
+
+
+        //white
+        _gridPieces[6][i] = new UIPiece(board,gridSize,":/pawn-w.svg",6,i,"P",Side::White);
+        _gridPieces[7][i] = new UIPiece(board,gridSize,":/" + typePiece + "-w.svg",7,i,symbol,Side::White);
+    };
 }
 
 
@@ -377,8 +389,11 @@ void Widget::resizeEvent(QResizeEvent *event) {
 
 //disconnect when one window closes
 void Widget::closeEvent(QCloseEvent *event){
-    QWidget::closeEvent(event);
-    on_disconnectButton_clicked();
+    //QWidget::closeEvent(event);
+    if(_otherWin || _playerType != PlayerRole::None) {
+        on_disconnectButton_clicked();
+    };
+
     event->accept();
 }
 
@@ -401,5 +416,5 @@ void Widget::setNewWindow(QString role) {
         _mySide = Side::White;
         _playerType = PlayerRole::Server;
     }
-    updateUIMenu(GameState::Playing);
+    updateUIMenu(UIGameState::Playing);
 }
