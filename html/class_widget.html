@@ -102,6 +102,8 @@ Inheritance diagram for Widget:</div>
 Public Slots</h2></td></tr>
 <tr class="memitem:a609f28c253b9908920b4ab1c832e14f5" id="r_a609f28c253b9908920b4ab1c832e14f5"><td class="memItemLeft"><a id="a609f28c253b9908920b4ab1c832e14f5" name="a609f28c253b9908920b4ab1c832e14f5"></a>
 void&#160;</td><td class="memItemRight"><b>fromNetwork</b> (qint8 type, QString message, bool positive)</td></tr>
+<tr class="memitem:a755b7a8902de7ec2bbafdf03d7784a71" id="r_a755b7a8902de7ec2bbafdf03d7784a71"><td class="memItemLeft"><a id="a755b7a8902de7ec2bbafdf03d7784a71" name="a755b7a8902de7ec2bbafdf03d7784a71"></a>
+void&#160;</td><td class="memItemRight"><b>UdpHostList</b> (QList&lt; std::tuple&lt; QString, QString, QString &gt; &gt; hosts)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-signals" class="groupheader"><a id="signals" name="signals"></a>
 Signals</h2></td></tr>
@@ -109,10 +111,18 @@ Signals</h2></td></tr>
 void&#160;</td><td class="memItemRight"><b>startServer</b> (QString port)</td></tr>
 <tr class="memitem:a3f16cc289f55d0c4b3430de811618e1e" id="r_a3f16cc289f55d0c4b3430de811618e1e"><td class="memItemLeft"><a id="a3f16cc289f55d0c4b3430de811618e1e" name="a3f16cc289f55d0c4b3430de811618e1e"></a>
 void&#160;</td><td class="memItemRight"><b>startClient</b> (QString ip, QString port)</td></tr>
+<tr class="memitem:a7a88a12c737dd98784fc9fab37001403" id="r_a7a88a12c737dd98784fc9fab37001403"><td class="memItemLeft"><a id="a7a88a12c737dd98784fc9fab37001403" name="a7a88a12c737dd98784fc9fab37001403"></a>
+void&#160;</td><td class="memItemRight"><b>startUdpServer</b> (QString name, QString gameport)</td></tr>
+<tr class="memitem:af33d7481bbc58a998799eac8673e5be8" id="r_af33d7481bbc58a998799eac8673e5be8"><td class="memItemLeft"><a id="af33d7481bbc58a998799eac8673e5be8" name="af33d7481bbc58a998799eac8673e5be8"></a>
+void&#160;</td><td class="memItemRight"><b>startUdpClient</b> ()</td></tr>
 <tr class="memitem:a17da2f4d2b6cc7b98a35bfd92084fb79" id="r_a17da2f4d2b6cc7b98a35bfd92084fb79"><td class="memItemLeft"><a id="a17da2f4d2b6cc7b98a35bfd92084fb79" name="a17da2f4d2b6cc7b98a35bfd92084fb79"></a>
 void&#160;</td><td class="memItemRight"><b>requestDisconnect</b> ()</td></tr>
+<tr class="memitem:a3d376b2144c00858267b8c51b884216f" id="r_a3d376b2144c00858267b8c51b884216f"><td class="memItemLeft"><a id="a3d376b2144c00858267b8c51b884216f" name="a3d376b2144c00858267b8c51b884216f"></a>
+void&#160;</td><td class="memItemRight"><b>sendMove</b> (quint8, quint8, quint8, quint8)</td></tr>
 <tr class="memitem:a424603b0117208db72fa595ca0095569" id="r_a424603b0117208db72fa595ca0095569"><td class="memItemLeft"><a id="a424603b0117208db72fa595ca0095569" name="a424603b0117208db72fa595ca0095569"></a>
 void&#160;</td><td class="memItemRight"><b>connecting</b> ()</td></tr>
+<tr class="memitem:ae08a3d01e758ccb601b504f6eaa73567" id="r_ae08a3d01e758ccb601b504f6eaa73567"><td class="memItemLeft"><a id="ae08a3d01e758ccb601b504f6eaa73567" name="ae08a3d01e758ccb601b504f6eaa73567"></a>
+void&#160;</td><td class="memItemRight"><b>startGame</b> ()</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>

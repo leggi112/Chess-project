@@ -106,8 +106,12 @@ void&#160;</td><td class="memItemRight"><b>startServer</b> (QString port)</td></
 void&#160;</td><td class="memItemRight"><b>startClient</b> (QString ip, QString port)</td></tr>
 <tr class="memitem:ae4bb56f598489165e8b29a683d147037" id="r_ae4bb56f598489165e8b29a683d147037"><td class="memItemLeft"><a id="ae4bb56f598489165e8b29a683d147037" name="ae4bb56f598489165e8b29a683d147037"></a>
 void&#160;</td><td class="memItemRight"><b>requestDisconnect</b> ()</td></tr>
-<tr class="memitem:a941bc854846a0ea501e59d3cb6800fb2" id="r_a941bc854846a0ea501e59d3cb6800fb2"><td class="memItemLeft"><a id="a941bc854846a0ea501e59d3cb6800fb2" name="a941bc854846a0ea501e59d3cb6800fb2"></a>
-void&#160;</td><td class="memItemRight"><b>fromGame</b> (const QByteArray &amp;message)</td></tr>
+<tr class="memitem:aa030b85812c6f44b2dd1474e74188972" id="r_aa030b85812c6f44b2dd1474e74188972"><td class="memItemLeft"><a id="aa030b85812c6f44b2dd1474e74188972" name="aa030b85812c6f44b2dd1474e74188972"></a>
+void&#160;</td><td class="memItemRight"><b>fromGame</b> (QByteArray message)</td></tr>
+<tr class="memitem:a069c2fb4252897c311840e50469cfbe1" id="r_a069c2fb4252897c311840e50469cfbe1"><td class="memItemLeft"><a id="a069c2fb4252897c311840e50469cfbe1" name="a069c2fb4252897c311840e50469cfbe1"></a>
+void&#160;</td><td class="memItemRight"><b>startBroadcast</b> (QString name, QString gamePort)</td></tr>
+<tr class="memitem:a057517f17f8a1317630b9cc8dc45bacb" id="r_a057517f17f8a1317630b9cc8dc45bacb"><td class="memItemLeft"><a id="a057517f17f8a1317630b9cc8dc45bacb" name="a057517f17f8a1317630b9cc8dc45bacb"></a>
+void&#160;</td><td class="memItemRight"><b>startListeningForBc</b> ()</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-signals" class="groupheader"><a id="signals" name="signals"></a>
 Signals</h2></td></tr>
@@ -115,6 +119,8 @@ Signals</h2></td></tr>
 void&#160;</td><td class="memItemRight"><b>toGui</b> (qint8 type, QString message, bool positive)</td></tr>
 <tr class="memitem:a129d8025e65baa590bce6a999b7c32ce" id="r_a129d8025e65baa590bce6a999b7c32ce"><td class="memItemLeft"><a id="a129d8025e65baa590bce6a999b7c32ce" name="a129d8025e65baa590bce6a999b7c32ce"></a>
 void&#160;</td><td class="memItemRight"><b>toGame</b> (QByteArray message)</td></tr>
+<tr class="memitem:acd698484e1516e7f8c8a825181135844" id="r_acd698484e1516e7f8c8a825181135844"><td class="memItemLeft"><a id="acd698484e1516e7f8c8a825181135844" name="acd698484e1516e7f8c8a825181135844"></a>
+void&#160;</td><td class="memItemRight"><b>UdpHostsToGui</b> (QList&lt; std::tuple&lt; QString, QString, QString &gt; &gt; hosts)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
