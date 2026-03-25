@@ -152,6 +152,22 @@ void Network::startListeningForBc() {
     emit toGui(3, "Started listening for UDP connections", true);
 }
 
+void Network::sendChatMessage(QString message) {
+    if (message.length() > MAX_MSG_SIZE) {
+        emit toGui(4, "Message to big to send safely!", false);
+        return;
+    }
+    if (!_connected) {
+        emit toGui(4, "You should be connected to chat!", false);
+    }
+
+    QByteArray byteMessage;
+    byteMessage.push_back(0x81);
+    byteMessage.push_back(message.length());
+    byteMessage.append(message.toUtf8());
+    _socket->write(byteMessage);
+}
+
 void Network::receive() {
 
     if (!_socket || _socket->state() != QAbstractSocket::ConnectedState) {

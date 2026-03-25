@@ -30,6 +30,7 @@ class Network : public QObject {
     void fromGame(QByteArray message);
     void startBroadcast(QString name, QString gamePort);
     void startListeningForBc();
+    void sendChatMessage(QString);
 
   private slots:
     void receive();
