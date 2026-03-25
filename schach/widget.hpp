@@ -2,25 +2,26 @@
 #define WIDGET_HPP
 
 #include <QEvent>
-#include <QGraphicsScene>
-#include <QGraphicsView>
 #include <QGraphicsItem>
+#include <QGraphicsScene>
 #include <QGraphicsSvgItem>
+#include <QGraphicsView>
 #include <QWidget>
 
 enum class PlayerRole : qint8 { None, Server, Client }; // None = 0, Server = 1,..
 enum class GameState : int { Menu, Connecting, Playing, Finished, StartSelect };
-enum class Side : int { White, Black, None}; //white or black
+enum class Side : int { White, Black, None }; // white or black
 
 class Piece {
-    QGraphicsSvgItem* _pieceIcon;
+    QGraphicsSvgItem *_pieceIcon;
     int _row;
     int _col;
-    QString _type; //e.g. 'P' for pawn, 'B' for bishop
+    QString _type; // e.g. 'P' for pawn, 'B' for bishop
     Side _colour;
 
   public:
-    Piece(QGraphicsScene *board, int gridSize, const QString &filename, int row, int col, QString type, Side colour);
+    Piece(QGraphicsScene *board, int gridSize, const QString &filename, int row, int col,
+          QString type, Side colour);
     void movePiece(int row, int col);
 };
 
@@ -43,6 +44,7 @@ class Widget : public QWidget {
     void startServer(QString port);
     void startClient(QString ip, QString port);
     void requestDisconnect();
+    void sendMove(quint8, quint8, quint8, quint8);
 
     void connecting();
 
@@ -50,10 +52,9 @@ class Widget : public QWidget {
     void fromNetwork(qint8 type, QString message,
                      bool positive); // type = 1: connect, 2 disconnect, positive =true good,
                                      // positive = false, smth unexpected
+    void fromGame(QString currentBoard);
 
   private slots:
-
-
 
     void on_connectButton_clicked();
 
@@ -87,31 +88,27 @@ class Widget : public QWidget {
     QGraphicsScene *board = nullptr;
     QGraphicsView *view;
     QGraphicsRectItem *grid;
-    Piece* _gridPieces[8][8];
+    Piece *_gridPieces[8][8];
     QAction *serverStart;
     QAction *clientStart;
     QAction *randStart;
 
-    Widget* _otherWin = nullptr;
+    Widget *_otherWin = nullptr;
 
     // menu params
     bool _clickConnect;  // can only click disconnect after clicking connect
     bool _sucessConnect; // connected?
 
-
     bool _clickPlay; // yeah
     bool _playerTypeSel;
-    Side _mySide; //which side is the current window on
-
+    Side _mySide; // which side is the current window on
 
     QString _ip;
     qint8 _whodis;
     QString _port;
     PlayerRole _playerType;
-    bool _isClone; //control of new window
+    bool _isClone; // control of new window
     QString _networkMsg;
     qint8 _connectionType;
-
-
 };
 #endif // WIDGET_HPP

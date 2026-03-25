@@ -1,3 +1,4 @@
+#include "game_handler.hpp"
 #include "network.hpp"
 #include "widget.hpp"
 
@@ -15,6 +16,7 @@ int main(int argc, char *argv[]) {
     // };
 
     Network network = Network();
+    GameHandler game = GameHandler();
 
     // Connect internal signals
 
@@ -25,6 +27,14 @@ int main(int argc, char *argv[]) {
     QObject::connect(&w, &Widget::requestDisconnect, &network, &Network::requestDisconnect);
 
     QObject::connect(&network, &Network::toGui, &w, &Widget::fromNetwork);
+
+    QObject::connect(&network, &Network::toGame, &game, &GameHandler::toNetwork);
+
+    QObject::connect(&game, &GameHandler::toNetwork, &network, &Network::fromGame);
+
+    QObject::connect(&game, &GameHandler::toGui, &w, &Widget::fromGame);
+
+    QObject::connect(&w, &Widget::sendMove, &game, &GameHandler::fromGui);
 
     w.show();
     return a.exec();
