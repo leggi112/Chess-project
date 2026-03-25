@@ -12,7 +12,7 @@
 #include <QProcess>
 #include <QPushButton>
 #include <QRandomGenerator>
-
+#include <tuple>
 
 // TODO:
 /* Get signal from logic: where pieces are, who starts, if stuff like en passant possible
@@ -22,11 +22,12 @@
  *  */
 
 Widget::Widget(QWidget *parent)
-    : QWidget(parent), ui(new Ui::Widget), _ip("0"), _playerType(PlayerRole::None),_isClone(false) {
+    : QWidget(parent), ui(new Ui::Widget), _ip("0"), _playerType(PlayerRole::None),
+      _isClone(false) {
     ui->setupUi(this);
 
-    for (int i = 0; i<8;i++) {
-        for (int j=0; j<8;j++){
+    for (int i = 0; i < 8; i++) {
+        for (int j = 0; j < 8; j++) {
             _gridPieces[i][j] = nullptr;
         }
     }
@@ -35,10 +36,10 @@ Widget::Widget(QWidget *parent)
     initBoard();
     gamemodeSelect();
     connect(this, &Widget::connecting, this, &Widget::networkResponse);
+    connect(ui->udpList, &QListWidget::itemClicked, this, &Widget::onUdpItemClicked);
 }
 
 Widget::~Widget() { delete ui; }
-
 
 //------Network Connection------//
 
@@ -46,7 +47,7 @@ void Widget::fromNetwork(qint8 type, QString message, bool positive) {
     if (type == 2) {
         ui->statusDisplay->append("Disconnected");
 
-        if(_isClone) {
+        if (_isClone) {
             this->close();
         } else {
             initMenu();
@@ -64,22 +65,33 @@ void Widget::fromNetwork(qint8 type, QString message, bool positive) {
 void Widget::networkResponse() {
     ui->statusDisplay->append(_networkMsg);
 
+    if (_connectionType > 2) {
+        return;
+    }
     if (_sucessConnect) {
+
         //ui->statusDisplay->append("Connection successful!"); //I let network handle the msg display
         updateUIMenu(UIGameState::StartSelect);
 
     } else {
         //ui->statusDisplay->append("Please check IP/Port input and select a desired role again.");
         updateUIMenu(UIGameState::Menu);
+
     };
 }
 
-//------Logic Connection------//
+void Widget::UdpHostList(QList<std::tuple<QString, QString, QString>> hosts) {
+    ui->udpList->clear();
 
+    QString name, ip, port;
+    for (auto connection : hosts) {
+        name = std::get<0>(connection);
+        ip = std::get<1>(connection);
+        port = std::get<2>(connection);
+        ui->udpList->addItem(name + " : " + ip + " : " + port);
+    };
+}
 
-
-
-//------MENU------//
 void Widget::initMenu() {
 
     _playerType = PlayerRole::None;
@@ -90,8 +102,8 @@ void Widget::initMenu() {
     ui->portBox->clear();
     ui->statusDisplay->append("Game reset! Select a role to start.");
 
-    updateUIMenu(UIGameState::Menu); // buttons
 
+    updateUIMenu(UIGameState::Menu); // buttons
 
 }
 
@@ -114,7 +126,7 @@ void Widget::updateUIMenu(UIGameState state) {
         ui->disconnectButton->setEnabled(true);
         ui->connectionType->setEnabled(false);
         ui->playButton->setEnabled(true);
-        //ui->statusDisplay->append("Ready to play!");
+        // ui->statusDisplay->append("Ready to play!");
         break;
     case UIGameState::StartSelect:
         ui->connectButton->setEnabled(false);
@@ -141,8 +153,13 @@ void Widget::on_clientConnect_clicked() {
     _playerType = PlayerRole::Client;
     //_playerTypeSel = true;
     ui->statusDisplay->append("You are the client, pls enter IP and port.");
+    ui->nameBox->setEnabled(false);
     ui->connectButton->setEnabled(true);
     ui->ipBox->setEnabled(true);
+
+    if (ui->udpCheck->isChecked()) {
+        emit startUdpClient();
+    }
 }
 
 void Widget::on_connectButton_clicked() {
@@ -160,6 +177,9 @@ void Widget::on_connectButton_clicked() {
 
     if (_playerType == PlayerRole::Server) {
         emit startServer(_port);
+        if (ui->udpCheck->isChecked()) {
+            emit startUdpServer(ui->nameBox->text(), ui->portBox->text());
+        }
     } else if (_playerType == PlayerRole::Client) {
         emit startClient(_ip, _port);
     } else {
@@ -172,6 +192,7 @@ void Widget::on_disconnectButton_clicked() {
 
     ui->statusDisplay->append("Disconnected.");
     if (_otherWin) {
+
         //Widget* _windowToClose = _otherWin;
         //_otherWin = nullptr;
         //_windowToClose->_otherWin = nullptr; //ptr to main set to null
@@ -182,11 +203,10 @@ void Widget::on_disconnectButton_clicked() {
     // send signal to network
     emit requestDisconnect();
     if (_isClone) {
-        this->close(); //close newly opened window
+        this->close(); // close newly opened window
     } else {
         initMenu();
     };
-
 }
 
 void Widget::gamemodeSelect() {
@@ -221,24 +241,22 @@ void Widget::gamemodeSelect() {
         updateUIMenu(UIGameState::Playing);
         _whodis = QRandomGenerator::global()->bounded(0, 2);
         ui->gamemodeButton->setText("Random");
-
     });
 }
 
 void Widget::on_playButton_clicked() {
-
 
     ui->statusDisplay->append("Game started!!!");
     QString start = (_whodis == 0) ? "Server" : "Client";
     ui->statusDisplay->append(start + " moves first.");
     ui->playButton->setEnabled(false);
 
-           // open another window
-           // QString program = QCoreApplication::applicationFilePath(); // for setProgram
-           // QStringList args;                                          // for setArguments
-           // args = (_playerType == PlayerRole::Client) ? args << "server" : args << "client";
-           // QProcess::startDetached(program, args); //this hinders the network connection by creating two indep. networks
-
+    // open another window
+    // QString program = QCoreApplication::applicationFilePath(); // for setProgram
+    // QStringList args;                                          // for setArguments
+    // args = (_playerType == PlayerRole::Client) ? args << "server" : args << "client";
+    // QProcess::startDetached(program, args); //this hinders the network connection by creating two
+    // indep. networks
 
     Widget *oppWindow = new Widget();
 
@@ -250,13 +268,11 @@ void Widget::on_playButton_clicked() {
         oppWindow->setNewWindow("client");
         oppWindow->setWindowTitle("Cool Chess - Client (Black)");
     }
-    //connect the two windows tgt
+    // connect the two windows tgt
     oppWindow->_otherWin = this;
     this->_otherWin = oppWindow;
     oppWindow->show();
-
 }
-
 
 //------BOARD------
 void Widget::clickBoard(int i, int j) {
@@ -303,11 +319,13 @@ void Widget::initBoard() {
         }
     };
 
-    //Pieces test
+    // Pieces test
     QString testPath = ":/queen-w.svg";
 
     int size = 8;
+
     _gridPieces[4][4] = new UIPiece(board,size,testPath,4,4,"Q",Side::White);
+
 
 
     initPieces(gridSize);
@@ -318,27 +336,29 @@ void Widget::initBoard() {
 }
 
 //------PIECES------
+
 UIPiece::UIPiece(QGraphicsScene *board, int gridSize, const QString &filename, int row, int col, QString type, Side colour)
     :_row(row), _col(col), _type(type),_colour(colour)
 {
     _pieceIcon = new QGraphicsSvgItem(filename);
     board->addItem(_pieceIcon);
 
-    //scale the pieces
-    qreal targetSize = 0.9*gridSize;
+    // scale the pieces
+    qreal targetSize = 0.9 * gridSize;
     qreal currentSize = _pieceIcon->boundingRect().width();
 
-    if (currentSize > 0 ){
-        qreal ratio = targetSize/currentSize;
+    if (currentSize > 0) {
+        qreal ratio = targetSize / currentSize;
         _pieceIcon->setScale(ratio);
     }
 
-    //center
-    qreal offset = (gridSize-targetSize) / 2.0;
+    // center
+    qreal offset = (gridSize - targetSize) / 2.0;
 
-    _pieceIcon->setPos(col*gridSize+offset,row*gridSize+offset);
-    _pieceIcon->setZValue(1); //on top of board
+    _pieceIcon->setPos(col * gridSize + offset, row * gridSize + offset);
+    _pieceIcon->setZValue(1); // on top of board
 }
+
 
 void Widget::initPieces(int gridSize) {
     QList<QString> names = {"rook","knight","bishop","queen","king","bishop", "knight", "rook","pawn"};
@@ -355,12 +375,8 @@ void Widget::initPieces(int gridSize) {
         _gridPieces[6][i] = new UIPiece(board,gridSize,":/pawn-w.svg",6,i,"P",Side::White);
         _gridPieces[7][i] = new UIPiece(board,gridSize,":/" + typePiece + "-w.svg",7,i,symbol,Side::White);
     };
+
 }
-
-
-
-
-
 
 //------STATUS BOX------
 void Widget::playStatus() {
@@ -368,8 +384,6 @@ void Widget::playStatus() {
     (_whodis == 0) ? ui->statusDisplay->append("Server's turn!")
                    : ui->statusDisplay->append("Client's turn!");
 }
-
-
 
 //------EVENTS------
 // auto fit the board to container
@@ -390,19 +404,11 @@ void Widget::resizeEvent(QResizeEvent *event) {
 //disconnect when one window closes
 void Widget::closeEvent(QCloseEvent *event){
     //QWidget::closeEvent(event);
-    if(_otherWin || _playerType != PlayerRole::None) {
+    if(_otherWin) {
         on_disconnectButton_clicked();
     };
-
     event->accept();
 }
-
-
-
-
-
-
-
 
 //------MISC------
 void Widget::setNewWindow(QString role) {
@@ -417,4 +423,12 @@ void Widget::setNewWindow(QString role) {
         _playerType = PlayerRole::Server;
     }
     updateUIMenu(UIGameState::Playing);
+}
+
+void Widget::onUdpItemClicked(QListWidgetItem *item) {
+    QStringList parts = item->text().split(" : ");
+    QString ip = parts[1];
+    QString port = parts[2];
+    ui->ipBox->setText(ip);
+    ui->portBox->setText(port);
 }

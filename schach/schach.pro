@@ -13,12 +13,14 @@ SOURCES += \
     main.cpp \
     widget.cpp \
     network.cpp \
+
     logic/src/board.cpp \
     logic/src/game_logic.cpp \
     logic/src/move_validation.cpp \
     logic/src/network_protocol.cpp \
     shared/chess_types.cpp \
     game_handler.cpp
+    udpBc.cpp
 
 HEADERS += \
     widget.hpp \
@@ -28,7 +30,8 @@ HEADERS += \
     "logic/include/move_validation.hpp" \
     "logic/include/network_protocol.hpp" \
     shared/chess_types.hpp \
-    game_handler.hpp
+    game_handler.hpp \
+    udp.hpp
 
 INCLUDEPATH += "logic/include" shared
 
