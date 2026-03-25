@@ -44,14 +44,22 @@ class Game {
     std::string toFEN() const; ///< Export entire board and additional information into a FEN string
     int getCount() const;
     Color getColor() const;
-    void pawnUpgrade(int row, int col,
-                     PieceType piece); ///< Called when pawn was upgraded to update color and state
+    void pawnUpgrade(PieceType piece); ///< Called when pawn was upgraded to update color and state
     std::optional<Move> lastMove;
-    std::vector<uint8_t> exportTCPMove(Move move); ///< Export entire gamestate to network vector
-    std::vector<uint8_t> exportTCPResponse();      ///< Export entire gamestate to network vector
+    std::vector<uint8_t>
+    exportTCPMove(); ///< [0x03] Export last move (call after makeMove succeeded)
+    std::vector<uint8_t>
+    exportTCPResponse(); ///< [0x04] Export gamestate as response to a received move
+    std::vector<uint8_t> exportTCPStart(int starter,
+                                        int groupNumber); ///< [0x01] Server: announce game start
+    std::vector<uint8_t>
+    exportTCPStartResponse(); ///< [0x02] Client: acknowledge game start (uses stored groupNumber)
+    void setGroupNumber(int groupNumber); ///< Client: store groupNumber received from start packet
 
   private:
     Color color = Color::White; ///< Remember current player
     int _count = 0;
-    bool _lastMoveWasCapture;
+    bool _lastMoveWasCapture = false;
+    std::optional<PieceType> _promotedPiece; ///< Set by pawnUpgrade(), consumed by exportTCPMove()
+    int _groupNumber = 0; ///< Set by exportTCPStart(), used by exportTCPStartResponse()
 };

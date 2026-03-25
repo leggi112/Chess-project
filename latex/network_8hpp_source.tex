@@ -1,0 +1,54 @@
+\doxysection{network.\+hpp}
+\hypertarget{network_8hpp_source}{}\label{network_8hpp_source}\index{schach/network.hpp@{schach/network.hpp}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ NETWORK\_HPP}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ NETWORK\_HPP}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <QDataStream>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <QObject>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <QTcpServer>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <QTcpSocket>}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{enum\ class}\ Behaviour\ \{\ Server,\ Client\ \};}
+\DoxyCodeLine{00010\ \textcolor{keyword}{class\ }Network\ :\ \textcolor{keyword}{public}\ QObject\ \{}
+\DoxyCodeLine{00011\ \ \ \ \ Q\_OBJECT}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keyword}{explicit}\ Network(QObject\ *parent\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00015\ \ \ \ \ \string~Network()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \ \ signals:}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{void}\ toGui(qint8\ type,\ QString\ message,\ \textcolor{keywordtype}{bool}\ positive);}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{void}\ toGame(QByteArray\ message);}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \ \ \textcolor{keyword}{public}\ slots:}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{void}\ startServer(QString\ port);}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{void}\ startClient(QString\ ip,\ QString\ port);}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{void}\ requestDisconnect();}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{void}\ fromGame(\textcolor{keyword}{const}\ QByteArray\ \&message);}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \textcolor{keyword}{private}\ slots:}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{void}\ receive();}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{void}\ incomingConnection();}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{void}\ incomingDisconnection();}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{void}\ socketError();}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{void}\ connectionSuccess();}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{void}\ connectionFailure();}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00036\ \ \ \ \ QTcpServer\ *\_server;}
+\DoxyCodeLine{00037\ \ \ \ \ QTcpSocket\ *\_socket;}
+\DoxyCodeLine{00038\ \ \ \ \ QByteArray\ \_buffer;}
+\DoxyCodeLine{00039\ \ \ \ \ QByteArray\ \_lastSent;}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_connected;}
+\DoxyCodeLine{00041\ \ \ \ \ Behaviour\ \_role;}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{int}\ \_retries;}
+\DoxyCodeLine{00043\ \ \ \ \ std::vector<quint8>\ \_validHeads;}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{bool}\ isValidMessage(\textcolor{keyword}{const}\ QByteArray\ \&message)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{bool}\ isValidHead(quint8\ \textcolor{keywordtype}{byte})\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00047\ \};}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

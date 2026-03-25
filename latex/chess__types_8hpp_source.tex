@@ -1,0 +1,23 @@
+\doxysection{chess\+\_\+types.\+hpp}
+\hypertarget{chess__types_8hpp_source}{}\label{chess__types_8hpp_source}\index{schach/shared/chess\_types.hpp@{schach/shared/chess\_types.hpp}}
+\doxymbox{\hyperlink{chess__types_8hpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{enum\ class}\ PieceType\ \{\ King,\ Queen,\ Pawn,\ Knight,\ Bishop,\ Rook\ \};}
+\DoxyCodeLine{00010\ \textcolor{keyword}{enum\ class}\ Color\ \{\ White,\ Black\ \};}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{class\ }Piece\ \{}
+\DoxyCodeLine{00013\ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00014\ \ \ \ \ Piece(PieceType\ type,\ Color\ color);}
+\DoxyCodeLine{00015\ \ \ \ \ PieceType\ \_type;}
+\DoxyCodeLine{00016\ \ \ \ \ Color\ \_color;}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{bool}\ hasMoved();}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{void}\ moved();}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_moved\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00022\ \};}
+
+\end{DoxyCode}

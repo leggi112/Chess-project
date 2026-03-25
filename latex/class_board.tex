@@ -1,0 +1,29 @@
+\doxysection{Board Class Reference}
+\hypertarget{class_board}{}\label{class_board}\index{Board@{Board}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item
+\Hypertarget{class_board_a9ee491d4fea680cf69b033374a9fdfcb}\label{class_board_a9ee491d4fea680cf69b033374a9fdfcb}
+{\bfseries Board} ()
+\begin{DoxyCompactList}\small\item\em Konstructor of the board instance. \end{DoxyCompactList}\item
+\Hypertarget{class_board_ad7d3fa823fc6501f92222354853e4e86}\label{class_board_ad7d3fa823fc6501f92222354853e4e86}
+bool {\bfseries move\+Piece} (\doxymbox{\hyperlink{struct_move}{Move}} move)
+\begin{DoxyCompactList}\small\item\em move a piece \end{DoxyCompactList}\item
+\Hypertarget{class_board_aa4cbb8397aed250d280cd95768ee9c17}\label{class_board_aa4cbb8397aed250d280cd95768ee9c17}
+void {\bfseries promote\+Pawn} (int row, int col, Piece\+Type piece)
+\begin{DoxyCompactList}\small\item\em Promote a pown if at the other side. \end{DoxyCompactList}\item
+\Hypertarget{class_board_ad5b436ca96cf522bbe33b58065114c96}\label{class_board_ad5b436ca96cf522bbe33b58065114c96}
+const std::\+optional$<$ \doxymbox{\hyperlink{class_piece}{Piece}} $>$ \& {\bfseries at} (int row, int col) const
+\begin{DoxyCompactList}\small\item\em access a position \end{DoxyCompactList}\item
+\Hypertarget{class_board_a1168a8f6e191768d822c387621ef4010}\label{class_board_a1168a8f6e191768d822c387621ef4010}
+void {\bfseries clear\+Field} (int row, int col)
+\begin{DoxyCompactList}\small\item\em Clear a field after en-\/passant. \end{DoxyCompactList}\item
+\Hypertarget{class_board_ab2c295a70e0705a584f7c3cfd0f2222b}\label{class_board_ab2c295a70e0705a584f7c3cfd0f2222b}
+std::\+string {\bfseries to\+FEN} () const
+\begin{DoxyCompactList}\small\item\em create fen to export to UI \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item
+schach/\+logic/\+include/\+\doxymbox{\hyperlink{board_8hpp}{board.\+hpp}}\item
+schach/\+logic/\+src/\+board.\+cpp\end{DoxyCompactItemize}

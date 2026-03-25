@@ -1,0 +1,44 @@
+\doxysection{Network Class Reference}
+\hypertarget{class_network}{}\label{class_network}\index{Network@{Network}}
+Inheritance diagram for Network:\+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_network}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Slots}
+\begin{DoxyCompactItemize}
+\item
+\Hypertarget{class_network_a7c3d244678d0a0abf61db4704b55d8cc}\label{class_network_a7c3d244678d0a0abf61db4704b55d8cc}
+void {\bfseries start\+Server} (QString port)
+\item
+\Hypertarget{class_network_ad5eed7c8b76b35316158127cb8d00272}\label{class_network_ad5eed7c8b76b35316158127cb8d00272}
+void {\bfseries start\+Client} (QString ip, QString port)
+\item
+\Hypertarget{class_network_ae4bb56f598489165e8b29a683d147037}\label{class_network_ae4bb56f598489165e8b29a683d147037}
+void {\bfseries request\+Disconnect} ()
+\item
+\Hypertarget{class_network_a941bc854846a0ea501e59d3cb6800fb2}\label{class_network_a941bc854846a0ea501e59d3cb6800fb2}
+void {\bfseries from\+Game} (const QByte\+Array \&message)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Signals}
+\begin{DoxyCompactItemize}
+\item
+\Hypertarget{class_network_a67a812f773bfa005b68e34262612856f}\label{class_network_a67a812f773bfa005b68e34262612856f}
+void {\bfseries to\+Gui} (qint8 type, QString message, bool positive)
+\item
+\Hypertarget{class_network_a129d8025e65baa590bce6a999b7c32ce}\label{class_network_a129d8025e65baa590bce6a999b7c32ce}
+void {\bfseries to\+Game} (QByte\+Array message)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item
+\Hypertarget{class_network_a0b2a0282570fcc47174e80030d0672e9}\label{class_network_a0b2a0282570fcc47174e80030d0672e9}
+{\bfseries Network} (QObject \texorpdfstring{$\ast$}{*}parent=nullptr)
+\end{DoxyCompactItemize}
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item
+schach/\+network.\+hpp\item
+schach/\+network.\+cpp\end{DoxyCompactItemize}

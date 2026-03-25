@@ -1,0 +1,60 @@
+\doxysection{game\+\_\+logic.\+hpp}
+\hypertarget{game__logic_8hpp_source}{}\label{game__logic_8hpp_source}\index{schach/logic/include/game\_logic.hpp@{schach/logic/include/game\_logic.hpp}}
+\doxymbox{\hyperlink{game__logic_8hpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{board_8hpp}{board.hpp}}"{}}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{move__validation_8hpp}{move\_validation.hpp}}"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{enum\ class}\ \doxymbox{\hyperlink{game__logic_8hpp_a7899b65f1ea0f655e4bbf8d2a5714285}{GameState}}\ \{}
+\DoxyCodeLine{00015\ \ \ \ \ \doxymbox{\hyperlink{game__logic_8hpp_a7899b65f1ea0f655e4bbf8d2a5714285a5bda814c4aedb126839228f1a3d92f09}{Running}},\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00016\ \ \ \ \ \doxymbox{\hyperlink{game__logic_8hpp_a7899b65f1ea0f655e4bbf8d2a5714285a44a50f07b4bdc57740901280f9eddaf5}{Capture}},\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00017\ \ \ \ \ \doxymbox{\hyperlink{game__logic_8hpp_a7899b65f1ea0f655e4bbf8d2a5714285a060bf2d587991d8f090a1309b285291c}{Check}},\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00018\ \ \ \ \ \doxymbox{\hyperlink{game__logic_8hpp_a7899b65f1ea0f655e4bbf8d2a5714285af45c778ffeaf9c54b63cb613412594a9}{Checkmate}},\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00019\ \ \ \ \ \doxymbox{\hyperlink{game__logic_8hpp_a7899b65f1ea0f655e4bbf8d2a5714285acf707b8fe61c9f34bbb3750574420a41}{Stalemate}},\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00020\ \ \ \ \ Failed,\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00021\ \ \ \ \ \doxymbox{\hyperlink{game__logic_8hpp_a7899b65f1ea0f655e4bbf8d2a5714285ab1a8b3180b9891cada05b42618464e6c}{FailedNoPiece}},\ \ \ \ \ \ }
+\DoxyCodeLine{00022\ \ \ \ \ \doxymbox{\hyperlink{game__logic_8hpp_a7899b65f1ea0f655e4bbf8d2a5714285a41f8b12888bac6b577f8caca01d53832}{FailedMoveIllegal}},\ \ }
+\DoxyCodeLine{00023\ \ \ \ \ \doxymbox{\hyperlink{game__logic_8hpp_a7899b65f1ea0f655e4bbf8d2a5714285a4d61f0efec6c7767ebe828fa8871c50c}{FailedDefeat}},\ \ \ \ \ \ \ }
+\DoxyCodeLine{00024\ \ \ \ \ \doxymbox{\hyperlink{game__logic_8hpp_a7899b65f1ea0f655e4bbf8d2a5714285af52010871bbcc470b3e7ac81a407c3d9}{FailedNotYourTurn}},\ \ }
+\DoxyCodeLine{00025\ \ \ \ \ \doxymbox{\hyperlink{game__logic_8hpp_a7899b65f1ea0f655e4bbf8d2a5714285a7536413951b5cf227d2bcc1780fa5a22}{FailedNotCheckMate}},\ }
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \doxymbox{\hyperlink{game__logic_8hpp_a7899b65f1ea0f655e4bbf8d2a5714285af683581d3e75f05f9d9215f9b4696cef}{Upgrade}}\ }
+\DoxyCodeLine{00028\ \};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{game__logic_8hpp_a8e17553b8deb5a594e43df15beb10286}{isInCheck}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_board}{Board}}\ \&board,\ Color\ color);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00031\ std::pair<int,\ int>\ \doxymbox{\hyperlink{game__logic_8hpp_a83722630c3954b940b37b288be66dbdc}{findKing}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_board}{Board}}\ \&board,\ Color\ color);\ }
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{keywordtype}{int}\ countPieces(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_board}{Board}}\ \&board);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00034\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{game__logic_8hpp_a053cc3635a829b4f98826439c8ccc839}{isCheckmate}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_board}{Board}}\ \&board,\ Color\ color);\ }
+\DoxyCodeLine{00035\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{game__logic_8hpp_a078c8425daa0f15e95a35cb5e85faee7}{isStalemate}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_board}{Board}}\ \&board,\ Color\ color);\ }
+\DoxyCodeLine{00036\ \textcolor{keywordtype}{bool}\ iterateAll(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_board}{Board}}\ \&board,\ Color\ color);}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_game}{Game}}\ \{}
+\DoxyCodeLine{00039\ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00040\ \ \ \ \ \doxymbox{\hyperlink{class_board}{Board}}\ board;}
+\DoxyCodeLine{00041\ \ \ \ \ \doxymbox{\hyperlink{game__logic_8hpp_a7899b65f1ea0f655e4bbf8d2a5714285}{GameState}}\ \doxymbox{\hyperlink{class_game_ad9fc2a8710ee56916f79314b91112ed0}{state}}\ =\ \doxymbox{\hyperlink{game__logic_8hpp_a7899b65f1ea0f655e4bbf8d2a5714285a5bda814c4aedb126839228f1a3d92f09}{GameState::Running}};\ }
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_game_a07b0d484a17d3737d7d3accd7485fb9a}{makeMove}}(\doxymbox{\hyperlink{struct_move}{Move}}\ move);\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00043\ \ \ \ \ std::string\ \doxymbox{\hyperlink{class_game_a4be0bbfc29c68aec37e61626ebfe1414}{toFEN}}()\ \textcolor{keyword}{const};\ }
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordtype}{int}\ getCount()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00045\ \ \ \ \ Color\ getColor()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_game_a92edb33240061d50b8ab77d4dc1a0e53}{pawnUpgrade}}(PieceType\ piece);\ }
+\DoxyCodeLine{00047\ \ \ \ \ std::optional<Move>\ lastMove;}
+\DoxyCodeLine{00048\ \ \ \ \ std::vector<uint8\_t>\ \doxymbox{\hyperlink{class_game_a7a606df8636b706ccc5382788234a2f8}{exportTCPMove}}();\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00049\ \ \ \ \ std::vector<uint8\_t>\ \doxymbox{\hyperlink{class_game_a1c388d030ae9f05bfc2deefd206cf56d}{exportTCPResponse}}();\ \ \ \ \ \ \ }
+\DoxyCodeLine{00050\ \ \ \ \ std::vector<uint8\_t>\ \doxymbox{\hyperlink{class_game_a924f17f9440907cc73274e4bd1cffe26}{exportTCPStart}}(\textcolor{keywordtype}{int}\ starter,\ \textcolor{keywordtype}{int}\ groupNumber);\ }
+\DoxyCodeLine{00051\ \ \ \ \ std::vector<uint8\_t>\ \doxymbox{\hyperlink{class_game_a6d44ddbcfb11ca5ac8128e02bc647823}{exportTCPStartResponse}}();\ \ }
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_game_a42b215aceaf5a9ac89256f51d2ab41cf}{setGroupNumber}}(\textcolor{keywordtype}{int}\ groupNumber);\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00055\ \ \ \ \ Color\ color\ =\ Color::White;\ }
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordtype}{int}\ \_count\ =\ 0;}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_lastMoveWasCapture\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00058\ \ \ \ \ std::optional<PieceType>\ \_promotedPiece;\ }
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keywordtype}{int}\ \_groupNumber\ =\ 0;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00060\ \};}
+
+\end{DoxyCode}
