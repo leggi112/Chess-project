@@ -24,7 +24,7 @@ class UIPiece {
 
   public:
     UIPiece(QGraphicsScene *board, int gridSize, const QString &filename, int row, int col,
-          QString type, Side colour);
+            QString type, Side colour);
     void movePiece(int row, int col);
 };
 
@@ -52,12 +52,13 @@ class Widget : public QWidget {
     void sendMove(quint8, quint8, quint8, quint8);
 
     void connecting();
+    void startGame(); // TODO
 
   public slots:
     void fromNetwork(qint8 type, QString message,
-                     bool positive); // type = 1: connect, 2 disconnect, positive =true good,
-                                     // positive = false, smth unexpected
-    //void fromGame(QString currentBoard);
+                     bool positive); // type = 1: connect, 2 disconnect, 3 udp info, 4 chat,
+                                     // positive =true good, positive = false, smth unexpected
+    // void fromGame(QString currentBoard);
 
     void UdpHostList(QList<std::tuple<QString, QString, QString>> hosts);
 
@@ -99,9 +100,8 @@ class Widget : public QWidget {
     QGraphicsView *view;
     QGraphicsRectItem *grid;
 
-    UIPiece* _gridPieces[8][8];
-    UIPiece* _selectedPiece = nullptr;
-
+    UIPiece *_gridPieces[8][8];
+    UIPiece *_selectedPiece = nullptr;
 
     QAction *serverStart;
     QAction *clientStart;

@@ -16,10 +16,14 @@ class GameHandler : public QObject {
     void toNetwork(QByteArray message);
 
   public slots:
+    void start(); // TODO
     void fromGui(quint8 fx, quint8 fy, quint8 tx, quint8 ty);
     void fromNetwork(QByteArray message);
 
   private:
-    Game game;
+    Game _game;
+
+    std::vector<uint8_t> toVector(QByteArray input) const;
+    QByteArray toByteArray(std::vector<uint8_t> input) const;
 };
 #endif
