@@ -3,7 +3,36 @@
 
 Move bestMove(Board board, int depth, Color color) {}
 
-int minimax(Board board, int depth, bool maximizing) {}
+int minimax(Board board, int depth, bool maximizing) {
+    if (depth == 0)
+        return evaluate(board);
+
+    int best = maximizing ? INT_MIN : INT_MAX;
+    Color current = maximizing ? Color::White : Color::Black;
+
+    for (int r = 0; r < 8; r++) {
+        // Access all pieces
+        for (int c = 0; c < 8; c++) {
+            auto piece = board.at(r, c);
+            // Check if piece should be moved at all
+            if (!piece.has_value() || piece->_color != current)
+                continue;
+            // Check all field for this piece
+            for (int tr = 0; tr < 8; tr++) {
+                for (int tc = 0; tc < 8; tc++) {
+                    Move move = {r, c, tr, tc};
+                    // Check if current move is valid
+                    if (!isMoveValid(board, move, std::nullopt))
+                        continue;
+                    // Enter tree deeper
+                    int value = minimax(board, depth - 1, !maximizing);
+                    best = maximizing ? std::max(best, value) : std::min(best, value);
+                }
+            }
+        }
+    }
+    return best;
+}
 
 int evaluate(const Board &board) {
     // Calculate in which state the game is ((0) early-, (1) mid-, (2) lategame)
