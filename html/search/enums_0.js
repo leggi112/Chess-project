@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['gamestate_0',['GameState',['../game__logic_8hpp.html#a7899b65f1ea0f655e4bbf8d2a5714285',1,'game_logic.hpp']]]
+  ['color_0',['Color',['../chess__types_8hpp.html#ab87bacfdad76e61b9412d7124be44c1c',1,'chess_types.hpp']]]
 ];

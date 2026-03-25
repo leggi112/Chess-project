@@ -98,27 +98,28 @@ $(function(){initNavTree('board_8hpp_source.html','',''); });
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;array&gt;</span></div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;optional&gt;</span></div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
-<div class="foldopen" id="foldopen00016" data-start="{" data-end="};">
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="class_board.html">   16</a></span><span class="keyword">class </span><a class="code hl_function" href="class_board.html#a9ee491d4fea680cf69b033374a9fdfcb">Board</a> {</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>  <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <a class="code hl_function" href="class_board.html#a9ee491d4fea680cf69b033374a9fdfcb">Board</a>();</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_board.html#ad7d3fa823fc6501f92222354853e4e86">movePiece</a>(<a class="code hl_struct" href="struct_move.html">Move</a> move);</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span></div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_board.html#aa4cbb8397aed250d280cd95768ee9c17">promotePawn</a>(<span class="keywordtype">int</span> row, <span class="keywordtype">int</span> col, PieceType piece);</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span></div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keyword">const</span> std::optional&lt;Piece&gt; &amp;<a class="code hl_function" href="class_board.html#ad5b436ca96cf522bbe33b58065114c96">at</a>(<span class="keywordtype">int</span> row, <span class="keywordtype">int</span> col) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span></div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_board.html#a1168a8f6e191768d822c387621ef4010">clearField</a>(<span class="keywordtype">int</span> row, <span class="keywordtype">int</span> col);</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span></div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="class_board.html#ab2c295a70e0705a584f7c3cfd0f2222b">   75</a></span>    std::string <a class="code hl_function" href="class_board.html#ab2c295a70e0705a584f7c3cfd0f2222b">toFEN</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>  <span class="keyword">private</span>:</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    std::array&lt;std::array&lt;std::optional&lt;Piece&gt;, 8&gt;, 8&gt; grid; </div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>};</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span></div>
+<div class="foldopen" id="foldopen00019" data-start="{" data-end="};">
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="class_board.html">   19</a></span><span class="keyword">class </span><a class="code hl_function" href="class_board.html#a9ee491d4fea680cf69b033374a9fdfcb">Board</a> {</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>  <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <a class="code hl_function" href="class_board.html#a9ee491d4fea680cf69b033374a9fdfcb">Board</a>();</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_board.html#ad7d3fa823fc6501f92222354853e4e86">movePiece</a>(<a class="code hl_struct" href="struct_move.html">Move</a> move);</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_board.html#aa4cbb8397aed250d280cd95768ee9c17">promotePawn</a>(<span class="keywordtype">int</span> row, <span class="keywordtype">int</span> col, <a class="code hl_enumeration" href="chess__types_8hpp.html#a12ed9719bbdf7bc596ff7a6f4bf3f021">PieceType</a> piece);</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keyword">const</span> std::optional&lt;Piece&gt; &amp;<a class="code hl_function" href="class_board.html#ad5b436ca96cf522bbe33b58065114c96">at</a>(<span class="keywordtype">int</span> row, <span class="keywordtype">int</span> col) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_board.html#a1168a8f6e191768d822c387621ef4010">clearField</a>(<span class="keywordtype">int</span> row, <span class="keywordtype">int</span> col);</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="class_board.html#ab2c295a70e0705a584f7c3cfd0f2222b">   78</a></span>    std::string <a class="code hl_function" href="class_board.html#ab2c295a70e0705a584f7c3cfd0f2222b">toFEN</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>  <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    std::array&lt;std::array&lt;std::optional&lt;Piece&gt;, 8&gt;, 8&gt; grid; </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>};</div>
 </div>
 <div class="ttc" id="achess__types_8hpp_html"><div class="ttname"><a href="chess__types_8hpp.html">chess_types.hpp</a></div><div class="ttdoc">Deklaration of all chess piece types.</div></div>
+<div class="ttc" id="achess__types_8hpp_html_a12ed9719bbdf7bc596ff7a6f4bf3f021"><div class="ttname"><a href="chess__types_8hpp.html#a12ed9719bbdf7bc596ff7a6f4bf3f021">PieceType</a></div><div class="ttdeci">PieceType</div><div class="ttdoc">enum to store piece type</div><div class="ttdef"><b>Definition</b> chess_types.hpp:12</div></div>
 <div class="ttc" id="aclass_board_html_a1168a8f6e191768d822c387621ef4010"><div class="ttname"><a href="class_board.html#a1168a8f6e191768d822c387621ef4010">Board::clearField</a></div><div class="ttdeci">void clearField(int row, int col)</div><div class="ttdoc">Clears a field by removing any piece on it.</div><div class="ttdef"><b>Definition</b> board.cpp:30</div></div>
 <div class="ttc" id="aclass_board_html_a9ee491d4fea680cf69b033374a9fdfcb"><div class="ttname"><a href="class_board.html#a9ee491d4fea680cf69b033374a9fdfcb">Board::Board</a></div><div class="ttdeci">Board()</div><div class="ttdoc">Initializes the board with the standard chess starting position.</div><div class="ttdef"><b>Definition</b> board.cpp:10</div></div>
 <div class="ttc" id="aclass_board_html_aa4cbb8397aed250d280cd95768ee9c17"><div class="ttname"><a href="class_board.html#aa4cbb8397aed250d280cd95768ee9c17">Board::promotePawn</a></div><div class="ttdeci">void promotePawn(int row, int col, PieceType piece)</div><div class="ttdoc">Promotes a pawn to a different piece type.</div><div class="ttdef"><b>Definition</b> board.cpp:28</div></div>
@@ -126,7 +127,7 @@ $(function(){initNavTree('board_8hpp_source.html','',''); });
 <div class="ttc" id="aclass_board_html_ad5b436ca96cf522bbe33b58065114c96"><div class="ttname"><a href="class_board.html#ad5b436ca96cf522bbe33b58065114c96">Board::at</a></div><div class="ttdeci">const std::optional&lt; Piece &gt; &amp; at(int row, int col) const</div><div class="ttdoc">Returns a read-only reference to the piece at the given position.</div><div class="ttdef"><b>Definition</b> board.cpp:19</div></div>
 <div class="ttc" id="aclass_board_html_ad7d3fa823fc6501f92222354853e4e86"><div class="ttname"><a href="class_board.html#ad7d3fa823fc6501f92222354853e4e86">Board::movePiece</a></div><div class="ttdeci">bool movePiece(Move move)</div><div class="ttdoc">Moves a piece from one position to another without validation.</div><div class="ttdef"><b>Definition</b> board.cpp:21</div></div>
 <div class="ttc" id="amove__validation_8hpp_html"><div class="ttname"><a href="move__validation_8hpp.html">move_validation.hpp</a></div><div class="ttdoc">validate if planned move is possible</div></div>
-<div class="ttc" id="astruct_move_html"><div class="ttname"><a href="struct_move.html">Move</a></div><div class="ttdef"><b>Definition</b> move_validation.hpp:10</div></div>
+<div class="ttc" id="astruct_move_html"><div class="ttname"><a href="struct_move.html">Move</a></div><div class="ttdoc">Struct to merge source and target positions for modularity.</div><div class="ttdef"><b>Definition</b> move_validation.hpp:13</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

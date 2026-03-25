@@ -14,6 +14,9 @@
  * It performs no move validation — that is handled by move_validation.hpp.
  */
 
+/**
+ * @brief Manage the actions on the board
+ */
 class Board {
   public:
     /**

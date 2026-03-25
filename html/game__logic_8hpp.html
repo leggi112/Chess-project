@@ -103,6 +103,7 @@ $(function(){initNavTree('game__logic_8hpp.html','',''); });
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:Game" id="r_Game"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_game.html">Game</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gamehandle class.  <a href="class_game.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
@@ -113,7 +114,7 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#a7899b65f1ea0f655e4bbf8d2a5714285af45c778ffeaf9c54b63cb613412594a9">Checkmate</a>
 , <br />
 &#160;&#160;<a class="el" href="#a7899b65f1ea0f655e4bbf8d2a5714285acf707b8fe61c9f34bbb3750574420a41">Stalemate</a>
-, <b>Failed</b>
+, <a class="el" href="#a7899b65f1ea0f655e4bbf8d2a5714285ad7c8c85bf79bbe1b7188497c32c3b0ca">Failed</a>
 , <a class="el" href="#a7899b65f1ea0f655e4bbf8d2a5714285ab1a8b3180b9891cada05b42618464e6c">FailedNoPiece</a>
 , <a class="el" href="#a7899b65f1ea0f655e4bbf8d2a5714285a41f8b12888bac6b577f8caca01d53832">FailedMoveIllegal</a>
 , <br />
@@ -126,26 +127,27 @@ Enumerations</h2></td></tr>
 , <b>Connecting</b>
 , <b>Playing</b>
 , <b>Finished</b>
+, <br />
+&#160;&#160;<b>StartSelect</b>
 <br />
  }</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a8e17553b8deb5a594e43df15beb10286" id="r_a8e17553b8deb5a594e43df15beb10286"><td class="memItemLeft"><a id="a8e17553b8deb5a594e43df15beb10286" name="a8e17553b8deb5a594e43df15beb10286"></a>
-bool&#160;</td><td class="memItemRight"><b>isInCheck</b> (const <a class="el" href="class_board.html">Board</a> &amp;board, Color color)</td></tr>
+bool&#160;</td><td class="memItemRight"><b>isInCheck</b> (const <a class="el" href="class_board.html">Board</a> &amp;board, <a class="el" href="chess__types_8hpp.html#ab87bacfdad76e61b9412d7124be44c1c">Color</a> color)</td></tr>
 <tr class="memdesc:a8e17553b8deb5a594e43df15beb10286"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if king is in check. <br /></td></tr>
 <tr class="memitem:a83722630c3954b940b37b288be66dbdc" id="r_a83722630c3954b940b37b288be66dbdc"><td class="memItemLeft"><a id="a83722630c3954b940b37b288be66dbdc" name="a83722630c3954b940b37b288be66dbdc"></a>
-std::pair&lt; int, int &gt;&#160;</td><td class="memItemRight"><b>findKing</b> (const <a class="el" href="class_board.html">Board</a> &amp;board, Color color)</td></tr>
+std::pair&lt; int, int &gt;&#160;</td><td class="memItemRight"><b>findKing</b> (const <a class="el" href="class_board.html">Board</a> &amp;board, <a class="el" href="chess__types_8hpp.html#ab87bacfdad76e61b9412d7124be44c1c">Color</a> color)</td></tr>
 <tr class="memdesc:a83722630c3954b940b37b288be66dbdc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Find the king on the board. <br /></td></tr>
-<tr class="memitem:a95c1ae996318cdad9657e74e15862553" id="r_a95c1ae996318cdad9657e74e15862553"><td class="memItemLeft"><a id="a95c1ae996318cdad9657e74e15862553" name="a95c1ae996318cdad9657e74e15862553"></a>
-int&#160;</td><td class="memItemRight"><b>countPieces</b> (const <a class="el" href="class_board.html">Board</a> &amp;board)</td></tr>
-<tr class="memitem:a053cc3635a829b4f98826439c8ccc839" id="r_a053cc3635a829b4f98826439c8ccc839"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a053cc3635a829b4f98826439c8ccc839">isCheckmate</a> (const <a class="el" href="class_board.html">Board</a> &amp;board, Color color)</td></tr>
-<tr class="memdesc:a053cc3635a829b4f98826439c8ccc839"><td class="mdescLeft">&#160;</td><td class="mdescRight">&lt;Count all pieces on the board  <br /></td></tr>
-<tr class="memitem:a078c8425daa0f15e95a35cb5e85faee7" id="r_a078c8425daa0f15e95a35cb5e85faee7"><td class="memItemLeft"><a id="a078c8425daa0f15e95a35cb5e85faee7" name="a078c8425daa0f15e95a35cb5e85faee7"></a>
-bool&#160;</td><td class="memItemRight"><b>isStalemate</b> (const <a class="el" href="class_board.html">Board</a> &amp;board, Color color)</td></tr>
-<tr class="memdesc:a078c8425daa0f15e95a35cb5e85faee7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if game is a tie. <br /></td></tr>
-<tr class="memitem:a36ce82c6d01e8852efc2f992ef1a9eee" id="r_a36ce82c6d01e8852efc2f992ef1a9eee"><td class="memItemLeft"><a id="a36ce82c6d01e8852efc2f992ef1a9eee" name="a36ce82c6d01e8852efc2f992ef1a9eee"></a>
-bool&#160;</td><td class="memItemRight"><b>iterateAll</b> (const <a class="el" href="class_board.html">Board</a> &amp;board, Color color)</td></tr>
+<tr class="memitem:a95c1ae996318cdad9657e74e15862553" id="r_a95c1ae996318cdad9657e74e15862553"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a95c1ae996318cdad9657e74e15862553">countPieces</a> (const <a class="el" href="class_board.html">Board</a> &amp;board)</td></tr>
+<tr class="memdesc:a95c1ae996318cdad9657e74e15862553"><td class="mdescLeft">&#160;</td><td class="mdescRight">Count pieces on board.  <br /></td></tr>
+<tr class="memitem:a053cc3635a829b4f98826439c8ccc839" id="r_a053cc3635a829b4f98826439c8ccc839"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a053cc3635a829b4f98826439c8ccc839">isCheckmate</a> (const <a class="el" href="class_board.html">Board</a> &amp;board, <a class="el" href="chess__types_8hpp.html#ab87bacfdad76e61b9412d7124be44c1c">Color</a> color)</td></tr>
+<tr class="memdesc:a053cc3635a829b4f98826439c8ccc839"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check game won/lost.  <br /></td></tr>
+<tr class="memitem:a078c8425daa0f15e95a35cb5e85faee7" id="r_a078c8425daa0f15e95a35cb5e85faee7"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a078c8425daa0f15e95a35cb5e85faee7">isStalemate</a> (const <a class="el" href="class_board.html">Board</a> &amp;board, <a class="el" href="chess__types_8hpp.html#ab87bacfdad76e61b9412d7124be44c1c">Color</a> color)</td></tr>
+<tr class="memdesc:a078c8425daa0f15e95a35cb5e85faee7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check is game is a draw.  <br /></td></tr>
+<tr class="memitem:a36ce82c6d01e8852efc2f992ef1a9eee" id="r_a36ce82c6d01e8852efc2f992ef1a9eee"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a36ce82c6d01e8852efc2f992ef1a9eee">iterateAll</a> (const <a class="el" href="class_board.html">Board</a> &amp;board, <a class="el" href="chess__types_8hpp.html#ab87bacfdad76e61b9412d7124be44c1c">Color</a> color)</td></tr>
+<tr class="memdesc:a36ce82c6d01e8852efc2f992ef1a9eee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if movement is possible.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Manage the entire gamelogic (access to UI and network, make moves, check for status, etc.). </p>
@@ -178,7 +180,9 @@ bool&#160;</td><td class="memItemRight"><b>iterateAll</b> (const <a class="el" h
 </td></tr>
 <tr><td class="fieldname"><a id="a7899b65f1ea0f655e4bbf8d2a5714285af45c778ffeaf9c54b63cb613412594a9" name="a7899b65f1ea0f655e4bbf8d2a5714285af45c778ffeaf9c54b63cb613412594a9"></a>Checkmate&#160;</td><td class="fielddoc"><p>0x02 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a7899b65f1ea0f655e4bbf8d2a5714285acf707b8fe61c9f34bbb3750574420a41" name="a7899b65f1ea0f655e4bbf8d2a5714285acf707b8fe61c9f34bbb3750574420a41"></a>Stalemate&#160;</td><td class="fielddoc"><p>0x02 </p>
+<tr><td class="fieldname"><a id="a7899b65f1ea0f655e4bbf8d2a5714285acf707b8fe61c9f34bbb3750574420a41" name="a7899b65f1ea0f655e4bbf8d2a5714285acf707b8fe61c9f34bbb3750574420a41"></a>Stalemate&#160;</td><td class="fielddoc"><p>0x05 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a7899b65f1ea0f655e4bbf8d2a5714285ad7c8c85bf79bbe1b7188497c32c3b0ca" name="a7899b65f1ea0f655e4bbf8d2a5714285ad7c8c85bf79bbe1b7188497c32c3b0ca"></a>Failed&#160;</td><td class="fielddoc"><p>generic failure (unused) </p>
 </td></tr>
 <tr><td class="fieldname"><a id="a7899b65f1ea0f655e4bbf8d2a5714285ab1a8b3180b9891cada05b42618464e6c" name="a7899b65f1ea0f655e4bbf8d2a5714285ab1a8b3180b9891cada05b42618464e6c"></a>FailedNoPiece&#160;</td><td class="fielddoc"><p>0x03 </p>
 </td></tr>
@@ -197,6 +201,31 @@ bool&#160;</td><td class="memItemRight"><b>iterateAll</b> (const <a class="el" h
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a95c1ae996318cdad9657e74e15862553" name="a95c1ae996318cdad9657e74e15862553"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a95c1ae996318cdad9657e74e15862553">&#9670;&#160;</a></span>countPieces()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int countPieces </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_board.html">Board</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>board</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Count pieces on board. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">board</td><td>Reference to the entire board </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a053cc3635a829b4f98826439c8ccc839" name="a053cc3635a829b4f98826439c8ccc839"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a053cc3635a829b4f98826439c8ccc839">&#9670;&#160;</a></span>isCheckmate()</h2>
 
@@ -211,13 +240,82 @@ bool&#160;</td><td class="memItemRight"><b>iterateAll</b> (const <a class="el" h
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">Color</td>          <td class="paramname"><span class="paramname"><em>color</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="chess__types_8hpp.html#ab87bacfdad76e61b9412d7124be44c1c">Color</a></td>          <td class="paramname"><span class="paramname"><em>color</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>&lt;Count all pieces on the board </p>
-<p>Check if game is won/lost </p>
+<p>Check game won/lost. </p>
+<p>Check if the king is in checkmate and therefore the game is over</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">board</td><td>Reference to the entire board </td></tr>
+    <tr><td class="paramname">color</td><td><a class="el" href="chess__types_8hpp.html#ab87bacfdad76e61b9412d7124be44c1c" title="enum to store color">Color</a> of king to check </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a078c8425daa0f15e95a35cb5e85faee7" name="a078c8425daa0f15e95a35cb5e85faee7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a078c8425daa0f15e95a35cb5e85faee7">&#9670;&#160;</a></span>isStalemate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool isStalemate </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_board.html">Board</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>board</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="chess__types_8hpp.html#ab87bacfdad76e61b9412d7124be44c1c">Color</a></td>          <td class="paramname"><span class="paramname"><em>color</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check is game is a draw. </p>
+<p>Check if the game is in a draw situation (Only 2 kings left, no movement possible)</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">board</td><td>Reference to the entire board </td></tr>
+    <tr><td class="paramname">color</td><td><a class="el" href="chess__types_8hpp.html#ab87bacfdad76e61b9412d7124be44c1c" title="enum to store color">Color</a> of pieces to check </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a36ce82c6d01e8852efc2f992ef1a9eee" name="a36ce82c6d01e8852efc2f992ef1a9eee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36ce82c6d01e8852efc2f992ef1a9eee">&#9670;&#160;</a></span>iterateAll()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool iterateAll </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_board.html">Board</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>board</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="chess__types_8hpp.html#ab87bacfdad76e61b9412d7124be44c1c">Color</a></td>          <td class="paramname"><span class="paramname"><em>color</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check if movement is possible. </p>
+<p>Iterate over all pieces and check if any move is possible at all</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">board</td><td>Reference to the entire board </td></tr>
+    <tr><td class="paramname">color</td><td><a class="el" href="chess__types_8hpp.html#ab87bacfdad76e61b9412d7124be44c1c" title="enum to store color">Color</a> of pieces to check </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

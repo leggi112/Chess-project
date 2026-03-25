@@ -397,3 +397,24 @@ std::vector<uint8_t> Game::exportTCPStart(int starter, int groupNumber) {
 std::vector<uint8_t> Game::exportTCPStartResponse() {
     return {0x02, 0x01, static_cast<uint8_t>(_groupNumber)};
 }
+
+void Game::TCPToVector(const std::vector<uint8_t> &data) {
+    // Convert TCPVector to Move struct
+    Move move = {data[3], data[2], data[5], data[4]};
+    makeMove(move);
+    // Remove lower nibble
+    uint8_t upper = data[6] & 0xF0;
+    // Check if pawnupgrade was done and execute
+    if (upper != 0x00) {
+        PieceType piece;
+        if (upper == 0x10)
+            piece = PieceType::Bishop;
+        else if (upper == 0x20)
+            piece = PieceType::Knight;
+        else if (upper == 0x30)
+            piece = PieceType::Rook;
+        else if (upper == 0x40)
+            piece = PieceType::Queen;
+        pawnUpgrade(piece);
+    }
+}

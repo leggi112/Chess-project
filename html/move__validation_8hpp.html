@@ -101,40 +101,323 @@ $(function(){initNavTree('move__validation_8hpp.html','',''); });
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:Move" id="r_Move"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_move.html">Move</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Struct to merge source and target positions for modularity.  <a href="struct_move.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a2004fd11c3c7adfa214f53bcbc187e06" id="r_a2004fd11c3c7adfa214f53bcbc187e06"><td class="memItemLeft"><a id="a2004fd11c3c7adfa214f53bcbc187e06" name="a2004fd11c3c7adfa214f53bcbc187e06"></a>
-bool&#160;</td><td class="memItemRight"><b>isInbound</b> (int toRow, int toCol)</td></tr>
-<tr class="memdesc:a2004fd11c3c7adfa214f53bcbc187e06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if move is on the board. <br /></td></tr>
-<tr class="memitem:a5328ccc8ba9ef84fab93fe61a1f866bf" id="r_a5328ccc8ba9ef84fab93fe61a1f866bf"><td class="memItemLeft"><a id="a5328ccc8ba9ef84fab93fe61a1f866bf" name="a5328ccc8ba9ef84fab93fe61a1f866bf"></a>
-bool&#160;</td><td class="memItemRight"><b>isMoveValid</b> (const <a class="el" href="class_board.html">Board</a> &amp;board, <a class="el" href="struct_move.html">Move</a> move, std::optional&lt; <a class="el" href="struct_move.html">Move</a> &gt; lastMove)</td></tr>
-<tr class="memdesc:a5328ccc8ba9ef84fab93fe61a1f866bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Manage validation functions. <br /></td></tr>
-<tr class="memitem:a08045f1d88e8976a3d1548592971f2b1" id="r_a08045f1d88e8976a3d1548592971f2b1"><td class="memItemLeft"><a id="a08045f1d88e8976a3d1548592971f2b1" name="a08045f1d88e8976a3d1548592971f2b1"></a>
-bool&#160;</td><td class="memItemRight"><b>isMoveValidRaw</b> (const <a class="el" href="class_board.html">Board</a> &amp;board, <a class="el" href="struct_move.html">Move</a> move, std::optional&lt; <a class="el" href="struct_move.html">Move</a> &gt; lastMove)</td></tr>
-<tr class="memdesc:a08045f1d88e8976a3d1548592971f2b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extra validation to prevent infinity loop =&gt; seg-fault. <br /></td></tr>
-<tr class="memitem:a59fc851960ca9829a7bee8ba0bfaf2c9" id="r_a59fc851960ca9829a7bee8ba0bfaf2c9"><td class="memItemLeft"><a id="a59fc851960ca9829a7bee8ba0bfaf2c9" name="a59fc851960ca9829a7bee8ba0bfaf2c9"></a>
-bool&#160;</td><td class="memItemRight"><b>isvalidKing</b> (const <a class="el" href="class_board.html">Board</a> &amp;board, <a class="el" href="struct_move.html">Move</a> move)</td></tr>
-<tr class="memdesc:a59fc851960ca9829a7bee8ba0bfaf2c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate if king movement is possible. <br /></td></tr>
-<tr class="memitem:ae9c15db58119af7107f375e1123ad8df" id="r_ae9c15db58119af7107f375e1123ad8df"><td class="memItemLeft"><a id="ae9c15db58119af7107f375e1123ad8df" name="ae9c15db58119af7107f375e1123ad8df"></a>
-bool&#160;</td><td class="memItemRight"><b>isvalidQueen</b> (const <a class="el" href="class_board.html">Board</a> &amp;board, <a class="el" href="struct_move.html">Move</a> move)</td></tr>
-<tr class="memdesc:ae9c15db58119af7107f375e1123ad8df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate if queen movement is possible. <br /></td></tr>
-<tr class="memitem:a1e1904b795bab225041eba55960cf45d" id="r_a1e1904b795bab225041eba55960cf45d"><td class="memItemLeft"><a id="a1e1904b795bab225041eba55960cf45d" name="a1e1904b795bab225041eba55960cf45d"></a>
-bool&#160;</td><td class="memItemRight"><b>isvalidPawn</b> (const <a class="el" href="class_board.html">Board</a> &amp;board, <a class="el" href="struct_move.html">Move</a> move, std::optional&lt; <a class="el" href="struct_move.html">Move</a> &gt; lastMove)</td></tr>
-<tr class="memdesc:a1e1904b795bab225041eba55960cf45d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate if pawn movement is possible. <br /></td></tr>
-<tr class="memitem:a284c9439e971c94a9e3f4fa7424aa8de" id="r_a284c9439e971c94a9e3f4fa7424aa8de"><td class="memItemLeft"><a id="a284c9439e971c94a9e3f4fa7424aa8de" name="a284c9439e971c94a9e3f4fa7424aa8de"></a>
-bool&#160;</td><td class="memItemRight"><b>isvalidKnight</b> (const <a class="el" href="class_board.html">Board</a> &amp;board, <a class="el" href="struct_move.html">Move</a> move)</td></tr>
-<tr class="memdesc:a284c9439e971c94a9e3f4fa7424aa8de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate if knight movement is possible. <br /></td></tr>
-<tr class="memitem:ae10e71dfc2e46b01d2c8c150f2ba4637" id="r_ae10e71dfc2e46b01d2c8c150f2ba4637"><td class="memItemLeft"><a id="ae10e71dfc2e46b01d2c8c150f2ba4637" name="ae10e71dfc2e46b01d2c8c150f2ba4637"></a>
-bool&#160;</td><td class="memItemRight"><b>isvalidBishop</b> (const <a class="el" href="class_board.html">Board</a> &amp;board, <a class="el" href="struct_move.html">Move</a> move)</td></tr>
-<tr class="memdesc:ae10e71dfc2e46b01d2c8c150f2ba4637"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate if bishop movement is possible. <br /></td></tr>
-<tr class="memitem:a2b94dc58f63614dd07b2e3149866f342" id="r_a2b94dc58f63614dd07b2e3149866f342"><td class="memItemLeft"><a id="a2b94dc58f63614dd07b2e3149866f342" name="a2b94dc58f63614dd07b2e3149866f342"></a>
-bool&#160;</td><td class="memItemRight"><b>isvalidRook</b> (const <a class="el" href="class_board.html">Board</a> &amp;board, <a class="el" href="struct_move.html">Move</a> move)</td></tr>
-<tr class="memdesc:a2b94dc58f63614dd07b2e3149866f342"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate if rook movement is possible. <br /></td></tr>
+<tr class="memitem:a2004fd11c3c7adfa214f53bcbc187e06" id="r_a2004fd11c3c7adfa214f53bcbc187e06"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2004fd11c3c7adfa214f53bcbc187e06">isInbound</a> (int toRow, int toCol)</td></tr>
+<tr class="memdesc:a2004fd11c3c7adfa214f53bcbc187e06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if the move is on the board.  <br /></td></tr>
+<tr class="memitem:a5328ccc8ba9ef84fab93fe61a1f866bf" id="r_a5328ccc8ba9ef84fab93fe61a1f866bf"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a5328ccc8ba9ef84fab93fe61a1f866bf">isMoveValid</a> (const <a class="el" href="class_board.html">Board</a> &amp;board, <a class="el" href="struct_move.html">Move</a> move, std::optional&lt; <a class="el" href="struct_move.html">Move</a> &gt; lastMove)</td></tr>
+<tr class="memdesc:a5328ccc8ba9ef84fab93fe61a1f866bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if the move is valid.  <br /></td></tr>
+<tr class="memitem:a08045f1d88e8976a3d1548592971f2b1" id="r_a08045f1d88e8976a3d1548592971f2b1"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a08045f1d88e8976a3d1548592971f2b1">isMoveValidRaw</a> (const <a class="el" href="class_board.html">Board</a> &amp;board, <a class="el" href="struct_move.html">Move</a> move, std::optional&lt; <a class="el" href="struct_move.html">Move</a> &gt; lastMove)</td></tr>
+<tr class="memdesc:a08045f1d88e8976a3d1548592971f2b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if move is valid without checkmate checking.  <br /></td></tr>
+<tr class="memitem:a59fc851960ca9829a7bee8ba0bfaf2c9" id="r_a59fc851960ca9829a7bee8ba0bfaf2c9"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a59fc851960ca9829a7bee8ba0bfaf2c9">isvalidKing</a> (const <a class="el" href="class_board.html">Board</a> &amp;board, <a class="el" href="struct_move.html">Move</a> move)</td></tr>
+<tr class="memdesc:a59fc851960ca9829a7bee8ba0bfaf2c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate if king move is possible.  <br /></td></tr>
+<tr class="memitem:ae9c15db58119af7107f375e1123ad8df" id="r_ae9c15db58119af7107f375e1123ad8df"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae9c15db58119af7107f375e1123ad8df">isvalidQueen</a> (const <a class="el" href="class_board.html">Board</a> &amp;board, <a class="el" href="struct_move.html">Move</a> move)</td></tr>
+<tr class="memdesc:ae9c15db58119af7107f375e1123ad8df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate if queen move is possible.  <br /></td></tr>
+<tr class="memitem:a1e1904b795bab225041eba55960cf45d" id="r_a1e1904b795bab225041eba55960cf45d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1e1904b795bab225041eba55960cf45d">isvalidPawn</a> (const <a class="el" href="class_board.html">Board</a> &amp;board, <a class="el" href="struct_move.html">Move</a> move, std::optional&lt; <a class="el" href="struct_move.html">Move</a> &gt; lastMove)</td></tr>
+<tr class="memdesc:a1e1904b795bab225041eba55960cf45d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate if pawn move is possible.  <br /></td></tr>
+<tr class="memitem:a284c9439e971c94a9e3f4fa7424aa8de" id="r_a284c9439e971c94a9e3f4fa7424aa8de"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a284c9439e971c94a9e3f4fa7424aa8de">isvalidKnight</a> (const <a class="el" href="class_board.html">Board</a> &amp;board, <a class="el" href="struct_move.html">Move</a> move)</td></tr>
+<tr class="memdesc:a284c9439e971c94a9e3f4fa7424aa8de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate if knight move is possible.  <br /></td></tr>
+<tr class="memitem:ae10e71dfc2e46b01d2c8c150f2ba4637" id="r_ae10e71dfc2e46b01d2c8c150f2ba4637"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae10e71dfc2e46b01d2c8c150f2ba4637">isvalidBishop</a> (const <a class="el" href="class_board.html">Board</a> &amp;board, <a class="el" href="struct_move.html">Move</a> move)</td></tr>
+<tr class="memdesc:ae10e71dfc2e46b01d2c8c150f2ba4637"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate if bishop move is possible.  <br /></td></tr>
+<tr class="memitem:a2b94dc58f63614dd07b2e3149866f342" id="r_a2b94dc58f63614dd07b2e3149866f342"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2b94dc58f63614dd07b2e3149866f342">isvalidRook</a> (const <a class="el" href="class_board.html">Board</a> &amp;board, <a class="el" href="struct_move.html">Move</a> move)</td></tr>
+<tr class="memdesc:a2b94dc58f63614dd07b2e3149866f342"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate if rook move is possible.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>validate if planned move is possible </p>
-</div></div><!-- contents -->
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a2004fd11c3c7adfa214f53bcbc187e06" name="a2004fd11c3c7adfa214f53bcbc187e06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2004fd11c3c7adfa214f53bcbc187e06">&#9670;&#160;</a></span>isInbound()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool isInbound </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>toRow</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>toCol</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check if the move is on the board. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">toRow</td><td>target row of move </td></tr>
+    <tr><td class="paramname">toCol</td><td>target col of move </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a5328ccc8ba9ef84fab93fe61a1f866bf" name="a5328ccc8ba9ef84fab93fe61a1f866bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5328ccc8ba9ef84fab93fe61a1f866bf">&#9670;&#160;</a></span>isMoveValid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool isMoveValid </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_board.html">Board</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>board</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_move.html">Move</a></td>          <td class="paramname"><span class="paramname"><em>move</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::optional&lt; <a class="el" href="struct_move.html">Move</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>lastMove</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check if the move is valid. </p>
+<p>Determine which piece validation method should be called</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">board</td><td>Reference to the entire board </td></tr>
+    <tr><td class="paramname">move</td><td>struct with source and target positions </td></tr>
+    <tr><td class="paramname">lastMove</td><td>Last move used by pawn validation at en-passant </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a08045f1d88e8976a3d1548592971f2b1" name="a08045f1d88e8976a3d1548592971f2b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08045f1d88e8976a3d1548592971f2b1">&#9670;&#160;</a></span>isMoveValidRaw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool isMoveValidRaw </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_board.html">Board</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>board</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_move.html">Move</a></td>          <td class="paramname"><span class="paramname"><em>move</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::optional&lt; <a class="el" href="struct_move.html">Move</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>lastMove</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check if move is valid without checkmate checking. </p>
+<p>Validation without simulated move to prevent segmentation-faults, caused by infinity loop</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">board</td><td>Reference to the entire board </td></tr>
+    <tr><td class="paramname">move</td><td>struct with source and target positions </td></tr>
+    <tr><td class="paramname">lastMove</td><td>Last move used by pawn validation at en-passant </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae10e71dfc2e46b01d2c8c150f2ba4637" name="ae10e71dfc2e46b01d2c8c150f2ba4637"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae10e71dfc2e46b01d2c8c150f2ba4637">&#9670;&#160;</a></span>isvalidBishop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool isvalidBishop </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_board.html">Board</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>board</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_move.html">Move</a></td>          <td class="paramname"><span class="paramname"><em>move</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate if bishop move is possible. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">board</td><td>Reference to the entire board </td></tr>
+    <tr><td class="paramname">move</td><td>struct with source and target position </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a59fc851960ca9829a7bee8ba0bfaf2c9" name="a59fc851960ca9829a7bee8ba0bfaf2c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59fc851960ca9829a7bee8ba0bfaf2c9">&#9670;&#160;</a></span>isvalidKing()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool isvalidKing </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_board.html">Board</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>board</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_move.html">Move</a></td>          <td class="paramname"><span class="paramname"><em>move</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate if king move is possible. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">board</td><td>Reference to the entire board </td></tr>
+    <tr><td class="paramname">move</td><td>struct with source and target position </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a284c9439e971c94a9e3f4fa7424aa8de" name="a284c9439e971c94a9e3f4fa7424aa8de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a284c9439e971c94a9e3f4fa7424aa8de">&#9670;&#160;</a></span>isvalidKnight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool isvalidKnight </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_board.html">Board</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>board</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_move.html">Move</a></td>          <td class="paramname"><span class="paramname"><em>move</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate if knight move is possible. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">board</td><td>Reference to the entire board </td></tr>
+    <tr><td class="paramname">move</td><td>struct with source and target position </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a1e1904b795bab225041eba55960cf45d" name="a1e1904b795bab225041eba55960cf45d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e1904b795bab225041eba55960cf45d">&#9670;&#160;</a></span>isvalidPawn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool isvalidPawn </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_board.html">Board</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>board</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_move.html">Move</a></td>          <td class="paramname"><span class="paramname"><em>move</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::optional&lt; <a class="el" href="struct_move.html">Move</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>lastMove</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate if pawn move is possible. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">board</td><td>Reference to the entire board </td></tr>
+    <tr><td class="paramname">move</td><td>struct with source and target position </td></tr>
+    <tr><td class="paramname">lastMove</td><td>Last move to check en-passant </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae9c15db58119af7107f375e1123ad8df" name="ae9c15db58119af7107f375e1123ad8df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9c15db58119af7107f375e1123ad8df">&#9670;&#160;</a></span>isvalidQueen()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool isvalidQueen </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_board.html">Board</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>board</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_move.html">Move</a></td>          <td class="paramname"><span class="paramname"><em>move</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate if queen move is possible. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">board</td><td>Reference to the entire board </td></tr>
+    <tr><td class="paramname">move</td><td>struct with source and target position </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a2b94dc58f63614dd07b2e3149866f342" name="a2b94dc58f63614dd07b2e3149866f342"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b94dc58f63614dd07b2e3149866f342">&#9670;&#160;</a></span>isvalidRook()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool isvalidRook </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_board.html">Board</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>board</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_move.html">Move</a></td>          <td class="paramname"><span class="paramname"><em>move</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate if rook move is possible. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">board</td><td>Reference to the entire board </td></tr>
+    <tr><td class="paramname">move</td><td>struct with source and target position </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>

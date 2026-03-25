@@ -91,26 +91,44 @@ $(function(){initNavTree('class_piece.html','','class_piece-members'); });
   <div class="headertitle"><div class="title">Piece Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Manage a single piece.
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="chess__types_8hpp_source.html">chess_types.hpp</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a0c3b17b7fb720720ea4977166c62783c" id="r_a0c3b17b7fb720720ea4977166c62783c"><td class="memItemLeft"><a id="a0c3b17b7fb720720ea4977166c62783c" name="a0c3b17b7fb720720ea4977166c62783c"></a>
-&#160;</td><td class="memItemRight"><b>Piece</b> (PieceType type, Color color)</td></tr>
+&#160;</td><td class="memItemRight"><b>Piece</b> (<a class="el" href="chess__types_8hpp.html#a12ed9719bbdf7bc596ff7a6f4bf3f021">PieceType</a> type, <a class="el" href="chess__types_8hpp.html#ab87bacfdad76e61b9412d7124be44c1c">Color</a> color)</td></tr>
+<tr class="memdesc:a0c3b17b7fb720720ea4977166c62783c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor to initialise the specific type and color. <br /></td></tr>
 <tr class="memitem:a1cb9df579ee384823edc41d9021744e0" id="r_a1cb9df579ee384823edc41d9021744e0"><td class="memItemLeft"><a id="a1cb9df579ee384823edc41d9021744e0" name="a1cb9df579ee384823edc41d9021744e0"></a>
 bool&#160;</td><td class="memItemRight"><b>hasMoved</b> ()</td></tr>
+<tr class="memdesc:a1cb9df579ee384823edc41d9021744e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if piece has moved already. <br /></td></tr>
 <tr class="memitem:abd27da905c39e13ef748bb0df57d17e4" id="r_abd27da905c39e13ef748bb0df57d17e4"><td class="memItemLeft"><a id="abd27da905c39e13ef748bb0df57d17e4" name="abd27da905c39e13ef748bb0df57d17e4"></a>
 void&#160;</td><td class="memItemRight"><b>moved</b> ()</td></tr>
+<tr class="memdesc:abd27da905c39e13ef748bb0df57d17e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update if pieced has made a move. <br /></td></tr>
+<tr class="memitem:aa58e9c2778a89c2b58330175b223f43a" id="r_aa58e9c2778a89c2b58330175b223f43a"><td class="memItemLeft"><a id="aa58e9c2778a89c2b58330175b223f43a" name="aa58e9c2778a89c2b58330175b223f43a"></a>
+&#160;</td><td class="memItemRight"><b>Piece</b> (QGraphicsScene *board, int gridSize, const QString &amp;filename, int row, int col, QString type, Side colour)</td></tr>
+<tr class="memitem:a83c8d0646e1910402d55c135590403fe" id="r_a83c8d0646e1910402d55c135590403fe"><td class="memItemLeft"><a id="a83c8d0646e1910402d55c135590403fe" name="a83c8d0646e1910402d55c135590403fe"></a>
+void&#160;</td><td class="memItemRight"><b>movePiece</b> (int row, int col)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a3384f03bf40eb49e44ce7940ad004032" id="r_a3384f03bf40eb49e44ce7940ad004032"><td class="memItemLeft"><a id="a3384f03bf40eb49e44ce7940ad004032" name="a3384f03bf40eb49e44ce7940ad004032"></a>
-PieceType&#160;</td><td class="memItemRight"><b>_type</b></td></tr>
+<a class="el" href="chess__types_8hpp.html#a12ed9719bbdf7bc596ff7a6f4bf3f021">PieceType</a>&#160;</td><td class="memItemRight"><b>_type</b></td></tr>
+<tr class="memdesc:a3384f03bf40eb49e44ce7940ad004032"><td class="mdescLeft">&#160;</td><td class="mdescRight">The specific piece type (King, Queen, ...). <br /></td></tr>
 <tr class="memitem:a345ff7cff8a8d354301a5371869c68db" id="r_a345ff7cff8a8d354301a5371869c68db"><td class="memItemLeft"><a id="a345ff7cff8a8d354301a5371869c68db" name="a345ff7cff8a8d354301a5371869c68db"></a>
-Color&#160;</td><td class="memItemRight"><b>_color</b></td></tr>
+<a class="el" href="chess__types_8hpp.html#ab87bacfdad76e61b9412d7124be44c1c">Color</a>&#160;</td><td class="memItemRight"><b>_color</b></td></tr>
+<tr class="memdesc:a345ff7cff8a8d354301a5371869c68db"><td class="mdescLeft">&#160;</td><td class="mdescRight">The specific color of the piece. <br /></td></tr>
 </table>
-<hr/>The documentation for this class was generated from the following files:<ul>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Manage a single piece. </p>
+</div><hr/>The documentation for this class was generated from the following files:<ul>
 <li>schach/shared/<a class="el" href="chess__types_8hpp_source.html">chess_types.hpp</a></li>
+<li>schach/<a class="el" href="widget_8hpp_source.html">widget.hpp</a></li>
 <li>schach/shared/<a class="el" href="chess__types_8cpp.html">chess_types.cpp</a></li>
+<li>schach/<b>widget.cpp</b></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->
