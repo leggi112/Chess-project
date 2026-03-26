@@ -27,11 +27,20 @@ void GameHandler::start(quint8 starter, quint8 groupNumber) {
 void GameHandler::fromNetwork(QByteArray message) {
     std::vector<uint8_t> msg = toVector(message);
 
-    _game.TCPToVector(msg);
+    uint8_t head = msg[0];
 
-    auto answer =
-        toByteArray(msg[0] == 0x01 ? _game.exportTCPStartResponse() : _game.exportTCPResponse());
-    emit toNetwork(answer);
+    if (head == 0x03) {
+        // Incoming move from opponent: apply it and send response
+        _game.TCPToVector(msg);
+        auto answer = toByteArray(_game.exportTCPResponse());
+        emit toNetwork(answer);
+    } else if (head == 0x01) {
+        // Start game message: send start response (no move to apply)
+        auto answer = toByteArray(_game.exportTCPStartResponse());
+        emit toNetwork(answer);
+    }
+    // 0x02 (start response) and 0x04 (move response): just update the UI
+
     auto newBoard = QString::fromStdString(_game.toFEN());
     emit toGui(newBoard);
 }
