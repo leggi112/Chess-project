@@ -85,6 +85,7 @@ class Widget : public QWidget {
 
     void connecting();
     void startGame(quint8 starter, quint8 groupNumber);
+    void startAi();
     void promoteTo(QString type);
 
   public slots:
@@ -172,6 +173,7 @@ class Widget : public QWidget {
     QAction *serverStart;
     QAction *clientStart;
     QAction *randStart;
+    QAction *aiStart;
 
     Widget *_otherWin = nullptr;
 
