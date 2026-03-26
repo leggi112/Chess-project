@@ -1,6 +1,6 @@
-\QT       += core gui network svg
+\QT       += core gui network svg svgwidgets
 
-greaterThan(QT_MAJOR_VERSION, 4): QT += widgets network svg
+greaterThan(QT_MAJOR_VERSION, 4): QT += widgets network svg svgwidgets
 
 
 CONFIG += c++17
@@ -16,7 +16,6 @@ SOURCES += \
     logic/src/board.cpp \
     logic/src/game_logic.cpp \
     logic/src/move_validation.cpp \
-    logic/src/network_protocol.cpp \
     shared/chess_types.cpp \
     game_handler.cpp \
     udpBc.cpp

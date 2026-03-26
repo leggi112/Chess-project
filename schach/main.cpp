@@ -3,6 +3,7 @@
 #include "widget.hpp"
 
 #include <QApplication>
+#include <QDebug>
 #include <QObject>
 
 int main(int argc, char *argv[]) {

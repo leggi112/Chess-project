@@ -4,6 +4,7 @@
 #include <QUdpSocket>
 #include <set>
 #include <tuple>
+#include <QDebug>
 
 constexpr int BROADCAST_INTERVALL = 3000;
 constexpr quint16 UDP_PORT = 54545;
