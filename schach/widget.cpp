@@ -283,6 +283,7 @@ void Widget::on_disconnectButton_clicked() {
     // send signal to network
     emit requestDisconnect();
     clearBoard();
+    initPieces(8);
     initMenu();
 
     _enableClick = false;
