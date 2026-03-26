@@ -73,6 +73,9 @@ void GameHandler::enableAi(Color aiColor) {
 void GameHandler::start(quint8 starter, quint8 groupNumber) {
     auto msg = toByteArray(_game.exportTCPStart(starter, groupNumber));
     emit toNetwork(msg);
+
+    QString mySide = (starter == 0x01) ? "White" : "Black";
+    emit sendSide(mySide);
 }
 
 void GameHandler::fromNetwork(QByteArray message) {
@@ -94,7 +97,7 @@ void GameHandler::fromNetwork(QByteArray message) {
         // Start game message: send start response (no move to apply)
         auto answer = toByteArray(_game.exportTCPStartResponse());
         emit toNetwork(answer);
-        emit sendSide(msg[2] == 0x00 ? "Black" : "White");
+        emit sendSide(msg[2] == 0x01 ? "Black" : "White");
     }
     // 0x02 (start response) and 0x04 (move response): just update the UI
 

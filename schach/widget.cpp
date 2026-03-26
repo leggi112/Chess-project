@@ -104,14 +104,9 @@ void Widget::fromGame(QString currentBoard) {
     if (!_enableClick) {
         _enableClick = true;
         updateUIMenu(UIGameState::Playing);
-
-        if (_playerType == PlayerRole::Client) {
-            _mySide = (_whodis == 0) ? Side::Black : Side::White; // need to sync _whodis to network
-        }
     }
 
     if (_lastBoard == currentBoard) {
-        ui->statusDisplay->append("Seems like one of you tried a forbidden move!");
         return;
     }
     _lastBoard = currentBoard;
@@ -312,8 +307,8 @@ void Widget::on_disconnectButton_clicked() {
 void Widget::gamemodeSelect() {
     QMenu *startSel = new QMenu(this);
 
-    serverStart = new QAction("Server (You play: White)", this);
-    clientStart = new QAction("Client (You play: Black)", this);
+    serverStart = new QAction("Client (You play: Black)", this);
+    clientStart = new QAction("Server (You play: White)", this);
     randStart = new QAction("Random", this);
     startSel->addAction(serverStart);
     startSel->addAction(clientStart);
@@ -363,17 +358,10 @@ void Widget::on_playButton_clicked() {
     ui->statusDisplay->append(start + " moves first.");
     ui->playButton->setEnabled(false);
 
-    if ((start == "Server" && _playerType == PlayerRole::Server) ||
-        (start == "Client" && _playerType == PlayerRole::Client)) {
-        _mySide = Side::White;
-    } else if ((start == "Server" && _playerType == PlayerRole::Client) ||
-               (start == "Client" && _playerType == PlayerRole::Server)) {
-        _mySide = Side::Black;
-    }
     _isMyTurn = (_mySide == Side::White);
     _enableClick = true;
 
-    emit startGame(start == "Server" ? 0x00 : 0x01, 8);
+    emit startGame(_mySide == Side::White ? 0x00 : 0x01, 8);
 }
 
 //------BOARD------
@@ -687,4 +675,8 @@ void Widget::on_pushButton_clicked() {
 void Widget::onGetSide(QString side) {
     _whodis = 1;
     _mySide = side == "White" ? Side::White : Side::Black;
+
+    _isMyTurn = (_mySide == Side::White);
+    _enableClick = true;
+    ui->statusDisplay->append("You play :" + side);
 }
