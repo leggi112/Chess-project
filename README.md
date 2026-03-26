@@ -19,3 +19,11 @@ pip install pre-commit
 pre-commit install
 pre-commit run --all-files
 ```
+## Chess Engine Mode
+Variable depth determines how good the engine is
+| Depth | Time | ELO |
+|-------|------|-----|
+| 3     | 0.1s | 1200 |
+| 4     | 1s   | 1500 |
+| 5     | 20s   | 1700 |
+| 6     | 180s   | 1900 |

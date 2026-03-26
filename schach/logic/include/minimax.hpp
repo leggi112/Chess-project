@@ -21,7 +21,7 @@ Move bestMove(Board board, int depth, Color color);
  * @param depth Height of the remaining tree to search through
  * @param maximizinh Bool to determine if minimizing or maximizing is optimal
  */
-int minimax(Board board, int depth, bool maximizing);
+int minimax(Board board, int depth, bool maximizing, int alpha, int beta);
 
 /**
  * @brief Computes the current value of the board

@@ -3,6 +3,8 @@
 
 Move bestMove(Board board, int depth, Color color) {
     int best = INT_MIN;
+    int alpha = INT_MIN;
+    int beta = INT_MAX;
     Move bestMove = {0, 0, 0, 0};
     for (int r = 0; r < 8; r++) {
         // Access all pieces
@@ -23,7 +25,7 @@ Move bestMove(Board board, int depth, Color color) {
                     // Execute the move
                     copy.movePiece(move);
                     // Enter tree deeper
-                    int value = minimax(copy, depth - 1, false);
+                    int value = minimax(copy, depth - 1, false, alpha, beta);
                     if (value > best) {
                         best = value;
                         bestMove = move;
@@ -35,11 +37,10 @@ Move bestMove(Board board, int depth, Color color) {
     return bestMove;
 }
 
-int minimax(Board board, int depth, bool maximizing) {
+int minimax(Board board, int depth, bool maximizing, int alpha, int beta) {
     if (depth == 0)
         return evaluate(board);
 
-    int best = maximizing ? INT_MIN : INT_MAX;
     Color current = maximizing ? Color::White : Color::Black;
 
     for (int r = 0; r < 8; r++) {
@@ -61,13 +62,21 @@ int minimax(Board board, int depth, bool maximizing) {
                     // Execute the move
                     copy.movePiece(move);
                     // Enter tree deeper
-                    int value = minimax(copy, depth - 1, !maximizing);
-                    best = maximizing ? std::max(best, value) : std::min(best, value);
+                    int value = minimax(copy, depth - 1, !maximizing, alpha, beta);
+
+                    if (maximizing) {
+                        alpha = std::max(alpha, value);
+                    } else {
+                        beta = std::min(beta, value);
+                    }
+                    if (beta <= alpha)
+                        goto next_piece;
                 }
             }
+        next_piece:;
         }
     }
-    return best;
+    return maximizing ? alpha : beta;
 }
 
 int evaluate(const Board &board) {
