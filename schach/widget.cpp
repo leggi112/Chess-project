@@ -2,6 +2,7 @@
 #include "ui_widget.h"
 #include <QDebug>
 #include <QEvent>
+#include <QGraphicsEffect>
 #include <QGraphicsItem>
 #include <QGraphicsProxyWidget>
 #include <QGraphicsScene>
@@ -10,7 +11,6 @@
 #include <QMenu>
 #include <QMessageBox>
 #include <QProcess>
-#include <QGraphicsEffect>
 
 #include <QRandomGenerator>
 #include <tuple>
@@ -164,7 +164,7 @@ void Widget::fromGame(QString currentBoard) {
         for (int i = 0; i < 8; i++) {
 
             UIPiece *pawnCand = _gridPieces[rowP][i];
-            if (pawnCand  ) {
+            if (pawnCand) {
                 qDebug() << "Found piece at" << rowP << i << ":" << pawnCand->getType();
                 if (pawnCand->getType().toUpper() == "P" && pawnCand->getSide() == _mySide) {
                     qDebug() << "Pawn Found!";
@@ -174,7 +174,7 @@ void Widget::fromGame(QString currentBoard) {
                 };
             }
         }
-        
+
         if (!found) {
             qDebug() << "ERROR!!! Received 'u' but no pawn found on row" << rowP;
         }
@@ -361,8 +361,8 @@ void Widget::on_playButton_clicked() {
     ui->statusDisplay->append(start + " moves first.");
     ui->playButton->setEnabled(false);
 
-    _isMyTurn = (_mySide == Side::White);
-    _enableClick = true;
+    _isMyTurn = false;
+    _enableClick = false;
 
     emit startGame(_mySide == Side::White ? 0x00 : 0x01, 8);
 }
@@ -610,7 +610,6 @@ void Widget::promotionBoxDisplay(quint8 tx, quint8 ty, int gridSize, Side colour
             }
 
             _enableClick = true;
-
         });
     }
 }
