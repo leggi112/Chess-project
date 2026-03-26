@@ -56,8 +56,16 @@ class GameHandler : public QObject {
      */
     void fromNetwork(QByteArray message);
 
+    /**
+     * @brief Setup ai enemy
+     * @param aiColor Color of the ai
+     */
+    void enableAi(Color aiColor);
+
   private:
-    Game _game; /**< Object of game logic*/
+    Game _game;                    /**< Object of game logic*/
+    bool _aiEnabled = false;       ///< Declare, if enemy is ai or real enemy
+    Color _aiColor = Color::Black; ///< Declare color of ai
 
     /**
      * @brief Converts a QByteArray to a std::vector

@@ -10,6 +10,8 @@
 #include <QObject>
 #include <QWidget>
 #include <tuple>
+#include <QPushButton>
+#include <QBoxLayout>
 
 enum class PlayerRole : qint8 { None, Server, Client }; // None = 0, Server = 1,..
 enum class UIGameState : int { Menu, Connecting, Playing, Finished, StartSelect };
@@ -22,9 +24,11 @@ class UIPiece {
     QString _type; // e.g. 'P' for pawn, 'B' for bishop
     Side _colour;
 
+
   public:
     UIPiece(QGraphicsScene *board, int gridSize, const QString &filename, int row, int col,
             QString type, Side colour);
+    QString getType() const;
     void movePiece(int row, int col);
     QGraphicsSvgItem *getIcon() const;
     Side getSide() const;
@@ -82,6 +86,7 @@ class Widget : public QWidget {
 
     void connecting();
     void startGame(quint8 starter, quint8 groupNumber);
+    void promoteTo(QString type);
 
   public slots:
     /**
@@ -111,6 +116,8 @@ class Widget : public QWidget {
     void initPieces(int gridSize);
     void clickBoard(int i, int j);
     QString getPcsName(QChar initial);
+    void promotionBoxDisplay(quint8 tx, quint8 ty, int gridSize, Side colour);
+
 
     void on_playButton_clicked();
 
@@ -135,6 +142,8 @@ class Widget : public QWidget {
      */
     void on_chatInput_returnPressed();
 
+    void on_pushButton_clicked();
+
   protected:
     void resizeEvent(QResizeEvent *event) override;
     void showEvent(QShowEvent *event) override;
@@ -146,6 +155,7 @@ class Widget : public QWidget {
     QGraphicsView *view;
     QGraphicsRectItem *grid;
 
+
     UIPiece *_gridPieces[8][8];
     UIPiece *_selectedPiece = nullptr;
     bool _pieceSelected = false;
@@ -154,6 +164,12 @@ class Widget : public QWidget {
     quint8 _tx;
     quint8 _ty;
     bool _enableClick = false;
+
+    QPushButton *_toQueen;
+    QPushButton *_toRook;
+    QPushButton *_toBishop;
+    QPushButton *_toKnight;
+    QVBoxLayout *_promotionBox;
 
     QAction *serverStart;
     QAction *clientStart;
