@@ -87,11 +87,14 @@ void Widget::udp_host_list(QList<std::tuple<QString, QString, QString>> hosts) {
     ui->udpList->clear();
 
     QString name, ip, port;
+    QListWidgetItem *item = new QListWidgetItem(ui->udpList);
     for (auto connection : hosts) {
         name = std::get<0>(connection);
         ip = std::get<1>(connection);
         port = std::get<2>(connection);
-        ui->udpList->addItem(name + " : " + ip + " : " + port);
+        item->setData(Qt::UserRole, ip);
+        item->setText(name + " : " + port);
+        ui->udpList->addItem(item);
     };
 }
 
@@ -555,8 +558,8 @@ void Widget::closeEvent(QCloseEvent *event) {
 
 void Widget::on_udpList_itemClicked(QListWidgetItem *item) {
     QStringList parts = item->text().split(" : ");
-    QString ip = parts[1];
-    QString port = parts[2];
+    QString ip = item->data(Qt::UserRole).toString();
+    QString port = parts[1];
     ui->ipBox->setText(ip);
     ui->portBox->setText(port);
 }
