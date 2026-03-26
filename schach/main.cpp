@@ -15,8 +15,8 @@ int main(int argc, char *argv[]) {
     //     // TODO: make window title for original window as well
     // };
 
-    Network network = Network();
-    GameHandler game = GameHandler();
+    Network network = Network(&w);
+    GameHandler game = GameHandler(&w);
 
     // Connect internal signals
 
@@ -27,16 +27,12 @@ int main(int argc, char *argv[]) {
     QObject::connect(&w, &Widget::startUdpServer, &network, &Network::startBroadcast);
     QObject::connect(&w, &Widget::startUdpClient, &network, &Network::startListeningForBc);
     QObject::connect(&network, &Network::UdpHostsToGui, &w, &Widget::udp_host_list);
-
     QObject::connect(&network, &Network::toGame, &game, &GameHandler::toNetwork);
-
     QObject::connect(&w, &Widget::sendChat, &network, &Network::sendChatMessage);
 
-    // QObject::connect(&game, &GameHandler::toNetwork, &network, &Network::fromGame);
-
-    // QObject::connect(&game, &GameHandler::toGui, &w, &Widget::fromGame);
-
-    // QObject::connect(&w, &Widget::sendMove, &game, &GameHandler::fromGui);
+    QObject::connect(&game, &GameHandler::toNetwork, &network, &Network::fromGame);
+    QObject::connect(&game, &GameHandler::toGui, &w, &Widget::fromGame);
+    QObject::connect(&w, &Widget::sendMove, &game, &GameHandler::fromGui);
 
     w.show();
     return a.exec();

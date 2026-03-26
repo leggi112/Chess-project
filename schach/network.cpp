@@ -112,10 +112,13 @@ void Network::requestDisconnect() {
 }
 
 void Network::fromGame(QByteArray message) {
+    qDebug() << "Hello World";
     if (!_connected) {
         return;
     }
     _lastSent = message;
+    qDebug() << "reached this";
+
     _socket->write(message);
     _socket->flush();
 }
