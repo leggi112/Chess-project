@@ -26,7 +26,7 @@ class UIPiece {
     UIPiece(QGraphicsScene *board, int gridSize, const QString &filename, int row, int col,
             QString type, Side colour);
     void movePiece(int row, int col);
-    QGraphicsSvgItem* getIcon() const;
+    QGraphicsSvgItem *getIcon() const;
     Side getSide() const;
 };
 
@@ -81,7 +81,6 @@ class Widget : public QWidget {
      */
     void sendChat(QString message);
 
-
     void connecting();
     void startGame(quint8 starter, quint8 groupNumber);
 
@@ -92,11 +91,10 @@ class Widget : public QWidget {
      * @param message QString
      * @param positive Returns if the message is intened or an error/something unexpected
      */
-    void fromNetwork(qint8 type, QString message, bool positive); // type = 1: connect, 2 disconnect, positive =true good,
-                                     // positive = false, smth unexpected
-    void fromGame(QString currentBoard); //u for upgrade, r for running game,
-
-
+    void fromNetwork(qint8 type, QString message,
+                     bool positive);     // type = 1: connect, 2 disconnect, positive =true good,
+                                         // positive = false, smth unexpected
+    void fromGame(QString currentBoard); // u for upgrade, r for running game,
 
     void udp_host_list(QList<std::tuple<QString, QString, QString>> hosts);
 
@@ -114,7 +112,6 @@ class Widget : public QWidget {
     void initPieces(int gridSize);
     void clickBoard(int i, int j);
     QString getPcsName(QChar initial);
-
 
     void on_playButton_clicked();
 
@@ -139,7 +136,6 @@ class Widget : public QWidget {
      */
     void on_chatInput_returnPressed();
 
-
   protected:
     void resizeEvent(QResizeEvent *event) override;
     void showEvent(QShowEvent *event) override;
@@ -151,16 +147,14 @@ class Widget : public QWidget {
     QGraphicsView *view;
     QGraphicsRectItem *grid;
 
-
-    UIPiece* _gridPieces[8][8];
-    UIPiece* _selectedPiece = nullptr;
+    UIPiece *_gridPieces[8][8];
+    UIPiece *_selectedPiece = nullptr;
     bool _pieceSelected = false;
     quint8 _fx;
     quint8 _fy;
     quint8 _tx;
     quint8 _ty;
     bool _enableClick = false;
-
 
     QAction *serverStart;
     QAction *clientStart;
