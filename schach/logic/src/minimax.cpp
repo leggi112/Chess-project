@@ -24,7 +24,7 @@ Move bestMove(Board board, int depth, Color color) {
                     // Execute the move
                     copy.movePiece(move);
                     // Enter tree deeper
-                    int value = minimax(copy, depth - 1, false, INT_MIN, INT_MAX);
+                    int value = minimax(copy, depth - 1, !isMaximizer, INT_MIN, INT_MAX);
                     if (isMaximizer ? value > best : value < best) {
                         best = value;
                         bestMove = move;
