@@ -1,6 +1,6 @@
-\QT       += core gui network svg svgwidgets
+\QT       += core gui network svg
 
-greaterThan(QT_MAJOR_VERSION, 4): QT += widgets network svg svgwidgets
+greaterThan(QT_MAJOR_VERSION, 4): QT += widgets network svg
 
 
 CONFIG += c++17
@@ -26,7 +26,6 @@ HEADERS += \
     "logic/include/board.hpp" \
     "logic/include/game_logic.hpp" \
     "logic/include/move_validation.hpp" \
-    "logic/include/network_protocol.hpp" \
     shared/chess_types.hpp \
     game_handler.hpp \
     udpBc.hpp
