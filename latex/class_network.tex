@@ -19,30 +19,30 @@ Inheritance diagram for Network:\+\begin{figure}[H]
 \begin{DoxyCompactItemize}
 \item
 void \doxymbox{\hyperlink{class_network_a7c3d244678d0a0abf61db4704b55d8cc}{start\+Server}} (QString port)
-\begin{DoxyCompactList}\small\item\em Initializes the object as a TCP server. \end{DoxyCompactList}\item
+\begin{DoxyCompactList}\small\item\em Initializes object as a TCP server. \end{DoxyCompactList}\item
 void \doxymbox{\hyperlink{class_network_ad5eed7c8b76b35316158127cb8d00272}{start\+Client}} (QString ip, QString port)
-\begin{DoxyCompactList}\small\item\em start\+Client Initializes the object as a TCP client \end{DoxyCompactList}\item
+\begin{DoxyCompactList}\small\item\em start\+Client Initializes object as a TCP client \end{DoxyCompactList}\item
 \Hypertarget{class_network_ae4bb56f598489165e8b29a683d147037}\label{class_network_ae4bb56f598489165e8b29a683d147037}
 void {\bfseries request\+Disconnect} ()
-\begin{DoxyCompactList}\small\item\em Closes the connection to the other client/\+server. \end{DoxyCompactList}\item
+\begin{DoxyCompactList}\small\item\em Closes connection to other client/\+server. \end{DoxyCompactList}\item
 void \doxymbox{\hyperlink{class_network_aa030b85812c6f44b2dd1474e74188972}{from\+Game}} (QByte\+Array message)
-\begin{DoxyCompactList}\small\item\em Receives moves from game to send them. \end{DoxyCompactList}\item
+\begin{DoxyCompactList}\small\item\em Receives moves from game. \end{DoxyCompactList}\item
 void \doxymbox{\hyperlink{class_network_a069c2fb4252897c311840e50469cfbe1}{start\+Broadcast}} (QString name, QString game\+Port)
-\begin{DoxyCompactList}\small\item\em Starts a UDP broadcast for connection. \end{DoxyCompactList}\item
+\begin{DoxyCompactList}\small\item\em Starts UDP broadcast for connection. \end{DoxyCompactList}\item
 \Hypertarget{class_network_a057517f17f8a1317630b9cc8dc45bacb}\label{class_network_a057517f17f8a1317630b9cc8dc45bacb}
 void {\bfseries start\+Listening\+For\+Bc} ()
-\begin{DoxyCompactList}\small\item\em Starts the UDP socket to listens for UDP broadcasts. \end{DoxyCompactList}\item
+\begin{DoxyCompactList}\small\item\em Starts UDP socket listening for UDP broadcasts. \end{DoxyCompactList}\item
 void \doxymbox{\hyperlink{class_network_a4f790676fb8c437462e3244053789381}{send\+Chat\+Message}} (QString message)
-\begin{DoxyCompactList}\small\item\em Writes a chat message to socket. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Writes chat message to socket. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Signals}
 \begin{DoxyCompactItemize}
 \item
 void \doxymbox{\hyperlink{class_network_a67a812f773bfa005b68e34262612856f}{to\+Gui}} (qint8 type, QString message, bool positive)
-\begin{DoxyCompactList}\small\item\em Sends statuscodes and messages to the UI. \end{DoxyCompactList}\item
+\begin{DoxyCompactList}\small\item\em Sends statuscodes and messages to UI. \end{DoxyCompactList}\item
 void \doxymbox{\hyperlink{class_network_a129d8025e65baa590bce6a999b7c32ce}{to\+Game}} (QByte\+Array message)
-\begin{DoxyCompactList}\small\item\em Sends the received messages to the logic handler. \end{DoxyCompactList}\item
+\begin{DoxyCompactList}\small\item\em Sends received messages to logic handler. \end{DoxyCompactList}\item
 void \doxymbox{\hyperlink{class_network_acd698484e1516e7f8c8a825181135844}{Udp\+Hosts\+To\+Gui}} (QList$<$ std::\+tuple$<$ QString, QString, QString $>$ $>$ hosts)
-\begin{DoxyCompactList}\small\item\em Sends the found UDP connections to UI. \end{DoxyCompactList}\item
+\begin{DoxyCompactList}\small\item\em Sends found UDP connections to UI. \end{DoxyCompactList}\item
 void \doxymbox{\hyperlink{class_network_af7af6963dcc805ae33accda1023f259c}{incomming\+Chat\+Message}} (QString message)
 \begin{DoxyCompactList}\small\item\em Sends incoming chat messages to UI. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Public Member Functions}
@@ -98,7 +98,7 @@ void Network::\+from\+Game (\begin{DoxyParamCaption}\item[{QByte\+Array}]{messag
 
 
 
-Receives moves from game to send them.
+Receives moves from game.
 
 
 \begin{DoxyParams}{Parameters}
@@ -128,7 +128,7 @@ void Network::\+send\+Chat\+Message (\begin{DoxyParamCaption}\item[{QString}]{me
 
 
 
-Writes a chat message to socket.
+Writes chat message to socket.
 
 
 \begin{DoxyParams}{Parameters}
@@ -143,7 +143,7 @@ void Network::\+start\+Broadcast (\begin{DoxyParamCaption}\item[{QString}]{name}
 
 
 
-Starts a UDP broadcast for connection.
+Starts UDP broadcast for connection.
 
 
 \begin{DoxyParams}{Parameters}
@@ -160,7 +160,7 @@ void Network::\+start\+Client (\begin{DoxyParamCaption}\item[{QString}]{ip}{, }\
 
 
 
-start\+Client Initializes the object as a TCP client
+start\+Client Initializes object as a TCP client
 
 
 \begin{DoxyParams}{Parameters}
@@ -177,7 +177,7 @@ void Network::\+start\+Server (\begin{DoxyParamCaption}\item[{QString}]{port}{}\
 
 
 
-Initializes the object as a TCP server.
+Initializes object as a TCP server.
 
 
 \begin{DoxyParams}{Parameters}
@@ -192,7 +192,7 @@ void Network::\+to\+Game (\begin{DoxyParamCaption}\item[{QByte\+Array}]{message}
 
 
 
-Sends the received messages to the logic handler.
+Sends received messages to logic handler.
 
 
 \begin{DoxyParams}{Parameters}
@@ -207,7 +207,7 @@ void Network::\+to\+Gui (\begin{DoxyParamCaption}\item[{qint8}]{type}{, }\item[{
 
 
 
-Sends statuscodes and messages to the UI.
+Sends statuscodes and messages to UI.
 
 
 \begin{DoxyParams}{Parameters}
@@ -226,7 +226,7 @@ void Network::\+\+Udp\+Hosts\+To\+Gui (\begin{DoxyParamCaption}\item[{QList$<$ s
 
 
 
-Sends the found UDP connections to UI.
+Sends found UDP connections to UI.
 
 
 \begin{DoxyParams}{Parameters}

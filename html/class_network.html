@@ -106,30 +106,30 @@ Inheritance diagram for Network:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-slots" class="groupheader"><a id="pub-slots" name="pub-slots"></a>
 Public Slots</h2></td></tr>
 <tr class="memitem:a7c3d244678d0a0abf61db4704b55d8cc" id="r_a7c3d244678d0a0abf61db4704b55d8cc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7c3d244678d0a0abf61db4704b55d8cc">startServer</a> (QString port)</td></tr>
-<tr class="memdesc:a7c3d244678d0a0abf61db4704b55d8cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes the object as a TCP server.  <br /></td></tr>
+<tr class="memdesc:a7c3d244678d0a0abf61db4704b55d8cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes object as a TCP server.  <br /></td></tr>
 <tr class="memitem:ad5eed7c8b76b35316158127cb8d00272" id="r_ad5eed7c8b76b35316158127cb8d00272"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad5eed7c8b76b35316158127cb8d00272">startClient</a> (QString ip, QString port)</td></tr>
-<tr class="memdesc:ad5eed7c8b76b35316158127cb8d00272"><td class="mdescLeft">&#160;</td><td class="mdescRight">startClient Initializes the object as a TCP client  <br /></td></tr>
+<tr class="memdesc:ad5eed7c8b76b35316158127cb8d00272"><td class="mdescLeft">&#160;</td><td class="mdescRight">startClient Initializes object as a TCP client  <br /></td></tr>
 <tr class="memitem:ae4bb56f598489165e8b29a683d147037" id="r_ae4bb56f598489165e8b29a683d147037"><td class="memItemLeft"><a id="ae4bb56f598489165e8b29a683d147037" name="ae4bb56f598489165e8b29a683d147037"></a>
 void&#160;</td><td class="memItemRight"><b>requestDisconnect</b> ()</td></tr>
-<tr class="memdesc:ae4bb56f598489165e8b29a683d147037"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes the connection to the other client/server. <br /></td></tr>
+<tr class="memdesc:ae4bb56f598489165e8b29a683d147037"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes connection to other client/server. <br /></td></tr>
 <tr class="memitem:aa030b85812c6f44b2dd1474e74188972" id="r_aa030b85812c6f44b2dd1474e74188972"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa030b85812c6f44b2dd1474e74188972">fromGame</a> (QByteArray message)</td></tr>
-<tr class="memdesc:aa030b85812c6f44b2dd1474e74188972"><td class="mdescLeft">&#160;</td><td class="mdescRight">Receives moves from game to send them.  <br /></td></tr>
+<tr class="memdesc:aa030b85812c6f44b2dd1474e74188972"><td class="mdescLeft">&#160;</td><td class="mdescRight">Receives moves from game.  <br /></td></tr>
 <tr class="memitem:a069c2fb4252897c311840e50469cfbe1" id="r_a069c2fb4252897c311840e50469cfbe1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a069c2fb4252897c311840e50469cfbe1">startBroadcast</a> (QString name, QString gamePort)</td></tr>
-<tr class="memdesc:a069c2fb4252897c311840e50469cfbe1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts a UDP broadcast for connection.  <br /></td></tr>
+<tr class="memdesc:a069c2fb4252897c311840e50469cfbe1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts UDP broadcast for connection.  <br /></td></tr>
 <tr class="memitem:a057517f17f8a1317630b9cc8dc45bacb" id="r_a057517f17f8a1317630b9cc8dc45bacb"><td class="memItemLeft"><a id="a057517f17f8a1317630b9cc8dc45bacb" name="a057517f17f8a1317630b9cc8dc45bacb"></a>
 void&#160;</td><td class="memItemRight"><b>startListeningForBc</b> ()</td></tr>
-<tr class="memdesc:a057517f17f8a1317630b9cc8dc45bacb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts the UDP socket to listens for UDP broadcasts. <br /></td></tr>
+<tr class="memdesc:a057517f17f8a1317630b9cc8dc45bacb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts UDP socket listening for UDP broadcasts. <br /></td></tr>
 <tr class="memitem:a4f790676fb8c437462e3244053789381" id="r_a4f790676fb8c437462e3244053789381"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4f790676fb8c437462e3244053789381">sendChatMessage</a> (QString message)</td></tr>
-<tr class="memdesc:a4f790676fb8c437462e3244053789381"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes a chat message to socket.  <br /></td></tr>
+<tr class="memdesc:a4f790676fb8c437462e3244053789381"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes chat message to socket.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-signals" class="groupheader"><a id="signals" name="signals"></a>
 Signals</h2></td></tr>
 <tr class="memitem:a67a812f773bfa005b68e34262612856f" id="r_a67a812f773bfa005b68e34262612856f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a67a812f773bfa005b68e34262612856f">toGui</a> (qint8 type, QString message, bool positive)</td></tr>
-<tr class="memdesc:a67a812f773bfa005b68e34262612856f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends statuscodes and messages to the UI.  <br /></td></tr>
+<tr class="memdesc:a67a812f773bfa005b68e34262612856f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends statuscodes and messages to UI.  <br /></td></tr>
 <tr class="memitem:a129d8025e65baa590bce6a999b7c32ce" id="r_a129d8025e65baa590bce6a999b7c32ce"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a129d8025e65baa590bce6a999b7c32ce">toGame</a> (QByteArray message)</td></tr>
-<tr class="memdesc:a129d8025e65baa590bce6a999b7c32ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends the received messages to the logic handler.  <br /></td></tr>
+<tr class="memdesc:a129d8025e65baa590bce6a999b7c32ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends received messages to logic handler.  <br /></td></tr>
 <tr class="memitem:acd698484e1516e7f8c8a825181135844" id="r_acd698484e1516e7f8c8a825181135844"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acd698484e1516e7f8c8a825181135844">UdpHostsToGui</a> (QList&lt; std::tuple&lt; QString, QString, QString &gt; &gt; hosts)</td></tr>
-<tr class="memdesc:acd698484e1516e7f8c8a825181135844"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends the found UDP connections to UI.  <br /></td></tr>
+<tr class="memdesc:acd698484e1516e7f8c8a825181135844"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends found UDP connections to UI.  <br /></td></tr>
 <tr class="memitem:af7af6963dcc805ae33accda1023f259c" id="r_af7af6963dcc805ae33accda1023f259c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af7af6963dcc805ae33accda1023f259c">incommingChatMessage</a> (QString message)</td></tr>
 <tr class="memdesc:af7af6963dcc805ae33accda1023f259c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends incoming chat messages to UI.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -228,7 +228,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Receives moves from game to send them. </p>
+<p>Receives moves from game. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">message</td><td>Protocol conform message from game </td></tr>
@@ -294,7 +294,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Writes a chat message to socket. </p>
+<p>Writes chat message to socket. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">The</td><td>chat message (max length = MAX_MESSAGE_LENGTH) </td></tr>
@@ -331,7 +331,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Starts a UDP broadcast for connection. </p>
+<p>Starts UDP broadcast for connection. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">name</td><td>Name the Server chose </td></tr>
@@ -369,7 +369,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>startClient Initializes the object as a TCP client </p>
+<p>startClient Initializes object as a TCP client </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">ip</td><td>Address of the server to connect to </td></tr>
@@ -403,7 +403,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Initializes the object as a TCP server. </p>
+<p>Initializes object as a TCP server. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">port</td><td>Port the server listens on </td></tr>
@@ -436,7 +436,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Sends the received messages to the logic handler. </p>
+<p>Sends received messages to logic handler. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">message</td><td>Message form other player </td></tr>
@@ -478,7 +478,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Sends statuscodes and messages to the UI. </p>
+<p>Sends statuscodes and messages to UI. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">type</td><td>1:connect, 2:deconnect, 3:UDP, 4:Chat </td></tr>
@@ -513,7 +513,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Sends the found UDP connections to UI. </p>
+<p>Sends found UDP connections to UI. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">hosts</td><td>List of tuples(&lt;name&gt;&lt;ip&gt;&lt;port&gt;) </td></tr>

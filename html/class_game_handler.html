@@ -112,6 +112,10 @@ void&#160;</td><td class="memItemRight"><b>start</b> (quint8 starter, quint8 gro
 <tr class="memdesc:a60cf4aaa7df35d17817fd4a472c78a91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handles moves from player.  <br /></td></tr>
 <tr class="memitem:aae72a9f6c756daab42a036286e529b29" id="r_aae72a9f6c756daab42a036286e529b29"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aae72a9f6c756daab42a036286e529b29">fromNetwork</a> (QByteArray message)</td></tr>
 <tr class="memdesc:aae72a9f6c756daab42a036286e529b29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Receives moves from network.  <br /></td></tr>
+<tr class="memitem:a5286007e3de8582a745da3c677c34d07" id="r_a5286007e3de8582a745da3c677c34d07"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5286007e3de8582a745da3c677c34d07">enableAi</a> (<a class="el" href="chess__types_8hpp.html#ab87bacfdad76e61b9412d7124be44c1c">Color</a> aiColor)</td></tr>
+<tr class="memdesc:a5286007e3de8582a745da3c677c34d07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Setup ai enemy.  <br /></td></tr>
+<tr class="memitem:a5f23ce5c2aed5de1d1c4fedf4564123c" id="r_a5f23ce5c2aed5de1d1c4fedf4564123c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5f23ce5c2aed5de1d1c4fedf4564123c">pawnUpgrade</a> (QString piece)</td></tr>
+<tr class="memdesc:a5f23ce5c2aed5de1d1c4fedf4564123c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Receives pawn promotion choice from UI.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-signals" class="groupheader"><a id="signals" name="signals"></a>
 Signals</h2></td></tr>
@@ -119,6 +123,12 @@ Signals</h2></td></tr>
 <tr class="memdesc:a328a9e23d6cd233f6c3b337e3cfbeb42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends current board via string to UI.  <br /></td></tr>
 <tr class="memitem:acd3c9b3199b938762b9fdf5979cdda0a" id="r_acd3c9b3199b938762b9fdf5979cdda0a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acd3c9b3199b938762b9fdf5979cdda0a">toNetwork</a> (QByteArray message)</td></tr>
 <tr class="memdesc:acd3c9b3199b938762b9fdf5979cdda0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends move to network.  <br /></td></tr>
+<tr class="memitem:a8e1f124cc8016b36fa24d274307c1706" id="r_a8e1f124cc8016b36fa24d274307c1706"><td class="memItemLeft"><a id="a8e1f124cc8016b36fa24d274307c1706" name="a8e1f124cc8016b36fa24d274307c1706"></a>
+void&#160;</td><td class="memItemRight"><b>check</b> (bool self)</td></tr>
+<tr class="memitem:ae55ce3571af141e868893ec47b772ec9" id="r_ae55ce3571af141e868893ec47b772ec9"><td class="memItemLeft"><a id="ae55ce3571af141e868893ec47b772ec9" name="ae55ce3571af141e868893ec47b772ec9"></a>
+void&#160;</td><td class="memItemRight"><b>checkMate</b> (bool self)</td></tr>
+<tr class="memitem:a3a2fdf02ebc916770d3de7316f07b885" id="r_a3a2fdf02ebc916770d3de7316f07b885"><td class="memItemLeft"><a id="a3a2fdf02ebc916770d3de7316f07b885" name="a3a2fdf02ebc916770d3de7316f07b885"></a>
+void&#160;</td><td class="memItemRight"><b>sendSide</b> (QString side)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -157,6 +167,39 @@ Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a5286007e3de8582a745da3c677c34d07" name="a5286007e3de8582a745da3c677c34d07"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5286007e3de8582a745da3c677c34d07">&#9670;&#160;</a></span>enableAi</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void GameHandler::enableAi </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="chess__types_8hpp.html#ab87bacfdad76e61b9412d7124be44c1c">Color</a></td>          <td class="paramname"><span class="paramname"><em>aiColor</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel slot">slot</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Setup ai enemy. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">aiColor</td><td><a class="el" href="chess__types_8hpp.html#ab87bacfdad76e61b9412d7124be44c1c" title="enum to store color">Color</a> of the ai </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a60cf4aaa7df35d17817fd4a472c78a91" name="a60cf4aaa7df35d17817fd4a472c78a91"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a60cf4aaa7df35d17817fd4a472c78a91">&#9670;&#160;</a></span>fromGui</h2>
 
@@ -234,6 +277,39 @@ Public Member Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">message</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a5f23ce5c2aed5de1d1c4fedf4564123c" name="a5f23ce5c2aed5de1d1c4fedf4564123c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f23ce5c2aed5de1d1c4fedf4564123c">&#9670;&#160;</a></span>pawnUpgrade</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void GameHandler::pawnUpgrade </td>
+          <td>(</td>
+          <td class="paramtype">QString</td>          <td class="paramname"><span class="paramname"><em>piece</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel slot">slot</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Receives pawn promotion choice from UI. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">piece</td><td>Chosen piece as string ("queen", "rook", "bishop", "knight") </td></tr>
   </table>
   </dd>
 </dl>
