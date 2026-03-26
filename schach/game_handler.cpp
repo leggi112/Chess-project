@@ -25,9 +25,9 @@ void GameHandler::fromGui(quint8 fx, quint8 fy, quint8 tx, quint8 ty) {
     auto exportMove = toByteArray(_game.exportTCPMove());
     emit toNetwork(exportMove);
 
-    if (_aiEnabled && _game.getColor() == _aicolor) {
-        Move ai = bestMove(_game.board, 3, _aiColor);
-        _game.makeMove(ai);
+    if (_aiEnabled && _game.getColor() == _aiColor) {
+        //Move ai = bestMove(_game.board, 3, _aiColor);
+        //_game.makeMove(ai);
         emit toGui(QString::fromStdString(_game.toFEN()));
         emit toNetwork(toByteArray(_game.exportTCPMove()));
     }

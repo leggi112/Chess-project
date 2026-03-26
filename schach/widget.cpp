@@ -15,8 +15,8 @@
 #include <tuple>
 
 Widget::Widget(QWidget *parent)
-    : QWidget(parent), ui(new Ui::Widget), _ip("0"), _playerType(PlayerRole::None), _isClone(false),
-      _fx(0), _fy(0), _isMyTurn(false) {
+    : QWidget(parent), ui(new Ui::Widget), _lastBoard(""),
+      _fx(0), _fy(0), _isMyTurn(false), _ip(""), _playerType(PlayerRole::None), _isClone(false) {
     ui->setupUi(this);
 
     for (int i = 0; i < 8; i++) {
@@ -87,8 +87,9 @@ void Widget::udp_host_list(QList<std::tuple<QString, QString, QString>> hosts) {
     ui->udpList->clear();
 
     QString name, ip, port;
-    QListWidgetItem *item = new QListWidgetItem(ui->udpList);
+    QListWidgetItem *item;
     for (auto connection : hosts) {
+        item = new QListWidgetItem(ui->udpList);
         name = std::get<0>(connection);
         ip = std::get<1>(connection);
         port = std::get<2>(connection);
@@ -109,6 +110,11 @@ void Widget::fromGame(QString currentBoard) {
         }
     }
 
+    if (_lastBoard == currentBoard){
+        ui->statusDisplay->append("Seems like one of you tried a forbidden move!");
+        return;
+    }
+    _lastBoard = currentBoard;
     // split the msg
     QList<QString> blocs = currentBoard.split(" ");
     if (blocs.isEmpty())

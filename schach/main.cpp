@@ -40,7 +40,7 @@ int main(int argc, char *argv[]) {
 
     // Connect ai signal
 
-    QObject::connect(&w, &Widget::startAi, &game, &GameHandler::enableAi);
+    //QObject::connect(&w, &Widget::startAi, &game, &GameHandler::enableAi);
 
     w.show();
     return a.exec();
