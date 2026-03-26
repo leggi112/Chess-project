@@ -12,15 +12,21 @@ void GameHandler::fromGui(quint8 fx, quint8 fy, quint8 tx, quint8 ty) {
     qDebug() << "Attempt: from " << fx << fy << "to" << tx << ty;
     _game.makeMove(move);
 
+
     QString newBoard = QString::fromStdString(_game.toFEN());
     qDebug() << "Logic state after move: " << newBoard.split(" ").last();
     emit toGui(newBoard);
+    if (_game.state == GameState::Upgrade) {
+        qDebug() <<"Promotion in progress...";
+        return;
+    };
 
     if (_game.state == GameState::Check) {
         emit check(false);
     } else if (_game.state == GameState::Checkmate) {
         emit checkMate(false);
     }
+
 
     if (_game.state != GameState::Upgrade) {
         auto exportMove = toByteArray(_game.exportTCPMove());
@@ -38,6 +44,8 @@ void GameHandler::fromGui(quint8 fx, quint8 fy, quint8 tx, quint8 ty) {
             }
         }
     }
+
+
 }
 
 void GameHandler::pawnUpgrade(QString piece) {
