@@ -28,8 +28,9 @@ int main(int argc, char *argv[]) {
     QObject::connect(&w, &Widget::startUdpServer, &network, &Network::startBroadcast);
     QObject::connect(&w, &Widget::startUdpClient, &network, &Network::startListeningForBc);
     QObject::connect(&network, &Network::UdpHostsToGui, &w, &Widget::udp_host_list);
-    QObject::connect(&network, &Network::toGame, &game, &GameHandler::toNetwork);
+    QObject::connect(&network, &Network::toGame, &game, &GameHandler::fromNetwork);
     QObject::connect(&w, &Widget::sendChat, &network, &Network::sendChatMessage);
+    QObject::connect(&w, &Widget::startGame, &game, &GameHandler::start);
 
     QObject::connect(&game, &GameHandler::toNetwork, &network, &Network::fromGame);
     QObject::connect(&game, &GameHandler::toGui, &w, &Widget::fromGame);

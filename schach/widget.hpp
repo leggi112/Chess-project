@@ -70,7 +70,6 @@ class Widget : public QWidget {
      * @brief Requests the Network to disconnect
      */
     void requestDisconnect();
-
     /**
      * @brief Sends players move to the logic
      */
@@ -92,13 +91,11 @@ class Widget : public QWidget {
      * @param positive Returns if the message is intened or an error/something unexpected
      */
     void fromNetwork(qint8 type, QString message,
-                     bool positive);     // type = 1: connect, 2 disconnect, positive =true good,
-                                         // positive = false, smth unexpected
-    void fromGame(QString currentBoard); // u for upgrade, r for running game,
+                     bool positive);     // type = 1: connect, 2 disconnect, 3 udp info, 4 chat,
+                                         // positive =true good, positive = false, smth unexpected
+    void fromGame(QString currentBoard); // u for upgrade, r for running game
 
     void udp_host_list(QList<std::tuple<QString, QString, QString>> hosts);
-
-    void fromGame(QString board);
 
   private slots:
 

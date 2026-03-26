@@ -1,22 +1,18 @@
 #include "game_handler.hpp"
 #include "game_logic.hpp"
-
 #include <QDebug>
-
 #include <vector>
 
 GameHandler::GameHandler(QObject *parent) : QObject(parent), _game(Game()) {}
 
 void GameHandler::fromGui(quint8 fx, quint8 fy, quint8 tx, quint8 ty) {
+    Move move = Move{fx, fy, tx, ty};
 
     qDebug() << "Attempt: from " << fx << fy << "to" << tx << ty;
-    Move m = {static_cast<int>(fx), static_cast<int>(fy), static_cast<int>(tx),
-              static_cast<int>(ty)};
-    // game.makeMove(m);
+    _game.makeMove(move);
 
-    QString newBoard = QString::fromStdString(_game.toFEN()); // get the string for parsing
+    QString newBoard = QString::fromStdString(_game.toFEN());
     qDebug() << "Logic state after move: " << newBoard.split(" ").last();
-    _game.makeMove(m);
     emit toGui(newBoard);
 
     auto exportMove = toByteArray(_game.exportTCPMove());
