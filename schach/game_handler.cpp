@@ -26,7 +26,7 @@ void GameHandler::fromGui(quint8 fx, quint8 fy, quint8 tx, quint8 ty) {
     emit toNetwork(exportMove);
 
     if (_aiEnabled && _game.getColor() == _aiColor) {
-        //Move ai = bestMove(_game.board, 3, _aiColor);
+        // Move ai = bestMove(_game.board, 3, _aiColor);
         //_game.makeMove(ai);
         emit toGui(QString::fromStdString(_game.toFEN()));
         emit toNetwork(toByteArray(_game.exportTCPMove()));
@@ -62,6 +62,7 @@ void GameHandler::fromNetwork(QByteArray message) {
         // Start game message: send start response (no move to apply)
         auto answer = toByteArray(_game.exportTCPStartResponse());
         emit toNetwork(answer);
+        emit sendSide(msg[2] == 0x00 ? "Black" : "White");
     }
     // 0x02 (start response) and 0x04 (move response): just update the UI
 

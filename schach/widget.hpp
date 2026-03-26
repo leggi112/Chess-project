@@ -103,6 +103,7 @@ class Widget : public QWidget {
     void udp_host_list(QList<std::tuple<QString, QString, QString>> hosts);
     void onCheck(bool self);
     void onCheckMate(bool self);
+    void onGetSide(QString side);
 
   private slots:
 

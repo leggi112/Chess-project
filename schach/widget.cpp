@@ -15,8 +15,8 @@
 #include <tuple>
 
 Widget::Widget(QWidget *parent)
-    : QWidget(parent), ui(new Ui::Widget), _lastBoard(""),
-      _fx(0), _fy(0), _isMyTurn(false), _ip(""), _playerType(PlayerRole::None), _isClone(false) {
+    : QWidget(parent), ui(new Ui::Widget), _lastBoard(""), _fx(0), _fy(0), _isMyTurn(false),
+      _ip(""), _playerType(PlayerRole::None), _isClone(false) {
     ui->setupUi(this);
 
     for (int i = 0; i < 8; i++) {
@@ -110,7 +110,7 @@ void Widget::fromGame(QString currentBoard) {
         }
     }
 
-    if (_lastBoard == currentBoard){
+    if (_lastBoard == currentBoard) {
         ui->statusDisplay->append("Seems like one of you tried a forbidden move!");
         return;
     }
@@ -174,12 +174,10 @@ void Widget::fromGame(QString currentBoard) {
             int rowP = (_mySide == Side::White) ? 7 : 0;
             UIPiece *pawnCand = _gridPieces[rowP][i];
             if (pawnCand && pawnCand->getType().toUpper() == "P") {
-                if(pawnCand->getSide() == _mySide){
+                if (pawnCand->getSide() == _mySide) {
                     promotionBoxDisplay(rowP, i, 8, _mySide);
                     return;
                 };
-
-
             }
         }
     }
@@ -352,7 +350,7 @@ void Widget::gamemodeSelect() {
         _whodis = 0;
         _mySide = Side::White;
         emit startAi();
-    })
+    });
 }
 
 void Widget::on_playButton_clicked() {
@@ -568,7 +566,6 @@ void Widget::promotionBoxDisplay(quint8 tx, quint8 ty, int gridSize, Side colour
     QGraphicsProxyWidget *proxy = board->addWidget(promoMenu);
     proxy->setZValue(2);
 
-
     for (const auto &opt : opts) {
         QPushButton *btn = new QPushButton();
         btn->setIcon(QIcon(":/" + opt + sideSuffix + ".svg"));
@@ -579,16 +576,13 @@ void Widget::promotionBoxDisplay(quint8 tx, quint8 ty, int gridSize, Side colour
         connect(btn, &QPushButton::clicked, this, [this, tx, ty, opt, promoMenu]() {
             emit promoteTo(opt);
 
-            //emit sendMove(_fx, _fy, tx, ty);
+            // emit sendMove(_fx, _fy, tx, ty);
 
             board->removeItem(promoMenu->graphicsProxyWidget());
             promoMenu->deleteLater();
             _enableClick = true;
         });
     }
-
-
-
 
     qreal sceneX = ty * gridSize;
     qreal sceneY = (7 - tx) * gridSize;
@@ -599,7 +593,6 @@ void Widget::promotionBoxDisplay(quint8 tx, quint8 ty, int gridSize, Side colour
         proxy->setPos(sceneX, sceneY - (gridSize * 3));
     }
     promoMenu->show();
-
 }
 
 //------STATUS BOX------
@@ -667,4 +660,9 @@ void Widget::onCheckMate(bool self) {
 void Widget::on_pushButton_clicked() {
     _mySide = Side::White;
     this->fromGame("RNBQKBNR/P0PPPPPP/00000000/00000000/00000000/00pn0000/pPpppppp/r0bqkbnr w r");
+}
+
+void Widget::onGetSide(QString side) {
+    _whodis = 1;
+    _mySide = side == "White" ? Side::White : Side::Black;
 }

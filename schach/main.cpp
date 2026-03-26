@@ -37,10 +37,10 @@ int main(int argc, char *argv[]) {
     QObject::connect(&w, &Widget::sendMove, &game, &GameHandler::fromGui);
     QObject::connect(&game, &GameHandler::check, &w, &Widget::onCheck);
     QObject::connect(&game, &GameHandler::checkMate, &w, &Widget::onCheckMate);
-
+    QObject::connect(&game, &GameHandler::sendSide, &w, &Widget::onGetSide);
     // Connect ai signal
 
-    //QObject::connect(&w, &Widget::startAi, &game, &GameHandler::enableAi);
+    // QObject::connect(&w, &Widget::startAi, &game, &GameHandler::enableAi);
 
     w.show();
     return a.exec();

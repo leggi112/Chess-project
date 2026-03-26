@@ -37,6 +37,8 @@ class GameHandler : public QObject {
     void check(bool self);
     void checkMate(bool self);
 
+    void sendSide(QString side);
+
   public slots:
     /**
      * @brief Receives from UI, that the game has started
