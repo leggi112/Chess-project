@@ -26,6 +26,8 @@ class UIPiece {
     UIPiece(QGraphicsScene *board, int gridSize, const QString &filename, int row, int col,
             QString type, Side colour);
     void movePiece(int row, int col);
+    QGraphicsSvgItem* getIcon() const;
+    Side getSide() const;
 };
 
 QT_BEGIN_NAMESPACE
@@ -71,7 +73,7 @@ class Widget : public QWidget {
     /**
      * @brief Sends players move to the logic
      */
-    void sendMove(quint8, quint8, quint8, quint8);
+    void sendMove(quint8 fx, quint8 fy, quint8 tx, quint8 ty);
     /**
      * @brief Sends a chat message from the player to the Network
      * @param message
@@ -91,11 +93,9 @@ class Widget : public QWidget {
     void fromNetwork(qint8 type, QString message,
                      bool positive); // type = 1: connect, 2 disconnect, 3 udp info, 4 chat,
                                      // positive =true good, positive = false, smth unexpected
-    // void fromGame(QString currentBoard);
+    void fromGame(QString currentBoard); // u for upgrade, r for running game
 
     void udp_host_list(QList<std::tuple<QString, QString, QString>> hosts);
-
-    void fromGame(QString board);
 
   private slots:
 
@@ -105,8 +105,11 @@ class Widget : public QWidget {
 
     void initMenu();
     void initBoard();
+    void clearBoard();
     void initPieces(int gridSize);
     void clickBoard(int i, int j);
+    QString getPcsName(QChar initial);
+
 
     void on_playButton_clicked();
 
@@ -131,6 +134,7 @@ class Widget : public QWidget {
      */
     void on_chatInput_returnPressed();
 
+
   protected:
     void resizeEvent(QResizeEvent *event) override;
     void showEvent(QShowEvent *event) override;
@@ -144,6 +148,12 @@ class Widget : public QWidget {
 
     UIPiece *_gridPieces[8][8];
     UIPiece *_selectedPiece = nullptr;
+    bool _pieceSelected = false;
+    quint8 _fx;
+    quint8 _fy;
+    quint8 _tx;
+    quint8 _ty;
+    bool _enableClick = false;
 
     QAction *serverStart;
     QAction *clientStart;

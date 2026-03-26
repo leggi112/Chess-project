@@ -1,5 +1,6 @@
 #include "game_handler.hpp"
 #include "game_logic.hpp"
+#include <QDebug>
 #include <vector>
 
 GameHandler::GameHandler(QObject *parent) : QObject(parent), _game(Game()) {}

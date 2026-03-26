@@ -23,7 +23,7 @@
 
 Widget::Widget(QWidget *parent)
     : QWidget(parent), ui(new Ui::Widget), _ip("0"), _playerType(PlayerRole::None),
-      _isClone(false) {
+      _isClone(false),_fx(0),_fy(0){
     ui->setupUi(this);
 
     for (int i = 0; i < 8; i++) {
@@ -46,13 +46,13 @@ void Widget::fromNetwork(qint8 type, QString message, bool positive) {
     if (type == 2) {
         ui->statusDisplay->append("Disconnected");
 
-        if (_isClone) {
-            this->close();
-        } else {
-            initMenu();
-            ui->statusDisplay->append("Disconnected from network, game ended automatically.");
-        }
-        return;
+        // if (_isClone) {
+        //     this->close();
+        // } else {
+        //     initMenu();
+        //     ui->statusDisplay->append("Disconnected from network, game ended automatically.");
+        // }
+        // return;
     }
     _connectionType = type;
     _networkMsg = message;
@@ -99,8 +99,82 @@ void Widget::udp_host_list(QList<std::tuple<QString, QString, QString>> hosts) {
     };
 }
 
+<<<<<<< HEAD
 void Widget::fromGame(QString board) { qDebug() << board; }
 
+=======
+
+//------Logic Connection------
+void Widget::fromGame(QString currentBoard) {
+    clearBoard();
+    //parse currentBoard into positions
+    QList<QString> steine = currentBoard.split(" ");
+    if (steine.isEmpty()) return;
+
+    QList<QString> rows = steine.at(0).split("/");
+
+    //check white/black
+    for (int i = 0; i < 8;i++) {
+        //get split rows
+        QString rowStr = rows.at(i);
+        for (int j =0; j<8;j++) {
+            //get the pieces
+            QChar pcsChar = rowStr.at(j);
+            Side s = Side::None;
+            //check lower/upper
+            QString colourPc;
+
+            if(pcsChar=='0') {
+                _gridPieces[7-i][j] = nullptr;
+                continue;
+            }
+
+            if (pcsChar.isUpper()) {
+                colourPc = "w";
+                s = Side::White;
+            } else {
+                colourPc = "b";
+                s = Side::Black;
+            };
+
+            QString pcsName = getPcsName(pcsChar.toLower());
+
+            _gridPieces[7-i][j] = new UIPiece(board,8,":/"+pcsName+"-"+colourPc+".svg",7-i,j,pcsChar.toUpper(),s);
+
+        }
+    }
+
+    //mapPieces
+}
+
+QString Widget::getPcsName(QChar initial) {
+    switch(initial.toLatin1()) {
+    case 'p':
+        return "pawn";
+        break;
+    case 'b':
+        return "bishop";
+        break;
+    case 'n':
+        return "knight";
+        break;
+    case 'q':
+        return "queen";
+        break;
+    case 'k':
+        return "king";
+        break;
+    case 'r':
+        return "rook";
+        break;
+    default:
+        return "huuhhhh????";
+        break;
+    }
+}
+
+//------Menu------
+>>>>>>> 045a0ba (Game logic connected, unsure if it works properly)
 void Widget::initMenu() {
 
     _playerType = PlayerRole::None;
@@ -199,8 +273,9 @@ void Widget::on_connectButton_clicked() {
 void Widget::on_disconnectButton_clicked() {
 
     ui->statusDisplay->append("Disconnected.");
-    if (_otherWin) {
+    // if (_otherWin) {
 
+<<<<<<< HEAD
         // Widget* _windowToClose = _otherWin;
         //_otherWin = nullptr;
         //_windowToClose->_otherWin = nullptr; //ptr to main set to null
@@ -208,20 +283,36 @@ void Widget::on_disconnectButton_clicked() {
         _otherWin->fromNetwork(2, "Opp disconnected",
                                true); // fake signal from network, to disconnect the other window
     }
+=======
+    //     //Widget* _windowToClose = _otherWin;
+    //     //_otherWin = nullptr;
+    //     //_windowToClose->_otherWin = nullptr; //ptr to main set to null
+
+    //     _otherWin->fromNetwork(2, "Opp disconnected",true); //fake signal from network, to disconnect the other window
+
+    // }
+>>>>>>> 045a0ba (Game logic connected, unsure if it works properly)
     // send signal to network
     emit requestDisconnect();
-    if (_isClone) {
-        this->close(); // close newly opened window
-    } else {
-        initMenu();
-    };
+    initMenu();
+    // if (_isClone) {
+    //     this->close(); // close newly opened window
+    // } else {
+    //     initMenu();
+    // };
+    _enableClick = false;
 }
 
 void Widget::gamemodeSelect() {
     QMenu *startSel = new QMenu(this);
 
+<<<<<<< HEAD
     serverStart = new QAction("Server (You play: White)", this);
     clientStart = new QAction("Client (You play: Black)", this);
+=======
+    serverStart = new QAction("Server", this);
+    clientStart = new QAction("Client", this);
+>>>>>>> 045a0ba (Game logic connected, unsure if it works properly)
     randStart = new QAction("Random", this);
     startSel->addAction(serverStart);
     startSel->addAction(clientStart);
@@ -230,19 +321,19 @@ void Widget::gamemodeSelect() {
     ui->gamemodeButton->setMenu(startSel);
 
     connect(serverStart, &QAction::triggered, this, [this]() {
-        qDebug() << "Game starts w/ Server (White)";
+        qDebug() << "Game starts w/ Server";
         updateUIMenu(UIGameState::Playing);
         // display to box
         _whodis = 0;
-        ui->gamemodeButton->setText("Sever (White)");
+        ui->gamemodeButton->setText("Sever");
     });
 
     connect(clientStart, &QAction::triggered, this, [this]() {
-        qDebug() << "Game starts w/ Client (Black)";
+        qDebug() << "Game starts w/ Client";
         updateUIMenu(UIGameState::Playing);
         // display to box
         _whodis = 1;
-        ui->gamemodeButton->setText("Client (Black)");
+        ui->gamemodeButton->setText("Client");
     });
 
     connect(randStart, &QAction::triggered, this, [this]() {
@@ -258,20 +349,107 @@ void Widget::on_playButton_clicked() {
     QString start = (_whodis == 0) ? "Server" : "Client";
     ui->statusDisplay->append(start + " moves first.");
     ui->playButton->setEnabled(false);
+<<<<<<< HEAD
 
     emit startGame(start == "Server" ? 0x00 : 0x01, 8);
+=======
+    //who starts is WHite
+    if ((start == "Server" && _playerType==PlayerRole::Server) || (start == "Client" && _playerType==PlayerRole::Client)) {
+        _mySide = Side::White;
+    } else if ((start == "Server" && _playerType==PlayerRole::Client)||(start == "Client" && _playerType==PlayerRole::Server))   {
+        _mySide = Side::Black;
+    }
+    _enableClick = true;
+    // open another window
+    // QString program = QCoreApplication::applicationFilePath(); // for setProgram
+    // QStringList args;                                          // for setArguments
+    // args = (_playerType == PlayerRole::Client) ? args << "server" : args << "client";
+    // QProcess::startDetached(program, args); //this hinders the network connection by creating two
+    // indep. networks
+
+    // Widget *oppWindow = new Widget();
+
+    // if (this->_playerType == PlayerRole::Client) {
+    //     oppWindow->setNewWindow("server");
+    //     oppWindow->setWindowTitle("Cool Chess - Server (White)");
+
+    // } else {
+    //     oppWindow->setNewWindow("client");
+    //     oppWindow->setWindowTitle("Cool Chess - Client (Black)");
+    // }
+    // // connect the two windows tgt
+    // oppWindow->_otherWin = this;
+    // this->_otherWin = oppWindow;
+    // oppWindow->show();
+>>>>>>> 045a0ba (Game logic connected, unsure if it works properly)
 }
 
 //------BOARD------
+
 void Widget::clickBoard(int i, int j) {
     qDebug() << "Button clicked on row: " << i << "col: " << j;
-    /*
-     TODO:
-        - Check if a piece is clicked
-        - Move piece to destination
-        - (opt. show available paths)
-     */
+    //this->fromGame("RNBQKBNR/P0PPPPPP/00000000/00000000/00000000/00pn0000/p0pppppp/rPbqkbnr w u");
+
+    if(_enableClick == false) {
+        ui->statusDisplay->append("Game hasn't started yet");
+        return;
+    }
+
+
+    //if click on piece -> identify side -> set fromPos -> (click same side pc/opp pc unedible->error) click empty space/opp piece -> move/eat
+    quint8 i8 = static_cast<quint8>(i);
+    quint8 j8 = static_cast<quint8>(j);
+    if (!_pieceSelected) {
+        _selectedPiece = _gridPieces[i][j];
+        qDebug() << "My Side: " << (_mySide == Side::White ? "White" : "Black");
+        qDebug() << "Piece side: " << (_selectedPiece->getSide() == Side::White ? "White" : "Black");
+        qDebug() << "Piece not selected: "<<_fx << "," << _fy << "," << (7-i8) << ","<<j8;
+        if (_selectedPiece == nullptr) {
+            ui->statusDisplay->append("Click on a Piece!");
+            return;
+        }
+
+        if (_mySide != _selectedPiece->getSide()) {
+            ui->statusDisplay->append("This is not your piece!");
+            return;
+        }
+
+        _pieceSelected = true;
+        _fx = 7-i8;
+        _fy = j8;
+        return;
+    };
+
+    if (_pieceSelected){
+        qDebug() << "My Side: " << (_mySide == Side::White ? "White" : "Black");
+        qDebug() << "Piece side: " << (_selectedPiece->getSide() == Side::White ? "White" : "Black");
+        quint8 tx = 7-i8;
+        quint8 ty = j8;
+        if ( tx == _fx && ty == _fy) {
+            _pieceSelected = false;
+            ui->statusDisplay->append("Piece Deselected.");
+            return;
+        }
+        UIPiece* targetPiece = _gridPieces[i][j];
+        if (targetPiece != nullptr && _mySide == targetPiece->getSide()) {
+            _fx = tx;
+            _fy = ty;
+            ui->statusDisplay->append("Seleced Piece changed to the piece at (" + _fx + ',' +_fy+')');
+            return;
+        }
+
+        qDebug() << _fx << "," << _fy << "," << tx << ","<<ty;
+        emit sendMove(_fx,_fy,tx,ty);
+        _pieceSelected = false;
+        _fx = 0;
+        _fy=0;
+        _selectedPiece = nullptr;
+        return;
+    }
+
+
 }
+
 
 void Widget::initBoard() {
     // CHESSBOARD
@@ -307,19 +485,36 @@ void Widget::initBoard() {
         }
     };
 
-    // Pieces test
-    QString testPath = ":/queen-w.svg";
 
+<<<<<<< HEAD
     int size = 8;
 
     _gridPieces[4][4] = new UIPiece(board, size, testPath, 4, 4, "Q", Side::White);
+=======
+
+
+>>>>>>> 045a0ba (Game logic connected, unsure if it works properly)
 
     initPieces(gridSize);
+
     // map board onto a container
     ui->boardContainer->setScene(board);
 
     // END CHESSBOARD
 }
+
+void Widget::clearBoard() {
+    for (int i =0;i<8;i++) {
+        for (int j=0;j<8;j++) {
+            if (_gridPieces[i][j]!=nullptr){
+                board->removeItem(_gridPieces[i][j]->getIcon());
+                delete _gridPieces[i][j];
+                _gridPieces[i][j] = nullptr;
+            }
+        }
+    }
+}
+
 
 //------PIECES------
 
@@ -345,9 +540,18 @@ UIPiece::UIPiece(QGraphicsScene *board, int gridSize, const QString &filename, i
     _pieceIcon->setZValue(1); // on top of board
 }
 
+<<<<<<< HEAD
 void Widget::initPieces(int gridSize) {
     QList<QString> names = {"rook",   "knight", "bishop", "queen", "king",
                             "bishop", "knight", "rook",   "pawn"};
+=======
+QGraphicsSvgItem* UIPiece::getIcon() const{
+    return _pieceIcon;
+}
+
+void Widget::initPieces(int gridSize) {
+    QList<QString> names = {"rook","knight","bishop","queen","king","bishop", "knight", "rook"};
+>>>>>>> 045a0ba (Game logic connected, unsure if it works properly)
 
     for (int i = 0; i < 8; i++) {
         QString typePiece = names.at(i);
@@ -362,6 +566,10 @@ void Widget::initPieces(int gridSize) {
         _gridPieces[7][i] =
             new UIPiece(board, gridSize, ":/" + typePiece + "-w.svg", 7, i, symbol, Side::White);
     };
+}
+
+Side UIPiece::getSide() const {
+    return _colour;
 }
 
 //------STATUS BOX------
@@ -387,29 +595,36 @@ void Widget::resizeEvent(QResizeEvent *event) {
     };
 }
 
+<<<<<<< HEAD
 // disconnect when one window closes
 void Widget::closeEvent(QCloseEvent *event) {
     // QWidget::closeEvent(event);
     if (_otherWin) {
+=======
+//disconnect when one window closes
+void Widget::closeEvent(QCloseEvent *event){
+    QWidget::closeEvent(event);
+    if(_otherWin) {
+>>>>>>> 045a0ba (Game logic connected, unsure if it works properly)
         on_disconnectButton_clicked();
     };
     event->accept();
 }
 
 //------MISC------
-void Widget::setNewWindow(QString role) {
-    _isClone = true;
-    if (role == "client") {
-        ui->statusDisplay->append("You are the CLIENT.");
-        _mySide = Side::Black;
-        _playerType = PlayerRole::Client;
-    } else {
-        ui->statusDisplay->append("You are the SERVER.");
-        _mySide = Side::White;
-        _playerType = PlayerRole::Server;
-    }
-    updateUIMenu(UIGameState::Playing);
-}
+// void Widget::setNewWindow(QString role) {
+//     _isClone = true;
+//     if (role == "client") {
+//         ui->statusDisplay->append("You are the CLIENT.");
+//         _mySide = Side::Black;
+//         _playerType = PlayerRole::Client;
+//     } else {
+//         ui->statusDisplay->append("You are the SERVER.");
+//         _mySide = Side::White;
+//         _playerType = PlayerRole::Server;
+//     }
+//     updateUIMenu(UIGameState::Playing);
+// }
 
 void Widget::on_udpList_itemClicked(QListWidgetItem *item) {
     QStringList parts = item->text().split(" : ");
