@@ -10,7 +10,7 @@
 #include <QMenu>
 #include <QMessageBox>
 #include <QProcess>
-#include <QPushButton>
+
 #include <QRandomGenerator>
 #include <tuple>
 
@@ -160,6 +160,21 @@ void Widget::fromGame(QString currentBoard) {
                                                 7 - i, j, pcsChar.toUpper(), s);
         }
     }
+    //upgrade
+    if (upStat == "u") {
+        _enableClick = false;
+        //grid search -> find the pawn
+        for (int i = 0; i <8; i++) {
+            int rowP = (_mySide == Side::White) ? 7 : 0;
+            UIPiece* pawnCand = _gridPieces[rowP][i];
+            if(pawnCand->getType().toUpper() == "P" && pawnCand->getSide() == _mySide) {
+                promotionBoxDisplay(rowP,i,8,_mySide);
+                return;
+            }
+        }
+    }
+
+
 }
 
 QString Widget::getPcsName(QChar initial) {
@@ -280,10 +295,6 @@ void Widget::on_connectButton_clicked() {
 void Widget::on_disconnectButton_clicked() {
 
     ui->statusDisplay->append("Disconnected.");
-    // if (_otherWin) {
-    //     _otherWin->fromNetwork(2, "Opp disconnected", true);
-    // }
-    // send signal to network
     emit requestDisconnect();
     clearBoard();
     initPieces(8);
@@ -410,6 +421,8 @@ void Widget::clickBoard(int i, int j) {
         }
 
         qDebug() << _fx << "," << _fy << "," << tx << "," << ty;
+
+
         emit sendMove(_fx, _fy, tx, ty);
         _pieceSelected = false;
         _fx = 0;
@@ -521,6 +534,56 @@ void Widget::initPieces(int gridSize) {
 }
 
 Side UIPiece::getSide() const { return _colour; }
+QString UIPiece::getType() const {return _type;}
+
+void Widget::promotionBoxDisplay(quint8 tx, quint8 ty, int gridSize, Side colour){
+    QWidget* promoMenu = new QWidget();
+    promoMenu->setObjectName("promoMenu");
+    //styles
+    promoMenu->setStyleSheet("background-color: white; border: 1px solid black;");
+
+    QVBoxLayout *layout = new QVBoxLayout(promoMenu);
+    layout->setContentsMargins(0,0,0,0);
+    layout->setSpacing(0);
+
+    QString sideSuffix = (colour == Side::White) ? "-w" : "-b";
+
+    QList<QString> opts = {"queen", "bishop", "rook", "knight"};
+
+    for (const auto &opt : opts) {
+        QPushButton *btn = new QPushButton();
+        btn->setIcon(QIcon(":/"+ opt + sideSuffix + ".svg"));
+        btn->setFixedSize(gridSize * 5, gridSize * 5); // Scaling buttons to match grid
+        btn->setIconSize(QSize(gridSize * 4, gridSize * 4));
+        layout->addWidget(btn);
+
+        connect(btn, &QPushButton::clicked, this, [this, tx, ty, opt, promoMenu]() {
+            emit promoteTo(opt);
+
+            emit sendMove(_fx, _fy, tx, ty);
+
+            board->removeItem(promoMenu->graphicsProxyWidget());
+            promoMenu->deleteLater();
+            _enableClick = true;
+        });
+    }
+
+    QGraphicsProxyWidget *proxy = board->addWidget(promoMenu);
+    proxy->setZValue(100);
+
+    qreal sceneX = ty * gridSize;
+    qreal sceneY = (7 - tx) * gridSize;
+
+    if (colour == Side::White) {
+        proxy->setPos(sceneX, sceneY);
+    } else {
+        proxy->setPos(sceneX, sceneY - (gridSize * 3));
+    }
+    promoMenu->show();
+    _enableClick = false;
+
+
+}
 
 //------STATUS BOX------
 void Widget::playStatus() {
@@ -575,3 +638,10 @@ void Widget::on_chatInput_returnPressed() {
     ui->statusDisplay->append("You: " + message);
     emit sendChat(message);
 }
+
+void Widget::on_pushButton_clicked()
+{
+    _mySide = Side::White;
+    this->fromGame("RNBQKBNR/P0PPPPPP/00000000/00000000/00000000/00pn0000/p0pppppp/rPbqkbnr w u");
+}
+
