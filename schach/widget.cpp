@@ -307,8 +307,8 @@ void Widget::on_disconnectButton_clicked() {
 void Widget::gamemodeSelect() {
     QMenu *startSel = new QMenu(this);
 
-    serverStart = new QAction("Client (You play: Black)", this);
-    clientStart = new QAction("Server (You play: White)", this);
+    serverStart = new QAction("Server (You play: White)", this);
+    clientStart = new QAction("Client (You play: Black)", this);
     randStart = new QAction("Random", this);
     startSel->addAction(serverStart);
     startSel->addAction(clientStart);
@@ -471,10 +471,10 @@ void Widget::initBoard() {
     };
 
     initPieces(gridSize);
-    //test
-    // promotionBoxDisplay(4, 4, 8, Side::Black);
-    // promotionBoxDisplay(2, 2, 8, Side::White);
-    // map board onto a container
+    // test
+    //  promotionBoxDisplay(4, 4, 8, Side::Black);
+    //  promotionBoxDisplay(2, 2, 8, Side::White);
+    //  map board onto a container
     ui->boardContainer->setScene(board);
 
     // END CHESSBOARD
@@ -545,40 +545,41 @@ QString UIPiece::getType() const { return _type; }
 void Widget::promotionBoxDisplay(quint8 tx, quint8 ty, int gridSize, Side colour) {
     QString colourName = (colour == Side::White) ? "-w" : "-b";
     QList<QString> opts = {"queen", "rook", "bishop", "knight"};
-    QList<QGraphicsItem*> menuItems; //buttons in the promotion menu
+    QList<QGraphicsItem *> menuItems; // buttons in the promotion menu
 
     for (int i = 0; i < opts.size(); i++) {
         QString opt = opts.at(i);
 
-        int rowCand = (colour == Side::White) ? (0 + i) : (7 - i); // cus the GUI board has the rows flipped relative to logic, 0 is the top row, 7 is the bottom row
+        int rowCand = (colour == Side::White)
+                          ? (0 + i)
+                          : (7 - i); // cus the GUI board has the rows flipped relative to logic, 0
+                                     // is the top row, 7 is the bottom row
         int x = ty * gridSize;
         int y = rowCand * gridSize;
 
-
         QGraphicsRectItem *rect = board->addRect(x, y, gridSize, gridSize);
-        rect->setZValue(1998); //move on top
-        rect->setBrush(QBrush(QColor(74,100,48)));
+        rect->setZValue(1998); // move on top
+        rect->setBrush(QBrush(QColor(74, 100, 48)));
 
-        //board grid colour but more transparent (lower a)
-        // if ((rowCand + ty) % 2 == 0) {
-        //     rect->setBrush(QBrush(QColor(238, 238, 210, 0.1)));
-        // } else {
-        //     rect->setBrush(QBrush(QColor(118, 150, 86, 0.1)));
-        // }
-        rect->setPen(QPen(Qt::black, 0.2)); //Black border
+        // board grid colour but more transparent (lower a)
+        //  if ((rowCand + ty) % 2 == 0) {
+        //      rect->setBrush(QBrush(QColor(238, 238, 210, 0.1)));
+        //  } else {
+        //      rect->setBrush(QBrush(QColor(118, 150, 86, 0.1)));
+        //  }
+        rect->setPen(QPen(Qt::black, 0.2)); // Black border
         menuItems.append(rect);
 
-        //fetch icon and make it look good
+        // fetch icon and make it look good
         QGraphicsSvgItem *icon = new QGraphicsSvgItem(":/" + opt + colourName + ".svg");
         board->addItem(icon);
         icon->setZValue(1999);
         qreal targetSize = 0.9 * gridSize;
-        qreal ratio = targetSize /icon->boundingRect().width();
+        qreal ratio = targetSize / icon->boundingRect().width();
         icon->setScale(ratio);
         qreal offset = (gridSize - targetSize) / 2.0;
         icon->setPos(x + offset, y + offset);
         menuItems.append(icon);
-
 
         QPushButton *btn = new QPushButton();
         btn->setFixedSize(gridSize, gridSize);
@@ -589,18 +590,17 @@ void Widget::promotionBoxDisplay(quint8 tx, quint8 ty, int gridSize, Side colour
         claat->setZValue(2000);
         menuItems.append(claat);
 
-
         connect(btn, &QPushButton::clicked, this, [this, opt, menuItems, tx, ty]() {
             emit promoteTo(opt);
 
-            //get rid of the menu
+            // get rid of the menu
             for (auto item : menuItems) {
                 board->removeItem(item);
                 delete item;
             }
 
             _enableClick = true;
-            emit sendMove(_fx,_fy,tx,ty);
+            emit sendMove(_fx, _fy, tx, ty);
         });
     }
 }
