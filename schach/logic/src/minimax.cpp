@@ -2,10 +2,9 @@
 #include "piece_square_tables.hpp"
 
 Move bestMove(Board board, int depth, Color color) {
-    int best = INT_MIN;
-    int alpha = INT_MIN;
-    int beta = INT_MAX;
     Move bestMove = {0, 0, 0, 0};
+    bool isMaximizer = (color == Color::White);
+    int best = isMaximizer ? INT_MIN : INT_MAX;
     for (int r = 0; r < 8; r++) {
         // Access all pieces
         for (int c = 0; c < 8; c++) {
@@ -25,8 +24,8 @@ Move bestMove(Board board, int depth, Color color) {
                     // Execute the move
                     copy.movePiece(move);
                     // Enter tree deeper
-                    int value = minimax(copy, depth - 1, false, alpha, beta);
-                    if (value > best) {
+                    int value = minimax(copy, depth - 1, false, INT_MIN, INT_MAX);
+                    if (isMaximizer ? value > best : value < best) {
                         best = value;
                         bestMove = move;
                     }
