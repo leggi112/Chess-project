@@ -15,6 +15,12 @@ void GameHandler::fromGui(quint8 fx, quint8 fy, quint8 tx, quint8 ty) {
     qDebug() << "Logic state after move: " << newBoard.split(" ").last();
     emit toGui(newBoard);
 
+    if (_game.state == GameState::Check) {
+        emit check(false);
+    } else if (_game.state == GameState::Checkmate) {
+        emit checkMate(false);
+    }
+
     auto exportMove = toByteArray(_game.exportTCPMove());
     emit toNetwork(exportMove);
 }
@@ -34,6 +40,11 @@ void GameHandler::fromNetwork(QByteArray message) {
         _game.TCPToVector(msg);
         auto answer = toByteArray(_game.exportTCPResponse());
         emit toNetwork(answer);
+        if (_game.state == GameState::Check) {
+            emit check(true);
+        } else if (_game.state == GameState::Checkmate) {
+            emit checkMate(true);
+        }
     } else if (head == 0x01) {
         // Start game message: send start response (no move to apply)
         auto answer = toByteArray(_game.exportTCPStartResponse());

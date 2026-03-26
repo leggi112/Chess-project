@@ -575,3 +575,12 @@ void Widget::on_chatInput_returnPressed() {
     ui->statusDisplay->append("You: " + message);
     emit sendChat(message);
 }
+
+void Widget::onCheck(bool self) {
+    ui->statusDisplay->append(self ? "You are in check!" : "Opponent is in check!");
+}
+
+void Widget::onCheckMate(bool self) {
+    ui->statusDisplay->append(self ? "You are check mate, its over!"
+                                   : "Opponent is check mate, its over!");
+}

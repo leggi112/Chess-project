@@ -32,19 +32,19 @@ class Network : public QObject {
 
   signals:
     /**
-     * @brief Sends statuscodes and messages to the UI
+     * @brief Sends statuscodes and messages to UI
      * @param type 1:connect, 2:deconnect, 3:UDP, 4:Chat
      * @param message Error/Success code, UDP connection, chat messages
      * @param positive Emits if the behaviour is intended or not
      */
     void toGui(qint8 type, QString message, bool positive);
     /**
-     * @brief Sends the received messages to the logic handler
+     * @brief Sends received messages to logic handler
      * @param message Message form other player
      */
     void toGame(QByteArray message);
     /**
-     * @brief Sends the found UDP connections to UI
+     * @brief Sends found UDP connections to UI
      * @param hosts List of tuples(<name><ip><port>)
      */
     void UdpHostsToGui(QList<std::tuple<QString, QString, QString>> hosts);
@@ -56,37 +56,37 @@ class Network : public QObject {
 
   public slots:
     /**
-     * @brief Initializes the object as a TCP server
+     * @brief Initializes object as a TCP server
      * @param port Port the server listens on
      */
     void startServer(QString port);
     /**
-     * @brief startClient Initializes the object as a TCP client
+     * @brief startClient Initializes object as a TCP client
      * @param ip Address of the server to connect to
      * @param port Port of the server to connect to
      */
     void startClient(QString ip, QString port);
     /**
-     * @brief Closes the connection to the other client/server
+     * @brief Closes connection to other client/server
      */
     void requestDisconnect();
     /**
-     * @brief Receives moves from game to send them
+     * @brief Receives moves from game
      * @param message Protocol conform message from game
      */
     void fromGame(QByteArray message);
     /**
-     * @brief Starts a UDP broadcast for connection
+     * @brief Starts UDP broadcast for connection
      * @param name Name the Server chose
      * @param gamePort TCP port the server listens on
      */
     void startBroadcast(QString name, QString gamePort);
     /**
-     * @brief Starts the UDP socket to listens for UDP broadcasts
+     * @brief Starts UDP socket listening for UDP broadcasts
      */
     void startListeningForBc();
     /**
-     * @brief Writes a chat message to socket
+     * @brief Writes chat message to socket
      * @param The chat message (max length = MAX_MESSAGE_LENGTH)
      */
     void sendChatMessage(QString message);
@@ -129,7 +129,7 @@ class Network : public QObject {
     UdpSocket *_udpSocket;           /**< UDP socket for server/client*/
 
     /**
-     * @brief Validates the syntax of the message
+     * @brief Validates syntax of a message
      * @param message Message from connection
      * @return bool valid ? true : false
      */
@@ -142,7 +142,7 @@ class Network : public QObject {
     bool isValidHead(quint8 byte) const;
 
     /**
-     * @brief Resets the UDP socket
+     * @brief Resets UDP socket
      */
     void udpCleanUp();
 };

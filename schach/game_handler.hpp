@@ -34,6 +34,9 @@ class GameHandler : public QObject {
      */
     void toNetwork(QByteArray message);
 
+    void check(bool self);
+    void checkMate(bool self);
+
   public slots:
     /**
      * @brief Receives from UI, that the game has started
