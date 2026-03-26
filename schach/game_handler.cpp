@@ -52,16 +52,18 @@ void GameHandler::pawnUpgrade(QString piece) {
         type = PieceType::Knight;
 
     _game.pawnUpgrade(type);
-
-    emit toGui(QString::fromStdString(_game.toFEN()));
     auto exportMove = toByteArray(_game.exportTCPMove());
     emit toNetwork(exportMove);
+    emit toGui(QString::fromStdString(_game.toFEN()));
+
+
 
     if (_aiEnabled && _game.getColor() == _aiColor) {
         // Move ai = bestMove(_game.board, 3, _aiColor);
         //_game.makeMove(ai);
-        emit toGui(QString::fromStdString(_game.toFEN()));
+
         emit toNetwork(toByteArray(_game.exportTCPMove()));
+        emit toGui(QString::fromStdString(_game.toFEN()));
     }
 }
 

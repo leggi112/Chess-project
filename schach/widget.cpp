@@ -158,27 +158,33 @@ void Widget::fromGame(QString currentBoard) {
     // upgrade
     if (upStat == "u") {
         _enableClick = false;
-        int rowP = (_mySide == Side::White) ? 0 : 7; //cus 0 is the top, 7 is bottom
-        bool found = false;
-        // grid search -> find the pawn
-        for (int i = 0; i < 8; i++) {
 
-            UIPiece *pawnCand = _gridPieces[rowP][i];
-            if (pawnCand  ) {
-                qDebug() << "Found piece at" << rowP << i << ":" << pawnCand->getType();
-                if (pawnCand->getType().toUpper() == "P" && pawnCand->getSide() == _mySide) {
-                    qDebug() << "Pawn Found!";
-                    promotionBoxDisplay(rowP, i, 8, _mySide);
-                    found = true;
-                    break;
-                };
+        if (_isMyTurn) {
+            int rowP = (_mySide == Side::White) ? 0 : 7; //cus 0 is the top, 7 is bottom
+            bool found = false;
+            // grid search -> find the pawn
+            for (int i = 0; i < 8; i++) {
+
+                UIPiece *pawnCand = _gridPieces[rowP][i];
+                if (pawnCand) {
+                    qDebug() << "Found piece at" << rowP << i << ":" << pawnCand->getType();
+                    if (pawnCand->getType().toUpper() == "P" && pawnCand->getSide() == _mySide) {
+                        qDebug() << "Pawn Found!";
+                        promotionBoxDisplay(rowP, i, 8, _mySide);
+                        found = true;
+                        break;
+                    };
+                }
             }
-        }
 
-        if (!found) {
-            qDebug() << "ERROR!!! Received 'u' but no pawn found on row" << rowP;
+            if (!found) {
+                qDebug() << "ERROR!!! Received 'u' but no pawn found on row" << rowP;
+            }
+        } else {
+            ui->statusDisplay->append("Wait wait wait, opp is promoting a pawn!");
         }
     }
+
 }
 
 QString Widget::getPcsName(QChar initial) {
@@ -604,9 +610,20 @@ void Widget::promotionBoxDisplay(quint8 tx, quint8 ty, int gridSize, Side colour
             emit promoteTo(opt);
 
             // get rid of the menu
-            for (auto item : menuItems) {
-                board->removeItem(item);
-                delete item;
+            for (QGraphicsItem *item : board->items()) {
+                if (item->zValue()>=1998){
+                    item->setVisible(false);
+                    item->setEnabled(false);
+                    board->removeItem(item);
+
+                    //avoid seg fault
+                    if (QObject *obj = dynamic_cast<QObject*>(item)){
+                        obj->deleteLater();
+                    } else {
+                        delete item;
+                    }
+
+                }
             }
 
             _enableClick = true;
