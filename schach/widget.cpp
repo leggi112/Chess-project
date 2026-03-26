@@ -151,6 +151,7 @@ void Widget::on_serverConnect_clicked() {
     //_playerTypeSel = true;
     ui->statusDisplay->append("You are the server, pls enter a port.");
     ui->connectButton->setEnabled(true);
+    ui->nameBox->setEnabled(true);
     ui->ipBox->setEnabled(false);
 }
 
