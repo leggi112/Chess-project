@@ -32,6 +32,8 @@ void GameHandler::fromNetwork(QByteArray message) {
     auto answer =
         toByteArray(msg[0] == 0x01 ? _game.exportTCPStartResponse() : _game.exportTCPResponse());
     emit toNetwork(answer);
+    auto newBoard = QString::fromStdString(_game.toFEN());
+    emit toGui(newBoard);
 }
 
 std::vector<uint8_t> GameHandler::toVector(QByteArray input) const {
