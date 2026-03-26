@@ -27,6 +27,11 @@ void GameHandler::fromGui(quint8 fx, quint8 fy, quint8 tx, quint8 ty) {
     }
 }
 
+void GameHandler::enableAi(Color aiColor) {
+    _aiEnabled = true;
+    _aiColor = aiColor;
+}
+
 void GameHandler::start(quint8 starter, quint8 groupNumber) {
     auto msg = toByteArray(_game.exportTCPStart(starter, groupNumber));
     emit toNetwork(msg);
