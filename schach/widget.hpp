@@ -26,7 +26,7 @@ class UIPiece {
     UIPiece(QGraphicsScene *board, int gridSize, const QString &filename, int row, int col,
             QString type, Side colour);
     void movePiece(int row, int col);
-    QGraphicsSvgItem* getIcon() const;
+    QGraphicsSvgItem *getIcon() const;
     Side getSide() const;
 };
 
@@ -110,7 +110,6 @@ class Widget : public QWidget {
     void clickBoard(int i, int j);
     QString getPcsName(QChar initial);
 
-
     void on_playButton_clicked();
 
     void gamemodeSelect();
@@ -133,7 +132,6 @@ class Widget : public QWidget {
      * @brief Slot to start sending a chat message
      */
     void on_chatInput_returnPressed();
-
 
   protected:
     void resizeEvent(QResizeEvent *event) override;

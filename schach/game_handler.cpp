@@ -8,7 +8,12 @@ GameHandler::GameHandler(QObject *parent) : QObject(parent), _game(Game()) {}
 void GameHandler::fromGui(quint8 fx, quint8 fy, quint8 tx, quint8 ty) {
     Move move = Move{fx, fy, tx, ty};
 
+    qDebug() << "Attempt: from " << fx << fy << "to" << tx << ty;
     _game.makeMove(move);
+
+    QString newBoard = QString::fromStdString(_game.toFEN());
+    qDebug() << "Logic state after move: " << newBoard.split(" ").last();
+    emit toGui(newBoard);
 
     auto exportMove = toByteArray(_game.exportTCPMove());
     emit toNetwork(exportMove);
