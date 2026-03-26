@@ -39,14 +39,6 @@ Widget::~Widget() { delete ui; }
 void Widget::fromNetwork(qint8 type, QString message, bool positive) {
     if (type == 2) {
         ui->statusDisplay->append("Disconnected");
-
-        // if (_isClone) {
-        //     this->close();
-        // } else {
-        //     initMenu();
-        //     ui->statusDisplay->append("Disconnected from network, game ended automatically.");
-        // }
-        // return;
     }
     _connectionType = type;
     _networkMsg = message;
@@ -162,19 +154,29 @@ void Widget::fromGame(QString currentBoard) {
                                                 7 - i, j, pcsChar.toUpper(), s);
         }
     }
+
     // upgrade
     if (upStat == "u") {
         _enableClick = false;
+        int rowP = (_mySide == Side::White) ? 7 : 0;
+        bool found = false;
         // grid search -> find the pawn
         for (int i = 0; i < 8; i++) {
-            int rowP = (_mySide == Side::White) ? 7 : 0;
+
             UIPiece *pawnCand = _gridPieces[rowP][i];
-            if (pawnCand && pawnCand->getType().toUpper() == "P") {
-                if (pawnCand->getSide() == _mySide) {
+            if (pawnCand  ) {
+                qDebug() << "Found piece at" << rowP << i << ":" << pawnCand->getType();
+                if (pawnCand->getType().toUpper() == "P" && pawnCand->getSide() == _mySide) {
+                    qDebug() << "Pawn Found!";
                     promotionBoxDisplay(rowP, i, 8, _mySide);
-                    return;
+                    found = true;
+                    break;
                 };
             }
+        }
+        
+        if (!found) {
+            qDebug() << "ERROR!!! Received 'u' but no pawn found on row" << rowP;
         }
     }
 }
@@ -545,9 +547,9 @@ Side UIPiece::getSide() const { return _colour; }
 QString UIPiece::getType() const { return _type; }
 
 void UIPiece::highlightBorder() const {
-    QGraphicsRectItem* high = new QGraphicsRectItem(_pieceIcon->boundingRect(),_pieceIcon);
-    high->setBrush(QColor(74,100,48,100));
-    high->setPen(Qt::NoPen);
+    // QGraphicsRectItem* high = new QGraphicsRectItem(_pieceIcon->boundingRect(),_pieceIcon);
+    // high->setBrush(QColor(74,100,48,100));
+    // high->setPen(Qt::NoPen);
 }
 
 void Widget::promotionBoxDisplay(quint8 tx, quint8 ty, int gridSize, Side colour) {
@@ -608,7 +610,7 @@ void Widget::promotionBoxDisplay(quint8 tx, quint8 ty, int gridSize, Side colour
             }
 
             _enableClick = true;
-            emit sendMove(_fx, _fy, tx, ty);
+
         });
     }
 }

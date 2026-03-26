@@ -1,6 +1,6 @@
-\QT       += core gui network svg
+\QT       += core gui network svg svgwidgets
 
-greaterThan(QT_MAJOR_VERSION, 4): QT += widgets network svg
+greaterThan(QT_MAJOR_VERSION, 4): QT += widgets network svg svgwidgets
 
 
 CONFIG += c++17
