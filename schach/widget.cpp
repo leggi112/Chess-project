@@ -111,7 +111,7 @@ void Widget::fromGame(QString currentBoard) {
         return;
 
     QString steine = blocs.at(0);
-    QString turns = blocs.at(1); // "w" or "b"
+    QString turns = blocs.at(1);  // "w" or "b"
     QString upStat = blocs.at(2); // upgrade?
 
     // turns
@@ -158,7 +158,7 @@ void Widget::fromGame(QString currentBoard) {
     // upgrade
     if (upStat == "u") {
         _enableClick = false;
-        int rowP = (_mySide == Side::White) ? 0 : 7; //cus 0 is the top, 7 is bottom
+        int rowP = (_mySide == Side::White) ? 0 : 7; // cus 0 is the top, 7 is bottom
         bool found = false;
         // grid search -> find the pawn
         for (int i = 0; i < 8; i++) {
@@ -364,7 +364,7 @@ void Widget::on_playButton_clicked() {
     _isMyTurn = false;
     _enableClick = false;
 
-    emit startGame(_mySide == Side::White ? 0x00 : 0x01, 8);
+    emit startGame(_whodis == 0 ? 0x01 : 0x00, 8);
 }
 
 //------BOARD------
