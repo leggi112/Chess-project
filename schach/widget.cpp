@@ -99,9 +99,9 @@ void Widget::fromGame(QString currentBoard) {
         updateUIMenu(UIGameState::Playing);
     }
 
-    if (_lastBoard == currentBoard) {
-        return;
-    }
+    // if (_lastBoard == currentBoard) {
+    //     return;
+    // }
     _lastBoard = currentBoard;
     // split the msg
     QList<QString> blocs = currentBoard.split(" ");
@@ -112,7 +112,7 @@ void Widget::fromGame(QString currentBoard) {
 
     QString steine = blocs.at(0);
     QString turns = blocs.at(1); // "w" or "b"
-    QString upStat = blocs.at(2);
+    QString upStat = blocs.at(2); // upgrade?
 
     // turns
     Side activeSide = (turns == "w") ? Side::White : Side::Black;
@@ -158,7 +158,7 @@ void Widget::fromGame(QString currentBoard) {
     // upgrade
     if (upStat == "u") {
         _enableClick = false;
-        int rowP = (_mySide == Side::White) ? 7 : 0;
+        int rowP = (_mySide == Side::White) ? 0 : 7; //cus 0 is the top, 7 is bottom
         bool found = false;
         // grid search -> find the pawn
         for (int i = 0; i < 8; i++) {
@@ -675,10 +675,6 @@ void Widget::onCheck(bool self) {
 void Widget::onCheckMate(bool self) {
     ui->statusDisplay->append(self ? "You are check mate, its over!"
                                    : "Opponent is check mate, its over!");
-}
-void Widget::on_pushButton_clicked() {
-    _mySide = Side::White;
-    this->fromGame("RNBQKBNR/P0PPPPPP/00000000/00000000/00000000/00pn0000/pPpppppp/r0bqkbnr w r");
 }
 
 void Widget::onGetSide(QString side) {
