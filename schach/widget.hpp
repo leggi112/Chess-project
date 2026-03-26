@@ -24,7 +24,7 @@ class UIPiece {
 
   public:
     UIPiece(QGraphicsScene *board, int gridSize, const QString &filename, int row, int col,
-          QString type, Side colour);
+            QString type, Side colour);
     void movePiece(int row, int col);
     QGraphicsSvgItem* getIcon() const;
     Side getSide() const;
@@ -45,23 +45,60 @@ class Widget : public QWidget {
     void setNewWindow(QString role);
 
   signals:
-
+    /**
+     * @brief Signal to Network to start a TCP server
+     * @param port Port the server listens on
+     */
     void startServer(QString port);
+    /**
+     * @brief Signal to Network to try to connect to a server
+     * @param ip IP of the server
+     * @param port Port of the Server
+     */
     void startClient(QString ip, QString port);
+    /**
+     * @brief Signal to Network to start a UDP broadcast
+     * @param name Shown name of the server
+     * @param gameport TCP port to connect to the game
+     */
     void startUdpServer(QString name, QString gameport);
+    /**
+     * @brief Starts a UDP listener in Network
+     */
     void startUdpClient();
+    /**
+     * @brief Requests the Network to disconnect
+     */
     void requestDisconnect();
+
+    /**
+     * @brief Sends players move to the logic
+     */
     void sendMove(quint8 fx, quint8 fy, quint8 tx, quint8 ty);
+    /**
+     * @brief Sends a chat message from the player to the Network
+     * @param message
+     */
+    void sendChat(QString message);
+
 
     void connecting();
+    void startGame(); // TODO
 
   public slots:
-    void fromNetwork(qint8 type, QString message,
-                     bool positive); // type = 1: connect, 2 disconnect, positive =true good,
+    /**
+     * @brief Receives data from Network
+     * @param type Type of messag: 1:connect, 2: disconnect, 3: udp, 4: chat
+     * @param message QString
+     * @param positive Returns if the message is intened or an error/something unexpected
+     */
+    void fromNetwork(qint8 type, QString message, bool positive); // type = 1: connect, 2 disconnect, positive =true good,
                                      // positive = false, smth unexpected
     void fromGame(QString currentBoard); //u for upgrade, r for running game,
 
-    void UdpHostList(QList<std::tuple<QString, QString, QString>> hosts);
+
+
+    void udp_host_list(QList<std::tuple<QString, QString, QString>> hosts);
 
   private slots:
 
@@ -90,8 +127,15 @@ class Widget : public QWidget {
     void networkResponse();
 
     void updateUIMenu(UIGameState state);
-
-    void onUdpItemClicked(QListWidgetItem *item);
+    /**
+     * @brief Copies connection data from list item to connection inputs
+     * @param item
+     */
+    void on_udpList_itemClicked(QListWidgetItem *item);
+    /**
+     * @brief Slot to start sending a chat message
+     */
+    void on_chatInput_returnPressed();
 
 
   protected:
@@ -105,6 +149,7 @@ class Widget : public QWidget {
     QGraphicsView *view;
     QGraphicsRectItem *grid;
 
+
     UIPiece* _gridPieces[8][8];
     UIPiece* _selectedPiece = nullptr;
     bool _pieceSelected = false;
@@ -113,6 +158,7 @@ class Widget : public QWidget {
     quint8 _tx;
     quint8 _ty;
     bool _enableClick = false;
+
 
     QAction *serverStart;
     QAction *clientStart;

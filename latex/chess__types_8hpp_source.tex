@@ -1,0 +1,27 @@
+\doxysection{chess\+\_\+types.\+hpp}
+\hypertarget{chess__types_8hpp_source}{}\label{chess__types_8hpp_source}\index{schach/shared/chess\_types.hpp@{schach/shared/chess\_types.hpp}}
+\doxymbox{\hyperlink{chess__types_8hpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{enum\ class}\ \doxymbox{\hyperlink{chess__types_8hpp_a12ed9719bbdf7bc596ff7a6f4bf3f021}{PieceType}}\ \{\ King,\ Queen,\ Pawn,\ Knight,\ Bishop,\ Rook\ \};}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{enum\ class}\ \doxymbox{\hyperlink{chess__types_8hpp_ab87bacfdad76e61b9412d7124be44c1c}{Color}}\ \{\ White,\ Black\ \};}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00022\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_piece_a0c3b17b7fb720720ea4977166c62783c}{Piece}}\ \{}
+\DoxyCodeLine{00023\ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00027\ \ \ \ \ \doxymbox{\hyperlink{class_piece_a0c3b17b7fb720720ea4977166c62783c}{Piece}}(\doxymbox{\hyperlink{chess__types_8hpp_a12ed9719bbdf7bc596ff7a6f4bf3f021}{PieceType}}\ type,\ \doxymbox{\hyperlink{chess__types_8hpp_ab87bacfdad76e61b9412d7124be44c1c}{Color}}\ color);}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_piece_a1cb9df579ee384823edc41d9021744e0}{hasMoved}}();}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_piece_abd27da905c39e13ef748bb0df57d17e4}{moved}}();}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \ \ \doxymbox{\hyperlink{chess__types_8hpp_a12ed9719bbdf7bc596ff7a6f4bf3f021}{PieceType}}\ \doxymbox{\hyperlink{class_piece_a3384f03bf40eb49e44ce7940ad004032}{\_type}};\ }
+\DoxyCodeLine{00040\ \ \ \ \ \doxymbox{\hyperlink{chess__types_8hpp_ab87bacfdad76e61b9412d7124be44c1c}{Color}}\ \doxymbox{\hyperlink{class_piece_a345ff7cff8a8d354301a5371869c68db}{\_color}};\ \ \ \ }
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_moved\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00044\ \};}
+
+\end{DoxyCode}

@@ -1,5 +1,6 @@
 #include "game_logic.hpp"
 #include "board.hpp"
+#include <cassert>
 
 std::pair<int, int> findKing(const Board &board, Color color) {
     for (int r = 0; r < 8; r++) {
@@ -117,7 +118,7 @@ void Game::makeMove(Move move) {
             }
             // Check if it was en pessant
             if (!target && abs(move.fromCol - move.toCol) == 1) {
-                board.clearField(lastMove.value().toRow, lastMove.value().toCol);
+                board.clearField(move.fromRow, move.toCol);
             }
         }
         color = (color == Color::White) ? Color::Black : Color::White;
@@ -146,9 +147,29 @@ void Game::makeMove(Move move) {
     return;
 }
 
-void Game::pawnUpgrade(int row, int col, PieceType piece) {
-    board.promotePawn(row, col, piece);
+void Game::pawnUpgrade(PieceType piece) {
+    // Check at runtime, if lastMove has valued
+    assert(lastMove.has_value());
+    // Store for exportTCPMove()
+    _promotedPiece = piece;
+    // Upgrade pawn
+    board.promotePawn(lastMove->toRow, lastMove->toCol, piece);
+    // Change color
     color = (color == Color::Black) ? Color::White : Color::Black;
+    // Check if upgrade puts enemy in checkmate
+    if (isCheckmate(board, color)) {
+        state = GameState::Checkmate;
+        return;
+    }
+    if (isStalemate(board, color)) {
+        state = GameState::Stalemate;
+        return;
+    }
+    if (isInCheck(board, color)) {
+        state = GameState::Check;
+        return;
+    }
+    // Continue normal
     state = GameState::Running;
 }
 
@@ -267,7 +288,9 @@ std::string Game::toFEN() const {
     return _fen;
 }
 
-std::vector<uint8_t> Game::exportTCPMove(Move move) {
+std::vector<uint8_t> Game::exportTCPMove() {
+    assert(lastMove.has_value());
+    Move move = lastMove.value();
     std::vector<uint8_t> TCPMove;
     // Add movement information
     TCPMove.push_back(0x03);
@@ -295,8 +318,24 @@ std::vector<uint8_t> Game::exportTCPMove(Move move) {
     }
 
     //====PawnUpgrade====//
-    if (state == GameState::Upgrade) {
-        // First determine, how to upgrade for bishop etc
+    if (_promotedPiece.has_value()) {
+        switch (_promotedPiece.value()) {
+        case PieceType::Bishop:
+            additional |= 0x10;
+            break;
+        case PieceType::Knight:
+            additional |= 0x20;
+            break;
+        case PieceType::Rook:
+            additional |= 0x30;
+            break;
+        case PieceType::Queen:
+            additional |= 0x40;
+            break;
+        default:
+            break;
+        }
+        _promotedPiece = std::nullopt;
     }
     TCPMove.push_back(additional);
     return TCPMove;
@@ -346,4 +385,36 @@ std::vector<uint8_t> Game::exportTCPResponse() {
     }
     TCPResponse.push_back(status);
     return TCPResponse;
+}
+
+void Game::setGroupNumber(int groupNumber) { _groupNumber = groupNumber; }
+
+std::vector<uint8_t> Game::exportTCPStart(int starter, int groupNumber) {
+    _groupNumber = groupNumber;
+    return {0x01, 0x02, static_cast<uint8_t>(starter), static_cast<uint8_t>(groupNumber)};
+}
+
+std::vector<uint8_t> Game::exportTCPStartResponse() {
+    return {0x02, 0x01, static_cast<uint8_t>(_groupNumber)};
+}
+
+void Game::TCPToVector(const std::vector<uint8_t> &data) {
+    // Convert TCPVector to Move struct
+    Move move = {data[3], data[2], data[5], data[4]};
+    makeMove(move);
+    // Remove lower nibble
+    uint8_t upper = data[6] & 0xF0;
+    // Check if pawnupgrade was done and execute
+    if (upper != 0x00) {
+        PieceType piece;
+        if (upper == 0x10)
+            piece = PieceType::Bishop;
+        else if (upper == 0x20)
+            piece = PieceType::Knight;
+        else if (upper == 0x30)
+            piece = PieceType::Rook;
+        else if (upper == 0x40)
+            piece = PieceType::Queen;
+        pawnUpgrade(piece);
+    }
 }

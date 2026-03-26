@@ -1,0 +1,134 @@
+\doxysection{widget.\+hpp}
+\hypertarget{widget_8hpp_source}{}\label{widget_8hpp_source}\index{schach/widget.hpp@{schach/widget.hpp}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ WIDGET\_HPP}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ WIDGET\_HPP}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <QEvent>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <QGraphicsItem>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <QGraphicsScene>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <QGraphicsSvgItem>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <QGraphicsView>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <QListWidgetItem>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <QObject>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <QWidget>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <tuple>}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{enum\ class}\ PlayerRole\ :\ qint8\ \{\ None,\ Server,\ Client\ \};\ \textcolor{comment}{//\ None\ =\ 0,\ Server\ =\ 1,..}}
+\DoxyCodeLine{00015\ \textcolor{keyword}{enum\ class}\ UIGameState\ :\ \textcolor{keywordtype}{int}\ \{\ Menu,\ Connecting,\ Playing,\ Finished,\ StartSelect\ \};}
+\DoxyCodeLine{00016\ \textcolor{keyword}{enum\ class}\ Side\ :\ \textcolor{keywordtype}{int}\ \{\ White,\ Black,\ None\ \};\ \textcolor{comment}{//\ white\ or\ black}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{keyword}{class\ }UIPiece\ \{}
+\DoxyCodeLine{00019\ \ \ \ \ QGraphicsSvgItem\ *\_pieceIcon;}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{int}\ \_row;}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{int}\ \_col;}
+\DoxyCodeLine{00022\ \ \ \ \ QString\ \_type;\ \textcolor{comment}{//\ e.g.\ 'P'\ for\ pawn,\ 'B'\ for\ bishop}}
+\DoxyCodeLine{00023\ \ \ \ \ Side\ \_colour;}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00026\ \ \ \ \ UIPiece(QGraphicsScene\ *board,\ \textcolor{keywordtype}{int}\ gridSize,\ \textcolor{keyword}{const}\ QString\ \&filename,\ \textcolor{keywordtype}{int}\ row,\ \textcolor{keywordtype}{int}\ col,}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \ \ \ \ QString\ type,\ Side\ colour);}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{void}\ movePiece(\textcolor{keywordtype}{int}\ row,\ \textcolor{keywordtype}{int}\ col);}
+\DoxyCodeLine{00029\ \};}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ QT\_BEGIN\_NAMESPACE}
+\DoxyCodeLine{00032\ \textcolor{keyword}{namespace\ }Ui\ \{}
+\DoxyCodeLine{00033\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_widget}{Widget}};}
+\DoxyCodeLine{00034\ \}}
+\DoxyCodeLine{00035\ QT\_END\_NAMESPACE}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{keyword}{class\ }Widget\ :\ \textcolor{keyword}{public}\ QWidget\ \{}
+\DoxyCodeLine{00038\ \ \ \ \ Q\_OBJECT}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00041\ \ \ \ \ Widget(QWidget\ *parent\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00042\ \ \ \ \ \string~Widget();}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{void}\ setNewWindow(QString\ role);}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ signals:}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keywordtype}{void}\ startServer(QString\ port);}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{void}\ startClient(QString\ ip,\ QString\ port);}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keywordtype}{void}\ startUdpServer(QString\ name,\ QString\ gameport);}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{void}\ startUdpClient();}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordtype}{void}\ requestDisconnect();}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordtype}{void}\ sendMove(quint8,\ quint8,\ quint8,\ quint8);}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{void}\ connecting();}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{void}\ startGame();\ \textcolor{comment}{//\ TODO}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \ \ \textcolor{keyword}{public}\ slots:}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{void}\ fromNetwork(qint8\ type,\ QString\ message,}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ positive);\ \textcolor{comment}{//\ type\ =\ 1:\ connect,\ 2\ disconnect,\ 3\ udp\ info,\ 4\ chat,}}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ positive\ =true\ good,\ positive\ =\ false,\ smth\ unexpected}}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{comment}{//\ void\ fromGame(QString\ currentBoard);}}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordtype}{void}\ UdpHostList(QList<std::tuple<QString,\ QString,\ QString>>\ hosts);}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \ \ \textcolor{keyword}{private}\ slots:}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordtype}{void}\ on\_connectButton\_clicked();}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keywordtype}{void}\ on\_disconnectButton\_clicked();}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keywordtype}{void}\ initMenu();}
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordtype}{void}\ initBoard();}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordtype}{void}\ initPieces(\textcolor{keywordtype}{int}\ gridSize);}
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{keywordtype}{void}\ clickBoard(\textcolor{keywordtype}{int}\ i,\ \textcolor{keywordtype}{int}\ j);}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keywordtype}{void}\ on\_playButton\_clicked();}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keywordtype}{void}\ gamemodeSelect();}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keywordtype}{void}\ playStatus();}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keywordtype}{void}\ on\_serverConnect\_clicked();}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordtype}{void}\ on\_clientConnect\_clicked();}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keywordtype}{void}\ networkResponse();}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordtype}{void}\ updateUIMenu(UIGameState\ state);}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keywordtype}{void}\ onUdpItemClicked(QListWidgetItem\ *item);}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \ \ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{keywordtype}{void}\ resizeEvent(QResizeEvent\ *event)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{keywordtype}{void}\ showEvent(QShowEvent\ *event)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{keywordtype}{void}\ closeEvent(QCloseEvent\ *event)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00098\ \ \ \ \ Ui::Widget\ *ui;}
+\DoxyCodeLine{00099\ \ \ \ \ QGraphicsScene\ *board\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00100\ \ \ \ \ QGraphicsView\ *view;}
+\DoxyCodeLine{00101\ \ \ \ \ QGraphicsRectItem\ *grid;}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \ \ \ \ \doxymbox{\hyperlink{class_u_i_piece}{UIPiece}}\ *\_gridPieces[8][8];}
+\DoxyCodeLine{00104\ \ \ \ \ \doxymbox{\hyperlink{class_u_i_piece}{UIPiece}}\ *\_selectedPiece\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ \ \ \ \ QAction\ *serverStart;}
+\DoxyCodeLine{00107\ \ \ \ \ QAction\ *clientStart;}
+\DoxyCodeLine{00108\ \ \ \ \ QAction\ *randStart;}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ \ \ \ \ Widget\ *\_otherWin\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{comment}{//\ menu\ params}}
+\DoxyCodeLine{00113\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_clickConnect;\ \ \textcolor{comment}{//\ can\ only\ click\ disconnect\ after\ clicking\ connect}}
+\DoxyCodeLine{00114\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_sucessConnect;\ \textcolor{comment}{//\ connected?}}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00116\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_clickPlay;\ \textcolor{comment}{//\ yeah}}
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_playerTypeSel;}
+\DoxyCodeLine{00118\ \ \ \ \ Side\ \_mySide;\ \textcolor{comment}{//\ which\ side\ is\ the\ current\ window\ on}}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \ \ \ \ QString\ \_ip;}
+\DoxyCodeLine{00121\ \ \ \ \ qint8\ \_whodis;}
+\DoxyCodeLine{00122\ \ \ \ \ QString\ \_port;}
+\DoxyCodeLine{00123\ \ \ \ \ PlayerRole\ \_playerType;}
+\DoxyCodeLine{00124\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_isClone;\ \textcolor{comment}{//\ control\ of\ new\ window}}
+\DoxyCodeLine{00125\ \ \ \ \ QString\ \_networkMsg;}
+\DoxyCodeLine{00126\ \ \ \ \ qint8\ \_connectionType;}
+\DoxyCodeLine{00127\ \};}
+\DoxyCodeLine{00128\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ WIDGET\_HPP}}
+
+\end{DoxyCode}

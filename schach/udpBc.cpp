@@ -2,7 +2,7 @@
 #include <QObject>
 #include <QTimer>
 #include <QUdpSocket>
-#include <map>
+#include <set>
 #include <tuple>
 #include <QDebug>
 
@@ -10,7 +10,8 @@ constexpr int BROADCAST_INTERVALL = 3000;
 constexpr quint16 UDP_PORT = 54545;
 
 UdpSocket::UdpSocket(QObject *parent)
-    : QObject(parent), _socket(nullptr), _timer(nullptr), _message(QByteArray()) {}
+    : QObject(parent), _socket(nullptr), _timer(nullptr), _message(QByteArray()),
+      _sources(std::set<QString>()) {}
 
 void UdpSocket::startBroadcast(QString name, quint16 port) {
     if (_socket) {
@@ -64,8 +65,6 @@ void UdpSocket::broadcast() { _socket->writeDatagram(_message, QHostAddress::Bro
 
 void UdpSocket::handleUdpInputs() {
 
-    auto sources = std::map<QString, QString>();
-
     while (_socket->hasPendingDatagrams()) {
         QByteArray datagram;
         datagram.resize(_socket->pendingDatagramSize());
@@ -74,21 +73,21 @@ void UdpSocket::handleUdpInputs() {
 
         _socket->readDatagram(datagram.data(), datagram.size(), &sender, &udpPort);
 
-        sources[sender.toString()] = QString(datagram);
+        _sources.insert(QString(datagram) + ";" + sender.toString());
     }
 
     auto results = QList<std::tuple<QString, QString, QString>>();
     std::tuple<QString, QString, QString> element;
 
-    for (auto [sender, message] : sources) {
-        QStringList parts = message.split(";");
+    for (auto data : _sources) {
+        QStringList parts = data.split(";");
 
         // Impliziert eine fehlerhafte oder böshafte Verbindung
-        if (parts.length() != 2) {
+        if (parts.length() != 3) {
             continue;
         }
 
-        element = {parts[0], sender, parts[1]};
+        element = {parts[0], parts[2], parts[1]};
         results.append(element);
     }
     emit sendUdpHosts(results);

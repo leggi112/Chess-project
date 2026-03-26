@@ -16,7 +16,6 @@ SOURCES += \
     logic/src/board.cpp \
     logic/src/game_logic.cpp \
     logic/src/move_validation.cpp \
-    logic/src/network_protocol.cpp \
     shared/chess_types.cpp \
     game_handler.cpp \
     udpBc.cpp

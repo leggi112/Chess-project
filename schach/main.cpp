@@ -27,15 +27,17 @@ int main(int argc, char *argv[]) {
     QObject::connect(&network, &Network::toGui, &w, &Widget::fromNetwork);
     QObject::connect(&w, &Widget::startUdpServer, &network, &Network::startBroadcast);
     QObject::connect(&w, &Widget::startUdpClient, &network, &Network::startListeningForBc);
-    QObject::connect(&network, &Network::UdpHostsToGui, &w, &Widget::UdpHostList);
+    QObject::connect(&network, &Network::UdpHostsToGui, &w, &Widget::udp_host_list);
 
     QObject::connect(&network, &Network::toGame, &game, &GameHandler::toNetwork);
+
 
     QObject::connect(&game, &GameHandler::toNetwork, &network, &Network::fromGame);
 
     QObject::connect(&game, &GameHandler::toGui, &w, &Widget::fromGame);
 
     QObject::connect(&w, &Widget::sendMove, &game, &GameHandler::fromGui);
+
 
     w.show();
     return a.exec();

@@ -36,7 +36,6 @@ Widget::Widget(QWidget *parent)
     initBoard();
     gamemodeSelect();
     connect(this, &Widget::connecting, this, &Widget::networkResponse);
-    connect(ui->udpList, &QListWidget::itemClicked, this, &Widget::onUdpItemClicked);
 }
 
 Widget::~Widget() { delete ui; }
@@ -63,24 +62,32 @@ void Widget::fromNetwork(qint8 type, QString message, bool positive) {
 }
 
 void Widget::networkResponse() {
-    ui->statusDisplay->append(_networkMsg);
-
-    if (_connectionType > 2) {
+    if (_connectionType != 4) {
+        ui->statusDisplay->append(_networkMsg);
+    }
+    if (_connectionType == 3) {
+        return;
+    }
+    if (_connectionType == 4 && _sucessConnect) {
+        ui->statusDisplay->append("Other: " + _networkMsg);
+        return;
+    } else if (_connectionType == 4 && !_sucessConnect) {
+        ui->statusDisplay->append(_networkMsg);
         return;
     }
     if (_sucessConnect) {
 
-        //ui->statusDisplay->append("Connection successful!"); //I let network handle the msg display
+        // ui->statusDisplay->append("Connection successful!"); //I let network handle the msg
+        // display
         updateUIMenu(UIGameState::StartSelect);
 
     } else {
-        //ui->statusDisplay->append("Please check IP/Port input and select a desired role again.");
+        // ui->statusDisplay->append("Please check IP/Port input and select a desired role again.");
         updateUIMenu(UIGameState::Menu);
-
     };
 }
 
-void Widget::UdpHostList(QList<std::tuple<QString, QString, QString>> hosts) {
+void Widget::udp_host_list(QList<std::tuple<QString, QString, QString>> hosts) {
     ui->udpList->clear();
 
     QString name, ip, port;
@@ -173,9 +180,7 @@ void Widget::initMenu() {
     ui->portBox->clear();
     ui->statusDisplay->append("Game reset! Select a role to start.");
 
-
     updateUIMenu(UIGameState::Menu); // buttons
-
 }
 
 void Widget::updateUIMenu(UIGameState state) {
@@ -217,6 +222,7 @@ void Widget::on_serverConnect_clicked() {
     //_playerTypeSel = true;
     ui->statusDisplay->append("You are the server, pls enter a port.");
     ui->connectButton->setEnabled(true);
+    ui->nameBox->setEnabled(true);
     ui->ipBox->setEnabled(false);
 }
 
@@ -264,13 +270,7 @@ void Widget::on_disconnectButton_clicked() {
     ui->statusDisplay->append("Disconnected.");
     // if (_otherWin) {
 
-    //     //Widget* _windowToClose = _otherWin;
-    //     //_otherWin = nullptr;
-    //     //_windowToClose->_otherWin = nullptr; //ptr to main set to null
 
-    //     _otherWin->fromNetwork(2, "Opp disconnected",true); //fake signal from network, to disconnect the other window
-
-    // }
     // send signal to network
     emit requestDisconnect();
     initMenu();
@@ -285,8 +285,10 @@ void Widget::on_disconnectButton_clicked() {
 void Widget::gamemodeSelect() {
     QMenu *startSel = new QMenu(this);
 
+
     serverStart = new QAction("Server", this);
     clientStart = new QAction("Client", this);
+
     randStart = new QAction("Random", this);
     startSel->addAction(serverStart);
     startSel->addAction(clientStart);
@@ -456,8 +458,6 @@ void Widget::initBoard() {
 
 
 
-
-
     initPieces(gridSize);
 
     // map board onto a container
@@ -481,9 +481,9 @@ void Widget::clearBoard() {
 
 //------PIECES------
 
-UIPiece::UIPiece(QGraphicsScene *board, int gridSize, const QString &filename, int row, int col, QString type, Side colour)
-    :_row(row), _col(col), _type(type),_colour(colour)
-{
+UIPiece::UIPiece(QGraphicsScene *board, int gridSize, const QString &filename, int row, int col,
+                 QString type, Side colour)
+    : _row(row), _col(col), _type(type), _colour(colour) {
     _pieceIcon = new QGraphicsSvgItem(filename);
     board->addItem(_pieceIcon);
 
@@ -503,6 +503,7 @@ UIPiece::UIPiece(QGraphicsScene *board, int gridSize, const QString &filename, i
     _pieceIcon->setZValue(1); // on top of board
 }
 
+
 QGraphicsSvgItem* UIPiece::getIcon() const{
     return _pieceIcon;
 }
@@ -510,19 +511,20 @@ QGraphicsSvgItem* UIPiece::getIcon() const{
 void Widget::initPieces(int gridSize) {
     QList<QString> names = {"rook","knight","bishop","queen","king","bishop", "knight", "rook"};
 
-    for (int i =0; i<8;i++){
+
+    for (int i = 0; i < 8; i++) {
         QString typePiece = names.at(i);
-        QString symbol = (typePiece=="knight") ? 'N' : typePiece.at(0).toUpper();
-        //black
-        _gridPieces[0][i] = new UIPiece(board,gridSize,":/" + typePiece + "-b.svg",0,i,symbol,Side::Black);
-        _gridPieces[1][i] = new UIPiece(board,gridSize,":/pawn-b.svg",1,i,"P",Side::Black);
+        QString symbol = (typePiece == "knight") ? 'N' : typePiece.at(0).toUpper();
+        // black
+        _gridPieces[0][i] =
+            new UIPiece(board, gridSize, ":/" + typePiece + "-b.svg", 0, i, symbol, Side::Black);
+        _gridPieces[1][i] = new UIPiece(board, gridSize, ":/pawn-b.svg", 1, i, "P", Side::Black);
 
-
-        //white
-        _gridPieces[6][i] = new UIPiece(board,gridSize,":/pawn-w.svg",6,i,"P",Side::White);
-        _gridPieces[7][i] = new UIPiece(board,gridSize,":/" + typePiece + "-w.svg",7,i,symbol,Side::White);
+        // white
+        _gridPieces[6][i] = new UIPiece(board, gridSize, ":/pawn-w.svg", 6, i, "P", Side::White);
+        _gridPieces[7][i] =
+            new UIPiece(board, gridSize, ":/" + typePiece + "-w.svg", 7, i, symbol, Side::White);
     };
-
 }
 
 Side UIPiece::getSide() const {
@@ -552,10 +554,12 @@ void Widget::resizeEvent(QResizeEvent *event) {
     };
 }
 
+
 //disconnect when one window closes
 void Widget::closeEvent(QCloseEvent *event){
     QWidget::closeEvent(event);
     if(_otherWin) {
+
         on_disconnectButton_clicked();
     };
     event->accept();
@@ -576,10 +580,22 @@ void Widget::closeEvent(QCloseEvent *event){
 //     updateUIMenu(UIGameState::Playing);
 // }
 
-void Widget::onUdpItemClicked(QListWidgetItem *item) {
+void Widget::on_udpList_itemClicked(QListWidgetItem *item) {
     QStringList parts = item->text().split(" : ");
     QString ip = parts[1];
     QString port = parts[2];
     ui->ipBox->setText(ip);
     ui->portBox->setText(port);
+}
+
+void Widget::on_chatInput_returnPressed() {
+    QString message = ui->chatInput->text();
+    ui->chatInput->setText("");
+
+    if (message.length() >= 128) {
+        ui->statusDisplay->append("Sry the message is too long!");
+        return;
+    }
+    ui->statusDisplay->append("You: " + message);
+    emit sendChat(message);
 }

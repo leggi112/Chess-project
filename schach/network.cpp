@@ -9,8 +9,8 @@
 Network::Network(QObject *parent)
     : QObject(parent), _server(nullptr), _socket(nullptr), _buffer(QByteArray()),
       _lastSent(QByteArray()), _connected(false), _retries(2),
-      _validHeads{0x01, 0x02, 0x03, 0x04,
-                  0xff}, // Bei Protokolländerungen in _validHeads erstes Byte einfügen
+      _validHeads{0x01, 0x02, 0x03,
+                  0x04, 0x81, 0xff}, // Bei Protokolländerungen in _validHeads erstes Byte einfügen
       _udpSocket(nullptr) {}
 
 void Network::startServer(QString port) {
@@ -117,6 +117,7 @@ void Network::fromGame(QByteArray message) {
     }
     _lastSent = message;
     _socket->write(message);
+    _socket->flush();
 }
 
 void Network::startBroadcast(QString name, QString gamePort) {
@@ -152,6 +153,24 @@ void Network::startListeningForBc() {
     emit toGui(3, "Started listening for UDP connections", true);
 }
 
+void Network::sendChatMessage(QString message) {
+    if (message.length() > MAX_MSG_SIZE) {
+        emit toGui(4, "Message to big to send safely!", false);
+        return;
+    }
+    if (!_connected) {
+        emit toGui(4, "You should be connected to chat!", false);
+        return;
+    }
+
+    QByteArray byteMessage;
+    byteMessage.push_back(0x81);
+    byteMessage.push_back(message.length());
+    byteMessage.append(message.toUtf8());
+    _socket->write(byteMessage);
+    _socket->flush();
+}
+
 void Network::receive() {
 
     if (!_socket || _socket->state() != QAbstractSocket::ConnectedState) {
@@ -160,6 +179,7 @@ void Network::receive() {
     }
     _buffer.append(_socket->readAll());
 
+    qDebug() << _buffer.length();
     while (true) {
         if (_buffer.length() < 2) {
             return;
@@ -211,6 +231,8 @@ void Network::receive() {
             if (--_retries == 0) {
                 requestDisconnect();
             }
+        } else if (head == 0x81) {
+            emit toGui(4, message.mid(2), true);
         } else {
             _retries = 2;
             emit toGame(message);

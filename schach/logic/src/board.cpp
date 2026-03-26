@@ -2,6 +2,7 @@
 #include "move_validation.hpp"
 #include <string>
 
+// Back rank piece order for both sides
 std::array<PieceType, 8> back = {PieceType::Rook,   PieceType::Knight, PieceType::Bishop,
                                  PieceType::Queen,  PieceType::King,   PieceType::Bishop,
                                  PieceType::Knight, PieceType::Rook};
@@ -18,13 +19,9 @@ Board::Board() {
 const std::optional<Piece> &Board::at(int row, int col) const { return grid[row][col]; }
 
 bool Board::movePiece(Move move) {
-    // if (!isMoveValid(*this, move))
-    //     return false;
-    //  Put piece on target field
     grid[move.toRow][move.toCol] = grid[move.fromRow][move.fromCol];
     grid[move.fromRow][move.fromCol] = std::nullopt;
-    // Update piece attribute _move to true;
-    grid[move.toRow][move.toCol]->moved();
+    grid[move.toRow][move.toCol]->moved(); // mark piece as moved (castling / pawn double move)
     return true;
 }
 

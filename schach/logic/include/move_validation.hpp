@@ -7,31 +7,91 @@
  * @brief validate if planned move is possible
  */
 
-struct Move { ///< Merge all source and target positions in one struct for modularity
+/**
+ * @brief Struct to merge source and target positions for modularity
+ */
+struct Move {
     int fromRow, fromCol;
     int toRow, toCol;
 };
 
 class Board;
 
-bool isInbound(int toRow, int toCol); ///< Check if move is on the board
+/**
+ * @brief Check if the move is on the board
+ *
+ * @param toRow target row of move
+ * @param toCol target col of move
+ */
+bool isInbound(int toRow, int toCol);
 
-bool isMoveValid(const Board &board, Move move,
-                 std::optional<Move> lastMove); ///< Manage validation functions
+/**
+ * @brief Check if the move is valid
+ *
+ * Determine which piece validation method should be called
+ *
+ * @param board Reference to the entire board
+ * @param move struct with source and target positions
+ * @param lastMove Last move used by pawn validation at en-passant
+ */
+bool isMoveValid(const Board &board, Move move, std::optional<Move> lastMove);
 
-bool isMoveValidRaw(
-    const Board &board, Move move,
-    std::optional<Move> lastMove); ///< Extra validation to prevent infinity loop => seg-fault
+/**
+ * @brief Check if move is valid without checkmate checking
+ *
+ * Validation without simulated move to prevent segmentation-faults, caused by infinity loop
+ *
+ * @param board Reference to the entire board
+ * @param move struct with source and target positions
+ * @param lastMove Last move used by pawn validation at en-passant
+ */
+bool isMoveValidRaw(const Board &board, Move move, std::optional<Move> lastMove);
 
-bool isvalidKing(const Board &board, Move move); ///< Validate if king movement is possible
+/**
+ * @brief Validate if king move is possible
+ *
+ * @param board Reference to the entire board
+ * @param move struct with source and target position
+ */
+bool isvalidKing(const Board &board, Move move);
 
-bool isvalidQueen(const Board &board, Move move); ///< Validate if queen movement is possible
+/**
+ * @brief Validate if queen move is possible
+ *
+ * @param board Reference to the entire board
+ * @param move struct with source and target position
+ */
+bool isvalidQueen(const Board &board, Move move);
 
-bool isvalidPawn(const Board &board, Move move,
-                 std::optional<Move> lastMove); ///< Validate if pawn movement is possible
+/**
+ * @brief Validate if pawn move is possible
+ *
+ * @param board Reference to the entire board
+ * @param move struct with source and target position
+ * @param lastMove Last move to check en-passant
+ */
+bool isvalidPawn(const Board &board, Move move, std::optional<Move> lastMove);
 
-bool isvalidKnight(const Board &board, Move move); ///< Validate if knight movement is possible
+/**
+ * @brief Validate if knight move is possible
+ *
+ * @param board Reference to the entire board
+ * @param move struct with source and target position
+ */
+bool isvalidKnight(const Board &board, Move move);
 
-bool isvalidBishop(const Board &board, Move move); ///< Validate if bishop movement is possible
+/**
+ * @brief Validate if bishop move is possible
+ *
+ * @param board Reference to the entire board
+ * @param move struct with source and target position
+ */
+bool isvalidBishop(const Board &board, Move move);
 
-bool isvalidRook(const Board &board, Move move); ///< Validate if rook movement is possible
+/**
+ * @brief Validate if rook move is possible
+ *
+ * @param board Reference to the entire board
+ * @param move struct with source and target position
+ */
+bool isvalidRook(const Board &board, Move move);
