@@ -334,6 +334,15 @@ void Widget::gamemodeSelect() {
         _whodis = QRandomGenerator::global()->bounded(0, 2);
         ui->gamemodeButton->setText("Random");
     });
+
+    aiStart = new QAction("Vs. AI (You play: White)", this);
+    startSel->addAction(aiStart);
+    connect(aiStart, &QAction::triggered, this, [this]() {
+        updateUIMenu(UIGameState::Playing);
+        _whodis = 0;
+        _mySide = Side::White;
+        emit startAi();
+    })
 }
 
 void Widget::on_playButton_clicked() {

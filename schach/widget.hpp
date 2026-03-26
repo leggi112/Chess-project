@@ -1,6 +1,7 @@
 #ifndef WIDGET_HPP
 #define WIDGET_HPP
 
+#include <QBoxLayout>
 #include <QEvent>
 #include <QGraphicsItem>
 #include <QGraphicsScene>
@@ -8,10 +9,9 @@
 #include <QGraphicsView>
 #include <QListWidgetItem>
 #include <QObject>
+#include <QPushButton>
 #include <QWidget>
 #include <tuple>
-#include <QPushButton>
-#include <QBoxLayout>
 
 enum class PlayerRole : qint8 { None, Server, Client }; // None = 0, Server = 1,..
 enum class UIGameState : int { Menu, Connecting, Playing, Finished, StartSelect };
@@ -23,7 +23,6 @@ class UIPiece {
     int _col;
     QString _type; // e.g. 'P' for pawn, 'B' for bishop
     Side _colour;
-
 
   public:
     UIPiece(QGraphicsScene *board, int gridSize, const QString &filename, int row, int col,
@@ -86,6 +85,7 @@ class Widget : public QWidget {
 
     void connecting();
     void startGame(quint8 starter, quint8 groupNumber);
+    void startAi();
     void promoteTo(QString type);
 
   public slots:
@@ -117,7 +117,6 @@ class Widget : public QWidget {
     void clickBoard(int i, int j);
     QString getPcsName(QChar initial);
     void promotionBoxDisplay(quint8 tx, quint8 ty, int gridSize, Side colour);
-
 
     void on_playButton_clicked();
 
@@ -155,7 +154,6 @@ class Widget : public QWidget {
     QGraphicsView *view;
     QGraphicsRectItem *grid;
 
-
     UIPiece *_gridPieces[8][8];
     UIPiece *_selectedPiece = nullptr;
     bool _pieceSelected = false;
@@ -174,6 +172,7 @@ class Widget : public QWidget {
     QAction *serverStart;
     QAction *clientStart;
     QAction *randStart;
+    QAction *aiStart;
 
     Widget *_otherWin = nullptr;
 
