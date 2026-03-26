@@ -63,6 +63,11 @@ class GameHandler : public QObject {
      * @param aiColor Color of the ai
      */
     void enableAi(Color aiColor);
+    /**
+     * @brief Receives pawn promotion choice from UI
+     * @param piece Chosen piece as string ("queen", "rook", "bishop", "knight")
+     */
+    void pawnUpgrade(QString piece);
 
   private:
     Game _game;                    /**< Object of game logic*/

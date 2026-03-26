@@ -22,6 +22,38 @@ void GameHandler::fromGui(quint8 fx, quint8 fy, quint8 tx, quint8 ty) {
         emit checkMate(false);
     }
 
+    if (_game.state != GameState::Upgrade) {
+        auto exportMove = toByteArray(_game.exportTCPMove());
+        emit toNetwork(exportMove);
+
+        if (_aiEnabled && _game.getColor() == _aiColor) {
+            Move ai = bestMove(_game.board, 3, _aiColor);
+            _game.makeMove(ai);
+            emit toGui(QString::fromStdString(_game.toFEN()));
+            emit toNetwork(toByteArray(_game.exportTCPMove()));
+            if (_game.state == GameState::Check) {
+                emit check(true);
+            } else if (_game.state == GameState::Checkmate) {
+                emit checkMate(true);
+            }
+        }
+    }
+}
+
+void GameHandler::pawnUpgrade(QString piece) {
+    PieceType type;
+    if (piece == "queen")
+        type = PieceType::Queen;
+    else if (piece == "rook")
+        type = PieceType::Rook;
+    else if (piece == "bishop")
+        type = PieceType::Bishop;
+    else
+        type = PieceType::Knight;
+
+    _game.pawnUpgrade(type);
+
+    emit toGui(QString::fromStdString(_game.toFEN()));
     auto exportMove = toByteArray(_game.exportTCPMove());
     emit toNetwork(exportMove);
 

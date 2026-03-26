@@ -16,6 +16,7 @@ SOURCES += \
     logic/src/board.cpp \
     logic/src/game_logic.cpp \
     logic/src/move_validation.cpp \
+    logic/src/minimax.cpp \
     shared/chess_types.cpp \
     game_handler.cpp \
     udpBc.cpp
@@ -26,6 +27,8 @@ HEADERS += \
     "logic/include/board.hpp" \
     "logic/include/game_logic.hpp" \
     "logic/include/move_validation.hpp" \
+    "logic/include/minimax.hpp"\
+    "logic/include/piece_square_tables.hpp"\
     shared/chess_types.hpp \
     game_handler.hpp \
     udpBc.hpp

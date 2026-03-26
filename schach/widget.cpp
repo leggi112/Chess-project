@@ -349,6 +349,8 @@ void Widget::gamemodeSelect() {
         updateUIMenu(UIGameState::Playing);
         _whodis = 0;
         _mySide = Side::White;
+        _isMyTurn = true;
+        _enableClick = true;
         emit startAi();
     });
 }

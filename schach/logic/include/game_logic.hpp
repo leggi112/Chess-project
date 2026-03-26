@@ -4,6 +4,7 @@
 #include "move_validation.hpp"
 #include <cinttypes>
 #include <vector>
+#include <climits>
 
 /**
  * @file game_logic.hpp
