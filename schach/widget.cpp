@@ -2,6 +2,7 @@
 #include "ui_widget.h"
 #include <QDebug>
 #include <QEvent>
+#include <QGraphicsEffect>
 #include <QGraphicsItem>
 #include <QGraphicsProxyWidget>
 #include <QGraphicsScene>
@@ -10,7 +11,6 @@
 #include <QMenu>
 #include <QMessageBox>
 #include <QProcess>
-#include <QGraphicsEffect>
 
 #include <QRandomGenerator>
 #include <tuple>
@@ -111,7 +111,7 @@ void Widget::fromGame(QString currentBoard) {
         return;
 
     QString steine = blocs.at(0);
-    QString turns = blocs.at(1); // "w" or "b"
+    QString turns = blocs.at(1);  // "w" or "b"
     QString upStat = blocs.at(2); // upgrade?
 
     // turns
@@ -175,6 +175,7 @@ void Widget::fromGame(QString currentBoard) {
                         break;
                     };
                 }
+
             }
 
             if (!found) {
@@ -367,10 +368,10 @@ void Widget::on_playButton_clicked() {
     ui->statusDisplay->append(start + " moves first.");
     ui->playButton->setEnabled(false);
 
-    _isMyTurn = (_mySide == Side::White);
-    _enableClick = true;
+    _isMyTurn = false;
+    _enableClick = false;
 
-    emit startGame(_mySide == Side::White ? 0x00 : 0x01, 8);
+    emit startGame(_whodis == 0 ? 0x01 : 0x00, 8);
 }
 
 //------BOARD------
@@ -627,7 +628,6 @@ void Widget::promotionBoxDisplay(quint8 tx, quint8 ty, int gridSize, Side colour
             }
 
             _enableClick = true;
-
         });
     }
 }
