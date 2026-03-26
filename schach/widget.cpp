@@ -473,6 +473,8 @@ void Widget::initBoard() {
 }
 
 void Widget::clearBoard() {
+    _selectedPiece = nullptr;
+    _pieceSelected = false;
     for (int i =0;i<8;i++) {
         for (int j=0;j<8;j++) {
             if (_gridPieces[i][j]!=nullptr){
