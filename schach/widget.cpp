@@ -167,9 +167,13 @@ void Widget::fromGame(QString currentBoard) {
         for (int i = 0; i < 8; i++) {
             int rowP = (_mySide == Side::White) ? 7 : 0;
             UIPiece *pawnCand = _gridPieces[rowP][i];
-            if (pawnCand->getType().toUpper() == "P" && pawnCand->getSide() == _mySide) {
-                promotionBoxDisplay(rowP, i, 8, _mySide);
-                return;
+            if (pawnCand && pawnCand->getType().toUpper() == "P") {
+                if(pawnCand->getSide() == _mySide){
+                    promotionBoxDisplay(rowP, i, 8, _mySide);
+                    return;
+                };
+
+
             }
         }
     }
@@ -555,18 +559,21 @@ void Widget::promotionBoxDisplay(quint8 tx, quint8 ty, int gridSize, Side colour
     QString sideSuffix = (colour == Side::White) ? "-w" : "-b";
 
     QList<QString> opts = {"queen", "bishop", "rook", "knight"};
+    QGraphicsProxyWidget *proxy = board->addWidget(promoMenu);
+    proxy->setZValue(2);
+
 
     for (const auto &opt : opts) {
         QPushButton *btn = new QPushButton();
         btn->setIcon(QIcon(":/" + opt + sideSuffix + ".svg"));
-        btn->setFixedSize(gridSize * 5, gridSize * 5); // Scaling buttons to match grid
+        btn->setFixedSize(gridSize * 5, gridSize * 5);
         btn->setIconSize(QSize(gridSize * 4, gridSize * 4));
         layout->addWidget(btn);
 
         connect(btn, &QPushButton::clicked, this, [this, tx, ty, opt, promoMenu]() {
             emit promoteTo(opt);
 
-            emit sendMove(_fx, _fy, tx, ty);
+            //emit sendMove(_fx, _fy, tx, ty);
 
             board->removeItem(promoMenu->graphicsProxyWidget());
             promoMenu->deleteLater();
@@ -574,8 +581,8 @@ void Widget::promotionBoxDisplay(quint8 tx, quint8 ty, int gridSize, Side colour
         });
     }
 
-    QGraphicsProxyWidget *proxy = board->addWidget(promoMenu);
-    proxy->setZValue(100);
+
+
 
     qreal sceneX = ty * gridSize;
     qreal sceneY = (7 - tx) * gridSize;
@@ -586,7 +593,7 @@ void Widget::promotionBoxDisplay(quint8 tx, quint8 ty, int gridSize, Side colour
         proxy->setPos(sceneX, sceneY - (gridSize * 3));
     }
     promoMenu->show();
-    _enableClick = false;
+
 }
 
 //------STATUS BOX------
@@ -653,5 +660,5 @@ void Widget::onCheckMate(bool self) {
 }
 void Widget::on_pushButton_clicked() {
     _mySide = Side::White;
-    this->fromGame("RNBQKBNR/P0PPPPPP/00000000/00000000/00000000/00pn0000/p0pppppp/rPbqkbnr w u");
+    this->fromGame("RNBQKBNR/P0PPPPPP/00000000/00000000/00000000/00pn0000/pPpppppp/r0bqkbnr w r");
 }
