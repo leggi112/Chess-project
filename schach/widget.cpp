@@ -160,7 +160,7 @@ void Widget::fromGame(QString currentBoard) {
         _enableClick = false;
 
         if (_isMyTurn) {
-            int rowP = (_mySide == Side::White) ? 0 : 7; //cus 0 is the top, 7 is bottom
+            int rowP = (_mySide == Side::White) ? 0 : 7; // cus 0 is the top, 7 is bottom
             bool found = false;
             // grid search -> find the pawn
             for (int i = 0; i < 8; i++) {
@@ -175,7 +175,6 @@ void Widget::fromGame(QString currentBoard) {
                         break;
                     };
                 }
-
             }
 
             if (!found) {
@@ -185,7 +184,6 @@ void Widget::fromGame(QString currentBoard) {
             ui->statusDisplay->append("Wait wait wait, opp is promoting a pawn!");
         }
     }
-
 }
 
 QString Widget::getPcsName(QChar initial) {
@@ -395,13 +393,13 @@ void Widget::clickBoard(int i, int j) {
     quint8 j8 = static_cast<quint8>(j);
     if (!_pieceSelected) {
         UIPiece *clickedPiece = _gridPieces[i][j];
-        clickedPiece->highlightBorder();
-
-        qDebug() << "Piece not selected: " << _fx << "," << _fy << "," << (7 - i8) << "," << j8;
         if (clickedPiece == nullptr) {
             ui->statusDisplay->append("Click on a Piece!");
             return;
         }
+        clickedPiece->highlightBorder();
+
+        qDebug() << "Piece not selected: " << _fx << "," << _fy << "," << (7 - i8) << "," << j8;
 
         if (_mySide != clickedPiece->getSide()) {
             ui->statusDisplay->append("This is not your piece!");
@@ -612,18 +610,17 @@ void Widget::promotionBoxDisplay(quint8 tx, quint8 ty, int gridSize, Side colour
 
             // get rid of the menu
             for (QGraphicsItem *item : board->items()) {
-                if (item->zValue()>=1998){
+                if (item->zValue() >= 1998) {
                     item->setVisible(false);
                     item->setEnabled(false);
                     board->removeItem(item);
 
-                    //avoid seg fault
-                    if (QObject *obj = dynamic_cast<QObject*>(item)){
+                    // avoid seg fault
+                    if (QObject *obj = dynamic_cast<QObject *>(item)) {
                         obj->deleteLater();
                     } else {
                         delete item;
                     }
-
                 }
             }
 

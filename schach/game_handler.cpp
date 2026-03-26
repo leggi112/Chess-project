@@ -12,12 +12,11 @@ void GameHandler::fromGui(quint8 fx, quint8 fy, quint8 tx, quint8 ty) {
     qDebug() << "Attempt: from " << fx << fy << "to" << tx << ty;
     _game.makeMove(move);
 
-
     QString newBoard = QString::fromStdString(_game.toFEN());
     qDebug() << "Logic state after move: " << newBoard.split(" ").last();
     emit toGui(newBoard);
     if (_game.state == GameState::Upgrade) {
-        qDebug() <<"Promotion in progress...";
+        qDebug() << "Promotion in progress...";
         return;
     };
 
@@ -26,7 +25,6 @@ void GameHandler::fromGui(quint8 fx, quint8 fy, quint8 tx, quint8 ty) {
     } else if (_game.state == GameState::Checkmate) {
         emit checkMate(false);
     }
-
 
     if (_game.state != GameState::Upgrade) {
         auto exportMove = toByteArray(_game.exportTCPMove());
@@ -44,8 +42,6 @@ void GameHandler::fromGui(quint8 fx, quint8 fy, quint8 tx, quint8 ty) {
             }
         }
     }
-
-
 }
 
 void GameHandler::pawnUpgrade(QString piece) {
@@ -64,14 +60,23 @@ void GameHandler::pawnUpgrade(QString piece) {
     emit toNetwork(exportMove);
     emit toGui(QString::fromStdString(_game.toFEN()));
 
-
+    if (_game.state == GameState::Check) {
+        emit check(false);
+    } else if (_game.state == GameState::Checkmate) {
+        emit checkMate(false);
+    }
 
     if (_aiEnabled && _game.getColor() == _aiColor) {
-        // Move ai = bestMove(_game.board, 3, _aiColor);
-        //_game.makeMove(ai);
+        Move ai = bestMove(_game.board, 3, _aiColor);
+        _game.makeMove(ai);
 
         emit toNetwork(toByteArray(_game.exportTCPMove()));
         emit toGui(QString::fromStdString(_game.toFEN()));
+        if (_game.state == GameState::Check) {
+            emit check(true);
+        } else if (_game.state == GameState::Checkmate) {
+            emit checkMate(true);
+        }
     }
 }
 
