@@ -6,5 +6,8 @@ var searchData=
   ['failednopiece_3',['FailedNoPiece',['../game__logic_8hpp.html#a7899b65f1ea0f655e4bbf8d2a5714285ab1a8b3180b9891cada05b42618464e6c',1,'game_logic.hpp']]],
   ['failednotcheckmate_4',['FailedNotCheckMate',['../game__logic_8hpp.html#a7899b65f1ea0f655e4bbf8d2a5714285a7536413951b5cf227d2bcc1780fa5a22',1,'game_logic.hpp']]],
   ['failednotyourturn_5',['FailedNotYourTurn',['../game__logic_8hpp.html#a7899b65f1ea0f655e4bbf8d2a5714285af52010871bbcc470b3e7ac81a407c3d9',1,'game_logic.hpp']]],
-  ['findking_6',['findKing',['../game__logic_8hpp.html#a83722630c3954b940b37b288be66dbdc',1,'game_logic.cpp']]]
+  ['findking_6',['findKing',['../game__logic_8hpp.html#a83722630c3954b940b37b288be66dbdc',1,'game_logic.cpp']]],
+  ['fromgame_7',['fromGame',['../class_network.html#aa030b85812c6f44b2dd1474e74188972',1,'Network']]],
+  ['fromgui_8',['fromGui',['../class_game_handler.html#a60cf4aaa7df35d17817fd4a472c78a91',1,'GameHandler']]],
+  ['fromnetwork_9',['fromNetwork',['../class_game_handler.html#aae72a9f6c756daab42a036286e529b29',1,'GameHandler::fromNetwork()'],['../class_widget.html#a609f28c253b9908920b4ab1c832e14f5',1,'Widget::fromNetwork()']]]
 ];

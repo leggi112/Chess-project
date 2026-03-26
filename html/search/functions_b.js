@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['tcptovector_0',['TCPToVector',['../class_game.html#a8e27ba4d2152639bac7a17ed1e7cb5fd',1,'Game']]],
-  ['tofen_1',['toFEN',['../class_board.html#ab2c295a70e0705a584f7c3cfd0f2222b',1,'Board::toFEN()'],['../class_game.html#a4be0bbfc29c68aec37e61626ebfe1414',1,'Game::toFEN()']]]
+  ['requestdisconnect_0',['requestDisconnect',['../class_network.html#ae4bb56f598489165e8b29a683d147037',1,'Network::requestDisconnect()'],['../class_widget.html#a17da2f4d2b6cc7b98a35bfd92084fb79',1,'Widget::requestDisconnect()']]]
 ];

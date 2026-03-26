@@ -9,38 +9,39 @@ Inheritance diagram for Widget:\+\begin{figure}[H]
 \doxysubsubsection*{Public Slots}
 \begin{DoxyCompactItemize}
 \item
-\Hypertarget{class_widget_a609f28c253b9908920b4ab1c832e14f5}\label{class_widget_a609f28c253b9908920b4ab1c832e14f5}
-void {\bfseries from\+Network} (qint8 type, QString message, bool positive)
+void \doxymbox{\hyperlink{class_widget_a609f28c253b9908920b4ab1c832e14f5}{from\+Network}} (qint8 type, QString message, bool positive)
+\begin{DoxyCompactList}\small\item\em Receives data from \doxylink{class_network}{Network}. \end{DoxyCompactList}\item
+\Hypertarget{class_widget_a2b16cddd22f2ad14c69c10b885f7afda}\label{class_widget_a2b16cddd22f2ad14c69c10b885f7afda}
+void {\bfseries from\+Game} (QString current\+Board)
 \item
-\Hypertarget{class_widget_a755b7a8902de7ec2bbafdf03d7784a71}\label{class_widget_a755b7a8902de7ec2bbafdf03d7784a71}
-void {\bfseries Udp\+Host\+List} (QList$<$ std::\+tuple$<$ QString, QString, QString $>$ $>$ hosts)
+\Hypertarget{class_widget_a09e2bc0e247764ffa01ef4da834e7b8a}\label{class_widget_a09e2bc0e247764ffa01ef4da834e7b8a}
+void {\bfseries udp\+\_\+host\+\_\+list} (QList$<$ std::\+tuple$<$ QString, QString, QString $>$ $>$ hosts)
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Signals}
 \begin{DoxyCompactItemize}
 \item
-\Hypertarget{class_widget_a8149e9f17cd3636fa7ebdfdf523cc363}\label{class_widget_a8149e9f17cd3636fa7ebdfdf523cc363}
-void {\bfseries start\+Server} (QString port)
-\item
-\Hypertarget{class_widget_a3f16cc289f55d0c4b3430de811618e1e}\label{class_widget_a3f16cc289f55d0c4b3430de811618e1e}
-void {\bfseries start\+Client} (QString ip, QString port)
-\item
-\Hypertarget{class_widget_a7a88a12c737dd98784fc9fab37001403}\label{class_widget_a7a88a12c737dd98784fc9fab37001403}
-void {\bfseries start\+Udp\+Server} (QString name, QString gameport)
-\item
+void \doxymbox{\hyperlink{class_widget_a8149e9f17cd3636fa7ebdfdf523cc363}{start\+Server}} (QString port)
+\begin{DoxyCompactList}\small\item\em Signal to \doxylink{class_network}{Network} to start a TCP server. \end{DoxyCompactList}\item
+void \doxymbox{\hyperlink{class_widget_a3f16cc289f55d0c4b3430de811618e1e}{start\+Client}} (QString ip, QString port)
+\begin{DoxyCompactList}\small\item\em Signal to \doxylink{class_network}{Network} to try to connect to a server. \end{DoxyCompactList}\item
+void \doxymbox{\hyperlink{class_widget_a7a88a12c737dd98784fc9fab37001403}{start\+Udp\+Server}} (QString name, QString gameport)
+\begin{DoxyCompactList}\small\item\em Signal to \doxylink{class_network}{Network} to start a UDP broadcast. \end{DoxyCompactList}\item
 \Hypertarget{class_widget_af33d7481bbc58a998799eac8673e5be8}\label{class_widget_af33d7481bbc58a998799eac8673e5be8}
 void {\bfseries start\+Udp\+Client} ()
-\item
+\begin{DoxyCompactList}\small\item\em Starts a UDP listener in \doxylink{class_network}{Network}. \end{DoxyCompactList}\item
 \Hypertarget{class_widget_a17da2f4d2b6cc7b98a35bfd92084fb79}\label{class_widget_a17da2f4d2b6cc7b98a35bfd92084fb79}
 void {\bfseries request\+Disconnect} ()
-\item
-\Hypertarget{class_widget_a3d376b2144c00858267b8c51b884216f}\label{class_widget_a3d376b2144c00858267b8c51b884216f}
-void {\bfseries send\+Move} (quint8, quint8, quint8, quint8)
-\item
+\begin{DoxyCompactList}\small\item\em Requests the \doxylink{class_network}{Network} to disconnect. \end{DoxyCompactList}\item
+\Hypertarget{class_widget_a226f1b2a55c33bcf3bc191e00aebed1f}\label{class_widget_a226f1b2a55c33bcf3bc191e00aebed1f}
+void {\bfseries send\+Move} (quint8 fx, quint8 fy, quint8 tx, quint8 ty)
+\begin{DoxyCompactList}\small\item\em Sends players move to the logic. \end{DoxyCompactList}\item
+void \doxymbox{\hyperlink{class_widget_a986e99faea03902239135d82fc2c3d21}{send\+Chat}} (QString message)
+\begin{DoxyCompactList}\small\item\em Sends a chat message from the player to the \doxylink{class_network}{Network}. \end{DoxyCompactList}\item
 \Hypertarget{class_widget_a424603b0117208db72fa595ca0095569}\label{class_widget_a424603b0117208db72fa595ca0095569}
 void {\bfseries connecting} ()
 \item
-\Hypertarget{class_widget_ae08a3d01e758ccb601b504f6eaa73567}\label{class_widget_ae08a3d01e758ccb601b504f6eaa73567}
-void {\bfseries start\+Game} ()
+\Hypertarget{class_widget_a5f2c92a027e40a19f670e7a1ace5d5df}\label{class_widget_a5f2c92a027e40a19f670e7a1ace5d5df}
+void {\bfseries start\+Game} (quint8 starter, quint8 group\+Number)
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}
@@ -63,6 +64,94 @@ void {\bfseries show\+Event} (QShow\+Event \texorpdfstring{$\ast$}{*}event) over
 \Hypertarget{class_widget_af87d3726814476769c1a0cb49cb1b388}\label{class_widget_af87d3726814476769c1a0cb49cb1b388}
 void {\bfseries close\+Event} (QClose\+Event \texorpdfstring{$\ast$}{*}event) override
 \end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{class_widget_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_widget_a609f28c253b9908920b4ab1c832e14f5}\index{Widget@{Widget}!fromNetwork@{fromNetwork}}
+\index{fromNetwork@{fromNetwork}!Widget@{Widget}}
+\doxysubsubsection{\texorpdfstring{fromNetwork}{fromNetwork}}
+{\footnotesize\ttfamily \label{class_widget_a609f28c253b9908920b4ab1c832e14f5}
+void Widget::\+from\+Network (\begin{DoxyParamCaption}\item[{qint8}]{type}{, }\item[{QString}]{message}{, }\item[{bool}]{positive}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Receives data from \doxylink{class_network}{Network}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em type} & Type of messag:\+ 1:\+connect, 2:\+ disconnect, 3:\+ udp, 4:\+ chat \\
+\hline
+{\em message} & QString \\
+\hline
+{\em positive} & Returns if the message is intened or an error/\+something unexpected \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_widget_a986e99faea03902239135d82fc2c3d21}\index{Widget@{Widget}!sendChat@{sendChat}}
+\index{sendChat@{sendChat}!Widget@{Widget}}
+\doxysubsubsection{\texorpdfstring{sendChat}{sendChat}}
+{\footnotesize\ttfamily \label{class_widget_a986e99faea03902239135d82fc2c3d21}
+void Widget::\+send\+Chat (\begin{DoxyParamCaption}\item[{QString}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Sends a chat message from the player to the \doxylink{class_network}{Network}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em message} & \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_widget_a3f16cc289f55d0c4b3430de811618e1e}\index{Widget@{Widget}!startClient@{startClient}}
+\index{startClient@{startClient}!Widget@{Widget}}
+\doxysubsubsection{\texorpdfstring{startClient}{startClient}}
+{\footnotesize\ttfamily \label{class_widget_a3f16cc289f55d0c4b3430de811618e1e}
+void Widget::\+start\+Client (\begin{DoxyParamCaption}\item[{QString}]{ip}{, }\item[{QString}]{port}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Signal to \doxylink{class_network}{Network} to try to connect to a server.
+
+
+\begin{DoxyParams}{Parameters}
+{\em ip} & IP of the server \\
+\hline
+{\em port} & Port of the Server \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_widget_a8149e9f17cd3636fa7ebdfdf523cc363}\index{Widget@{Widget}!startServer@{startServer}}
+\index{startServer@{startServer}!Widget@{Widget}}
+\doxysubsubsection{\texorpdfstring{startServer}{startServer}}
+{\footnotesize\ttfamily \label{class_widget_a8149e9f17cd3636fa7ebdfdf523cc363}
+void Widget::\+start\+Server (\begin{DoxyParamCaption}\item[{QString}]{port}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Signal to \doxylink{class_network}{Network} to start a TCP server.
+
+
+\begin{DoxyParams}{Parameters}
+{\em port} & Port the server listens on \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_widget_a7a88a12c737dd98784fc9fab37001403}\index{Widget@{Widget}!startUdpServer@{startUdpServer}}
+\index{startUdpServer@{startUdpServer}!Widget@{Widget}}
+\doxysubsubsection{\texorpdfstring{startUdpServer}{startUdpServer}}
+{\footnotesize\ttfamily \label{class_widget_a7a88a12c737dd98784fc9fab37001403}
+void Widget::\+start\+Udp\+Server (\begin{DoxyParamCaption}\item[{QString}]{name}{, }\item[{QString}]{gameport}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Signal to \doxylink{class_network}{Network} to start a UDP broadcast.
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & Shown name of the server \\
+\hline
+{\em gameport} & TCP port to connect to the game \\
+\hline
+\end{DoxyParams}
 
 
 The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}

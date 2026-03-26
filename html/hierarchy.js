@@ -1,5 +1,6 @@
 var hierarchy =
 [
+    [ "Behaviour", "class_behaviour.html", null ],
     [ "Board", "class_board.html", null ],
     [ "Game", "class_game.html", null ],
     [ "Move", "struct_move.html", null ],

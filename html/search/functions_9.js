@@ -1,6 +1,4 @@
 var searchData=
 [
-  ['pawnupgrade_0',['pawnUpgrade',['../class_game.html#a92edb33240061d50b8ab77d4dc1a0e53',1,'Game']]],
-  ['piece_1',['Piece',['../class_piece.html#a0c3b17b7fb720720ea4977166c62783c',1,'Piece']]],
-  ['promotepawn_2',['promotePawn',['../class_board.html#aa4cbb8397aed250d280cd95768ee9c17',1,'Board']]]
+  ['network_0',['Network',['../class_network.html#a0b2a0282570fcc47174e80030d0672e9',1,'Network']]]
 ];

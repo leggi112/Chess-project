@@ -8,28 +8,28 @@
 \DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{game__logic_8hpp}{game\_logic.hpp}}"{}}}
 \DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <QObject>}}
 \DoxyCodeLine{00006\ }
-\DoxyCodeLine{00007\ \textcolor{keyword}{class\ }GameHandler\ :\ \textcolor{keyword}{public}\ QObject\ \{}
-\DoxyCodeLine{00008\ \ \ \ \ Q\_OBJECT}
-\DoxyCodeLine{00009\ }
-\DoxyCodeLine{00010\ \ \ \textcolor{keyword}{public}:}
-\DoxyCodeLine{00011\ \ \ \ \ GameHandler(QObject\ *parent\ =\ \textcolor{keyword}{nullptr});}
-\DoxyCodeLine{00012\ \ \ \ \ \string~GameHandler()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_game_handler_adad0b640201750721a287430ea131e54}{GameHandler}}\ :\ \textcolor{keyword}{public}\ QObject\ \{}
+\DoxyCodeLine{00012\ \ \ \ \ Q\_OBJECT}
 \DoxyCodeLine{00013\ }
-\DoxyCodeLine{00014\ \ \ signals:}
-\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keywordtype}{void}\ toGui(QString\ currentBoard);}
-\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keywordtype}{void}\ toNetwork(QByteArray\ message);}
-\DoxyCodeLine{00017\ }
-\DoxyCodeLine{00018\ \ \ \textcolor{keyword}{public}\ slots:}
-\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{void}\ start();\ \textcolor{comment}{//\ TODO}}
-\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{void}\ fromGui(quint8\ fx,\ quint8\ fy,\ quint8\ tx,\ quint8\ ty);}
-\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{void}\ fromNetwork(QByteArray\ message);}
-\DoxyCodeLine{00022\ }
-\DoxyCodeLine{00023\ \ \ \textcolor{keyword}{private}:}
-\DoxyCodeLine{00024\ \ \ \ \ \doxymbox{\hyperlink{class_game}{Game}}\ \_game;}
-\DoxyCodeLine{00025\ }
-\DoxyCodeLine{00026\ \ \ \ \ std::vector<uint8\_t>\ toVector(QByteArray\ input)\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00027\ \ \ \ \ QByteArray\ toByteArray(std::vector<uint8\_t>\ input)\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00028\ \};}
-\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00014\ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00019\ \ \ \ \ \doxymbox{\hyperlink{class_game_handler_adad0b640201750721a287430ea131e54}{GameHandler}}(QObject\ *parent\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00023\ \ \ \ \ \doxymbox{\hyperlink{class_game_handler_a8cc0cd8b7912d7a9ddfb26003b0c4b9b}{\string~GameHandler}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ signals:}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_game_handler_a328a9e23d6cd233f6c3b337e3cfbeb42}{toGui}}(QString\ currentBoard);}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_game_handler_acd3c9b3199b938762b9fdf5979cdda0a}{toNetwork}}(QByteArray\ message);}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \textcolor{keyword}{public}\ slots:}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_game_handler_a3576cb98795ec865ccf5350e4ce39ee4}{start}}(quint8\ starter,\ quint8\ groupNumber);}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_game_handler_a60cf4aaa7df35d17817fd4a472c78a91}{fromGui}}(quint8\ fx,\ quint8\ fy,\ quint8\ tx,\ quint8\ ty);}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_game_handler_aae72a9f6c756daab42a036286e529b29}{fromNetwork}}(QByteArray\ message);}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00057\ \ \ \ \ \doxymbox{\hyperlink{class_game}{Game}}\ \_game;\ }
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00064\ \ \ \ \ std::vector<uint8\_t>\ toVector(QByteArray\ input)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00070\ \ \ \ \ QByteArray\ toByteArray(std::vector<uint8\_t>\ input)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00071\ \};}
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#endif}}
 
 \end{DoxyCode}
