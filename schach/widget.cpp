@@ -10,6 +10,7 @@
 #include <QMenu>
 #include <QMessageBox>
 #include <QProcess>
+#include <QGraphicsEffect>
 
 #include <QRandomGenerator>
 #include <tuple>
@@ -385,6 +386,7 @@ void Widget::clickBoard(int i, int j) {
     quint8 j8 = static_cast<quint8>(j);
     if (!_pieceSelected) {
         UIPiece *clickedPiece = _gridPieces[i][j];
+        clickedPiece->highlightBorder();
 
         qDebug() << "Piece not selected: " << _fx << "," << _fy << "," << (7 - i8) << "," << j8;
         if (clickedPiece == nullptr) {
@@ -541,9 +543,13 @@ void Widget::initPieces(int gridSize) {
 
 Side UIPiece::getSide() const { return _colour; }
 QString UIPiece::getType() const { return _type; }
+
 void UIPiece::highlightBorder() const {
-    _pieceIcon
+    QGraphicsRectItem* high = new QGraphicsRectItem(_pieceIcon->boundingRect(),_pieceIcon);
+    high->setBrush(QColor(74,100,48,100));
+    high->setPen(Qt::NoPen);
 }
+
 void Widget::promotionBoxDisplay(quint8 tx, quint8 ty, int gridSize, Side colour) {
     QString colourName = (colour == Side::White) ? "-w" : "-b";
     QList<QString> opts = {"queen", "rook", "bishop", "knight"};
