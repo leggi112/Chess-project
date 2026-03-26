@@ -541,7 +541,9 @@ void Widget::initPieces(int gridSize) {
 
 Side UIPiece::getSide() const { return _colour; }
 QString UIPiece::getType() const { return _type; }
-
+void UIPiece::highlightBorder() const {
+    _pieceIcon
+}
 void Widget::promotionBoxDisplay(quint8 tx, quint8 ty, int gridSize, Side colour) {
     QString colourName = (colour == Side::White) ? "-w" : "-b";
     QList<QString> opts = {"queen", "rook", "bishop", "knight"};

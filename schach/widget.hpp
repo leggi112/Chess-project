@@ -31,6 +31,7 @@ class UIPiece {
     void movePiece(int row, int col);
     QGraphicsSvgItem *getIcon() const;
     Side getSide() const;
+    void highlightBorder() const;
 };
 
 QT_BEGIN_NAMESPACE
