@@ -352,7 +352,7 @@ void Widget::gamemodeSelect() {
         _whodis = 0;
         _mySide = Side::White;
         emit startAi();
-    })
+    });
 }
 
 void Widget::on_playButton_clicked() {
