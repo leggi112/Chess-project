@@ -1,5 +1,14 @@
 \doxysection{Network Class Reference}
 \hypertarget{class_network}{}\label{class_network}\index{Network@{Network}}
+
+
+Wrapper for server and client function.
+
+
+
+
+{\ttfamily \+\#include $<$network.\+hpp$>$}
+
 Inheritance diagram for Network:\+\begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -9,42 +18,221 @@ Inheritance diagram for Network:\+\begin{figure}[H]
 \doxysubsubsection*{Public Slots}
 \begin{DoxyCompactItemize}
 \item
-\Hypertarget{class_network_a7c3d244678d0a0abf61db4704b55d8cc}\label{class_network_a7c3d244678d0a0abf61db4704b55d8cc}
-void {\bfseries start\+Server} (QString port)
-\item
-\Hypertarget{class_network_ad5eed7c8b76b35316158127cb8d00272}\label{class_network_ad5eed7c8b76b35316158127cb8d00272}
-void {\bfseries start\+Client} (QString ip, QString port)
-\item
+void \doxymbox{\hyperlink{class_network_a7c3d244678d0a0abf61db4704b55d8cc}{start\+Server}} (QString port)
+\begin{DoxyCompactList}\small\item\em Initializes the object as a TCP server. \end{DoxyCompactList}\item
+void \doxymbox{\hyperlink{class_network_ad5eed7c8b76b35316158127cb8d00272}{start\+Client}} (QString ip, QString port)
+\begin{DoxyCompactList}\small\item\em start\+Client Initializes the object as a TCP client \end{DoxyCompactList}\item
 \Hypertarget{class_network_ae4bb56f598489165e8b29a683d147037}\label{class_network_ae4bb56f598489165e8b29a683d147037}
 void {\bfseries request\+Disconnect} ()
-\item
-\Hypertarget{class_network_aa030b85812c6f44b2dd1474e74188972}\label{class_network_aa030b85812c6f44b2dd1474e74188972}
-void {\bfseries from\+Game} (QByte\+Array message)
-\item
-\Hypertarget{class_network_a069c2fb4252897c311840e50469cfbe1}\label{class_network_a069c2fb4252897c311840e50469cfbe1}
-void {\bfseries start\+Broadcast} (QString name, QString game\+Port)
-\item
+\begin{DoxyCompactList}\small\item\em Closes the connection to the other client/\+server. \end{DoxyCompactList}\item
+void \doxymbox{\hyperlink{class_network_aa030b85812c6f44b2dd1474e74188972}{from\+Game}} (QByte\+Array message)
+\begin{DoxyCompactList}\small\item\em Receives moves from game to send them. \end{DoxyCompactList}\item
+void \doxymbox{\hyperlink{class_network_a069c2fb4252897c311840e50469cfbe1}{start\+Broadcast}} (QString name, QString game\+Port)
+\begin{DoxyCompactList}\small\item\em Starts a UDP broadcast for connection. \end{DoxyCompactList}\item
 \Hypertarget{class_network_a057517f17f8a1317630b9cc8dc45bacb}\label{class_network_a057517f17f8a1317630b9cc8dc45bacb}
 void {\bfseries start\+Listening\+For\+Bc} ()
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Starts the UDP socket to listens for UDP broadcasts. \end{DoxyCompactList}\item
+void \doxymbox{\hyperlink{class_network_a4f790676fb8c437462e3244053789381}{send\+Chat\+Message}} (QString message)
+\begin{DoxyCompactList}\small\item\em Writes a chat message to socket. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Signals}
 \begin{DoxyCompactItemize}
 \item
-\Hypertarget{class_network_a67a812f773bfa005b68e34262612856f}\label{class_network_a67a812f773bfa005b68e34262612856f}
-void {\bfseries to\+Gui} (qint8 type, QString message, bool positive)
-\item
-\Hypertarget{class_network_a129d8025e65baa590bce6a999b7c32ce}\label{class_network_a129d8025e65baa590bce6a999b7c32ce}
-void {\bfseries to\+Game} (QByte\+Array message)
-\item
-\Hypertarget{class_network_acd698484e1516e7f8c8a825181135844}\label{class_network_acd698484e1516e7f8c8a825181135844}
-void {\bfseries Udp\+Hosts\+To\+Gui} (QList$<$ std::\+tuple$<$ QString, QString, QString $>$ $>$ hosts)
-\end{DoxyCompactItemize}
+void \doxymbox{\hyperlink{class_network_a67a812f773bfa005b68e34262612856f}{to\+Gui}} (qint8 type, QString message, bool positive)
+\begin{DoxyCompactList}\small\item\em Sends statuscodes and messages to the UI. \end{DoxyCompactList}\item
+void \doxymbox{\hyperlink{class_network_a129d8025e65baa590bce6a999b7c32ce}{to\+Game}} (QByte\+Array message)
+\begin{DoxyCompactList}\small\item\em Sends the received messages to the logic handler. \end{DoxyCompactList}\item
+void \doxymbox{\hyperlink{class_network_acd698484e1516e7f8c8a825181135844}{Udp\+Hosts\+To\+Gui}} (QList$<$ std::\+tuple$<$ QString, QString, QString $>$ $>$ hosts)
+\begin{DoxyCompactList}\small\item\em Sends the found UDP connections to UI. \end{DoxyCompactList}\item
+void \doxymbox{\hyperlink{class_network_af7af6963dcc805ae33accda1023f259c}{incomming\+Chat\+Message}} (QString message)
+\begin{DoxyCompactList}\small\item\em Sends incoming chat messages to UI. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}
 \item
-\Hypertarget{class_network_a0b2a0282570fcc47174e80030d0672e9}\label{class_network_a0b2a0282570fcc47174e80030d0672e9}
-{\bfseries Network} (QObject \texorpdfstring{$\ast$}{*}parent=nullptr)
-\end{DoxyCompactItemize}
+\doxymbox{\hyperlink{class_network_a0b2a0282570fcc47174e80030d0672e9}{Network}} (QObject \texorpdfstring{$\ast$}{*}parent=nullptr)
+\begin{DoxyCompactList}\small\item\em Constructs a \doxylink{class_network}{Network} object. \end{DoxyCompactList}\item
+\doxymbox{\hyperlink{class_network_ac5138f30f4a492ea6967d18a3ebd1b0f}{\texorpdfstring{$\sim$}{\string~}\+Network}} ()=default
+\begin{DoxyCompactList}\small\item\em Destructs the object. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Wrapper for server and client function.
+
+\label{doc-constructors}
+\Hypertarget{class_network_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_network_a0b2a0282570fcc47174e80030d0672e9}\index{Network@{Network}!Network@{Network}}
+\index{Network@{Network}!Network@{Network}}
+\doxysubsubsection{\texorpdfstring{Network()}{Network()}}
+{\footnotesize\ttfamily \label{class_network_a0b2a0282570fcc47174e80030d0672e9}
+Network::\+\+Network (\begin{DoxyParamCaption}\item[{QObject \texorpdfstring{$\ast$}{*}}]{parent}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Constructs a \doxylink{class_network}{Network} object.
+
+
+\begin{DoxyParams}{Parameters}
+{\em parent} & pointer to parent QObject \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_network_ac5138f30f4a492ea6967d18a3ebd1b0f}\index{Network@{Network}!````~Network@{\texorpdfstring{$\sim$}{\string~}Network}}
+\index{````~Network@{\texorpdfstring{$\sim$}{\string~}Network}!Network@{Network}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}Network()}{\string~Network()}}
+{\footnotesize\ttfamily \label{class_network_ac5138f30f4a492ea6967d18a3ebd1b0f}
+Network::\+\texorpdfstring{$\sim$}{\string~}\+Network (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Destructs the object.
+
+Needed by QObjects memory management
+
+\label{doc-func-members}
+\Hypertarget{class_network_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_network_aa030b85812c6f44b2dd1474e74188972}\index{Network@{Network}!fromGame@{fromGame}}
+\index{fromGame@{fromGame}!Network@{Network}}
+\doxysubsubsection{\texorpdfstring{fromGame}{fromGame}}
+{\footnotesize\ttfamily \label{class_network_aa030b85812c6f44b2dd1474e74188972}
+void Network::\+from\+Game (\begin{DoxyParamCaption}\item[{QByte\+Array}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Receives moves from game to send them.
+
+
+\begin{DoxyParams}{Parameters}
+{\em message} & Protocol conform message from game \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_network_af7af6963dcc805ae33accda1023f259c}\index{Network@{Network}!incommingChatMessage@{incommingChatMessage}}
+\index{incommingChatMessage@{incommingChatMessage}!Network@{Network}}
+\doxysubsubsection{\texorpdfstring{incommingChatMessage}{incommingChatMessage}}
+{\footnotesize\ttfamily \label{class_network_af7af6963dcc805ae33accda1023f259c}
+void Network::\+incomming\+Chat\+Message (\begin{DoxyParamCaption}\item[{QString}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Sends incoming chat messages to UI.
+
+
+\begin{DoxyParams}{Parameters}
+{\em message} & \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_network_a4f790676fb8c437462e3244053789381}\index{Network@{Network}!sendChatMessage@{sendChatMessage}}
+\index{sendChatMessage@{sendChatMessage}!Network@{Network}}
+\doxysubsubsection{\texorpdfstring{sendChatMessage}{sendChatMessage}}
+{\footnotesize\ttfamily \label{class_network_a4f790676fb8c437462e3244053789381}
+void Network::\+send\+Chat\+Message (\begin{DoxyParamCaption}\item[{QString}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Writes a chat message to socket.
+
+
+\begin{DoxyParams}{Parameters}
+{\em The} & chat message (max length = MAX\+\_\+\+MESSAGE\+\_\+\+LENGTH) \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_network_a069c2fb4252897c311840e50469cfbe1}\index{Network@{Network}!startBroadcast@{startBroadcast}}
+\index{startBroadcast@{startBroadcast}!Network@{Network}}
+\doxysubsubsection{\texorpdfstring{startBroadcast}{startBroadcast}}
+{\footnotesize\ttfamily \label{class_network_a069c2fb4252897c311840e50469cfbe1}
+void Network::\+start\+Broadcast (\begin{DoxyParamCaption}\item[{QString}]{name}{, }\item[{QString}]{game\+Port}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Starts a UDP broadcast for connection.
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & Name the Server chose \\
+\hline
+{\em game\+Port} & TCP port the server listens on \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_network_ad5eed7c8b76b35316158127cb8d00272}\index{Network@{Network}!startClient@{startClient}}
+\index{startClient@{startClient}!Network@{Network}}
+\doxysubsubsection{\texorpdfstring{startClient}{startClient}}
+{\footnotesize\ttfamily \label{class_network_ad5eed7c8b76b35316158127cb8d00272}
+void Network::\+start\+Client (\begin{DoxyParamCaption}\item[{QString}]{ip}{, }\item[{QString}]{port}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+start\+Client Initializes the object as a TCP client
+
+
+\begin{DoxyParams}{Parameters}
+{\em ip} & Address of the server to connect to \\
+\hline
+{\em port} & Port of the server to connect to \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_network_a7c3d244678d0a0abf61db4704b55d8cc}\index{Network@{Network}!startServer@{startServer}}
+\index{startServer@{startServer}!Network@{Network}}
+\doxysubsubsection{\texorpdfstring{startServer}{startServer}}
+{\footnotesize\ttfamily \label{class_network_a7c3d244678d0a0abf61db4704b55d8cc}
+void Network::\+start\+Server (\begin{DoxyParamCaption}\item[{QString}]{port}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Initializes the object as a TCP server.
+
+
+\begin{DoxyParams}{Parameters}
+{\em port} & Port the server listens on \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_network_a129d8025e65baa590bce6a999b7c32ce}\index{Network@{Network}!toGame@{toGame}}
+\index{toGame@{toGame}!Network@{Network}}
+\doxysubsubsection{\texorpdfstring{toGame}{toGame}}
+{\footnotesize\ttfamily \label{class_network_a129d8025e65baa590bce6a999b7c32ce}
+void Network::\+to\+Game (\begin{DoxyParamCaption}\item[{QByte\+Array}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Sends the received messages to the logic handler.
+
+
+\begin{DoxyParams}{Parameters}
+{\em message} & Message form other player \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_network_a67a812f773bfa005b68e34262612856f}\index{Network@{Network}!toGui@{toGui}}
+\index{toGui@{toGui}!Network@{Network}}
+\doxysubsubsection{\texorpdfstring{toGui}{toGui}}
+{\footnotesize\ttfamily \label{class_network_a67a812f773bfa005b68e34262612856f}
+void Network::\+to\+Gui (\begin{DoxyParamCaption}\item[{qint8}]{type}{, }\item[{QString}]{message}{, }\item[{bool}]{positive}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Sends statuscodes and messages to the UI.
+
+
+\begin{DoxyParams}{Parameters}
+{\em type} & 1:\+connect, 2:\+deconnect, 3:\+UDP, 4:\+Chat \\
+\hline
+{\em message} & Error/\+\+Success code, UDP connection, chat messages \\
+\hline
+{\em positive} & Emits if the behaviour is intended or not \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_network_acd698484e1516e7f8c8a825181135844}\index{Network@{Network}!UdpHostsToGui@{UdpHostsToGui}}
+\index{UdpHostsToGui@{UdpHostsToGui}!Network@{Network}}
+\doxysubsubsection{\texorpdfstring{UdpHostsToGui}{UdpHostsToGui}}
+{\footnotesize\ttfamily \label{class_network_acd698484e1516e7f8c8a825181135844}
+void Network::\+\+Udp\+Hosts\+To\+Gui (\begin{DoxyParamCaption}\item[{QList$<$ std::\+tuple$<$ QString, QString, QString $>$ $>$}]{hosts}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Sends the found UDP connections to UI.
+
+
+\begin{DoxyParams}{Parameters}
+{\em hosts} & List of tuples($<$name$>$$<$ip$>$$<$port$>$) \\
+\hline
+\end{DoxyParams}
 
 
 The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}

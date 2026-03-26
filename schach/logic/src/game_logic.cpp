@@ -344,6 +344,7 @@ std::vector<uint8_t> Game::exportTCPMove() {
 std::vector<uint8_t> Game::exportTCPResponse() {
     std::vector<uint8_t> TCPResponse;
     TCPResponse.push_back(0x04);
+    TCPResponse.push_back(0x01); // length = 1 data byte
     uint8_t status;
     switch (state) {
     case GameState::Running: {

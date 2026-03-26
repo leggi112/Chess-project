@@ -1,0 +1,223 @@
+\doxysection{piece\+\_\+square\+\_\+tables.\+hpp}
+\hypertarget{piece__square__tables_8hpp_source}{}\label{piece__square__tables_8hpp_source}\index{schach/logic/include/piece\_square\_tables.hpp@{schach/logic/include/piece\_square\_tables.hpp}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ Disklaimer:\ Tables\ made\ by\ Claude-\/Code}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ clang-\/format\ off}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ Piece-\/Square\ Tables\ (White\ perspective,\ row\ 0\ =\ White's\ back\ rank)}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ Values\ in\ centipawns.\ For\ Black:\ mirror\ vertically\ (row\ 7\ -\/\ row).}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{comment}{//\ ──\ EARLY\ GAME\ ───────────────────────────────────────────────────────────────}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{inline}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ pawnEarly[8][8]\ =\ \{}
+\DoxyCodeLine{00013\ \ \ \ \ \{\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0\ \},}
+\DoxyCodeLine{00014\ \ \ \ \ \{\ 50,\ 50,\ 50,\ 50,\ 50,\ 50,\ 50,\ 50\ \},}
+\DoxyCodeLine{00015\ \ \ \ \ \{\ 10,\ 10,\ 20,\ 30,\ 30,\ 20,\ 10,\ 10\ \},}
+\DoxyCodeLine{00016\ \ \ \ \ \{\ \ 5,\ \ 5,\ 10,\ 25,\ 25,\ 10,\ \ 5,\ \ 5\ \},}
+\DoxyCodeLine{00017\ \ \ \ \ \{\ \ 0,\ \ 0,\ \ 0,\ 20,\ 20,\ \ 0,\ \ 0,\ \ 0\ \},}
+\DoxyCodeLine{00018\ \ \ \ \ \{\ \ 5,\ -\/5,-\/10,\ \ 0,\ \ 0,-\/10,\ -\/5,\ \ 5\ \},}
+\DoxyCodeLine{00019\ \ \ \ \ \{\ \ 5,\ 10,\ 10,-\/20,-\/20,\ 10,\ 10,\ \ 5\ \},}
+\DoxyCodeLine{00020\ \ \ \ \ \{\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0\ \},}
+\DoxyCodeLine{00021\ \};}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{keyword}{inline}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ knightEarly[8][8]\ =\ \{}
+\DoxyCodeLine{00024\ \ \ \ \ \{-\/50,-\/40,-\/30,-\/30,-\/30,-\/30,-\/40,-\/50\ \},}
+\DoxyCodeLine{00025\ \ \ \ \ \{-\/40,-\/20,\ \ 0,\ \ 0,\ \ 0,\ \ 0,-\/20,-\/40\ \},}
+\DoxyCodeLine{00026\ \ \ \ \ \{-\/30,\ \ 0,\ 10,\ 15,\ 15,\ 10,\ \ 0,-\/30\ \},}
+\DoxyCodeLine{00027\ \ \ \ \ \{-\/30,\ \ 5,\ 15,\ 20,\ 20,\ 15,\ \ 5,-\/30\ \},}
+\DoxyCodeLine{00028\ \ \ \ \ \{-\/30,\ \ 0,\ 15,\ 20,\ 20,\ 15,\ \ 0,-\/30\ \},}
+\DoxyCodeLine{00029\ \ \ \ \ \{-\/30,\ \ 5,\ 10,\ 15,\ 15,\ 10,\ \ 5,-\/30\ \},}
+\DoxyCodeLine{00030\ \ \ \ \ \{-\/40,-\/20,\ \ 0,\ \ 5,\ \ 5,\ \ 0,-\/20,-\/40\ \},}
+\DoxyCodeLine{00031\ \ \ \ \ \{-\/50,-\/40,-\/30,-\/30,-\/30,-\/30,-\/40,-\/50\ \},}
+\DoxyCodeLine{00032\ \};}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{keyword}{inline}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ bishopEarly[8][8]\ =\ \{}
+\DoxyCodeLine{00035\ \ \ \ \ \{-\/20,-\/10,-\/10,-\/10,-\/10,-\/10,-\/10,-\/20\ \},}
+\DoxyCodeLine{00036\ \ \ \ \ \{-\/10,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,-\/10\ \},}
+\DoxyCodeLine{00037\ \ \ \ \ \{-\/10,\ \ 0,\ \ 5,\ 10,\ 10,\ \ 5,\ \ 0,-\/10\ \},}
+\DoxyCodeLine{00038\ \ \ \ \ \{-\/10,\ \ 5,\ \ 5,\ 10,\ 10,\ \ 5,\ \ 5,-\/10\ \},}
+\DoxyCodeLine{00039\ \ \ \ \ \{-\/10,\ \ 0,\ 10,\ 10,\ 10,\ 10,\ \ 0,-\/10\ \},}
+\DoxyCodeLine{00040\ \ \ \ \ \{-\/10,\ 10,\ 10,\ 10,\ 10,\ 10,\ 10,-\/10\ \},}
+\DoxyCodeLine{00041\ \ \ \ \ \{-\/10,\ \ 5,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 5,-\/10\ \},}
+\DoxyCodeLine{00042\ \ \ \ \ \{-\/20,-\/10,-\/10,-\/10,-\/10,-\/10,-\/10,-\/20\ \},}
+\DoxyCodeLine{00043\ \};}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \textcolor{keyword}{inline}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ rookEarly[8][8]\ =\ \{}
+\DoxyCodeLine{00046\ \ \ \ \ \{\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0\ \},}
+\DoxyCodeLine{00047\ \ \ \ \ \{\ \ 5,\ 10,\ 10,\ 10,\ 10,\ 10,\ 10,\ \ 5\ \},}
+\DoxyCodeLine{00048\ \ \ \ \ \{\ -\/5,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ -\/5\ \},}
+\DoxyCodeLine{00049\ \ \ \ \ \{\ -\/5,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ -\/5\ \},}
+\DoxyCodeLine{00050\ \ \ \ \ \{\ -\/5,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ -\/5\ \},}
+\DoxyCodeLine{00051\ \ \ \ \ \{\ -\/5,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ -\/5\ \},}
+\DoxyCodeLine{00052\ \ \ \ \ \{\ -\/5,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ -\/5\ \},}
+\DoxyCodeLine{00053\ \ \ \ \ \{\ \ 0,\ \ 0,\ \ 0,\ \ 5,\ \ 5,\ \ 0,\ \ 0,\ \ 0\ \},}
+\DoxyCodeLine{00054\ \};}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \textcolor{keyword}{inline}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ queenEarly[8][8]\ =\ \{}
+\DoxyCodeLine{00057\ \ \ \ \ \{-\/20,-\/10,-\/10,\ -\/5,\ -\/5,-\/10,-\/10,-\/20\ \},}
+\DoxyCodeLine{00058\ \ \ \ \ \{-\/10,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,-\/10\ \},}
+\DoxyCodeLine{00059\ \ \ \ \ \{-\/10,\ \ 0,\ \ 5,\ \ 5,\ \ 5,\ \ 5,\ \ 0,-\/10\ \},}
+\DoxyCodeLine{00060\ \ \ \ \ \{\ -\/5,\ \ 0,\ \ 5,\ \ 5,\ \ 5,\ \ 5,\ \ 0,\ -\/5\ \},}
+\DoxyCodeLine{00061\ \ \ \ \ \{\ \ 0,\ \ 0,\ \ 5,\ \ 5,\ \ 5,\ \ 5,\ \ 0,\ -\/5\ \},}
+\DoxyCodeLine{00062\ \ \ \ \ \{-\/10,\ \ 5,\ \ 5,\ \ 5,\ \ 5,\ \ 5,\ \ 0,-\/10\ \},}
+\DoxyCodeLine{00063\ \ \ \ \ \{-\/10,\ \ 0,\ \ 5,\ \ 0,\ \ 0,\ \ 0,\ \ 0,-\/10\ \},}
+\DoxyCodeLine{00064\ \ \ \ \ \{-\/20,-\/10,-\/10,\ -\/5,\ -\/5,-\/10,-\/10,-\/20\ \},}
+\DoxyCodeLine{00065\ \};}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \textcolor{comment}{//\ King:\ stay\ castled\ and\ safe\ in\ early\ game}}
+\DoxyCodeLine{00068\ \textcolor{keyword}{inline}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ kingEarly[8][8]\ =\ \{}
+\DoxyCodeLine{00069\ \ \ \ \ \{-\/30,-\/40,-\/40,-\/50,-\/50,-\/40,-\/40,-\/30\ \},}
+\DoxyCodeLine{00070\ \ \ \ \ \{-\/30,-\/40,-\/40,-\/50,-\/50,-\/40,-\/40,-\/30\ \},}
+\DoxyCodeLine{00071\ \ \ \ \ \{-\/30,-\/40,-\/40,-\/50,-\/50,-\/40,-\/40,-\/30\ \},}
+\DoxyCodeLine{00072\ \ \ \ \ \{-\/30,-\/40,-\/40,-\/50,-\/50,-\/40,-\/40,-\/30\ \},}
+\DoxyCodeLine{00073\ \ \ \ \ \{-\/20,-\/30,-\/30,-\/40,-\/40,-\/30,-\/30,-\/20\ \},}
+\DoxyCodeLine{00074\ \ \ \ \ \{-\/10,-\/20,-\/20,-\/20,-\/20,-\/20,-\/20,-\/10\ \},}
+\DoxyCodeLine{00075\ \ \ \ \ \{\ 20,\ 20,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ 20,\ 20\ \},}
+\DoxyCodeLine{00076\ \ \ \ \ \{\ 20,\ 30,\ 10,\ \ 0,\ \ 0,\ 10,\ 30,\ 20\ \},}
+\DoxyCodeLine{00077\ \};}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \textcolor{comment}{//\ ──\ MID\ GAME\ ─────────────────────────────────────────────────────────────────}}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \textcolor{keyword}{inline}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ pawnMid[8][8]\ =\ \{}
+\DoxyCodeLine{00082\ \ \ \ \ \{\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0\ \},}
+\DoxyCodeLine{00083\ \ \ \ \ \{\ 50,\ 50,\ 50,\ 50,\ 50,\ 50,\ 50,\ 50\ \},}
+\DoxyCodeLine{00084\ \ \ \ \ \{\ 10,\ 10,\ 20,\ 30,\ 30,\ 20,\ 10,\ 10\ \},}
+\DoxyCodeLine{00085\ \ \ \ \ \{\ \ 5,\ \ 5,\ 10,\ 27,\ 27,\ 10,\ \ 5,\ \ 5\ \},}
+\DoxyCodeLine{00086\ \ \ \ \ \{\ \ 0,\ \ 0,\ \ 5,\ 25,\ 25,\ \ 5,\ \ 0,\ \ 0\ \},}
+\DoxyCodeLine{00087\ \ \ \ \ \{\ \ 5,\ -\/5,-\/10,\ \ 0,\ \ 0,-\/10,\ -\/5,\ \ 5\ \},}
+\DoxyCodeLine{00088\ \ \ \ \ \{\ \ 5,\ 10,\ 10,-\/20,-\/20,\ 10,\ 10,\ \ 5\ \},}
+\DoxyCodeLine{00089\ \ \ \ \ \{\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0\ \},}
+\DoxyCodeLine{00090\ \};}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \textcolor{keyword}{inline}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ knightMid[8][8]\ =\ \{}
+\DoxyCodeLine{00093\ \ \ \ \ \{-\/50,-\/40,-\/30,-\/30,-\/30,-\/30,-\/40,-\/50\ \},}
+\DoxyCodeLine{00094\ \ \ \ \ \{-\/40,-\/20,\ \ 0,\ \ 5,\ \ 5,\ \ 0,-\/20,-\/40\ \},}
+\DoxyCodeLine{00095\ \ \ \ \ \{-\/30,\ \ 5,\ 15,\ 20,\ 20,\ 15,\ \ 5,-\/30\ \},}
+\DoxyCodeLine{00096\ \ \ \ \ \{-\/30,\ \ 5,\ 20,\ 25,\ 25,\ 20,\ \ 5,-\/30\ \},}
+\DoxyCodeLine{00097\ \ \ \ \ \{-\/30,\ \ 5,\ 20,\ 25,\ 25,\ 20,\ \ 5,-\/30\ \},}
+\DoxyCodeLine{00098\ \ \ \ \ \{-\/30,\ \ 5,\ 15,\ 20,\ 20,\ 15,\ \ 5,-\/30\ \},}
+\DoxyCodeLine{00099\ \ \ \ \ \{-\/40,-\/20,\ \ 0,\ \ 5,\ \ 5,\ \ 0,-\/20,-\/40\ \},}
+\DoxyCodeLine{00100\ \ \ \ \ \{-\/50,-\/40,-\/30,-\/30,-\/30,-\/30,-\/40,-\/50\ \},}
+\DoxyCodeLine{00101\ \};}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \textcolor{keyword}{inline}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ bishopMid[8][8]\ =\ \{}
+\DoxyCodeLine{00104\ \ \ \ \ \{-\/20,-\/10,-\/10,-\/10,-\/10,-\/10,-\/10,-\/20\ \},}
+\DoxyCodeLine{00105\ \ \ \ \ \{-\/10,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,-\/10\ \},}
+\DoxyCodeLine{00106\ \ \ \ \ \{-\/10,\ \ 0,\ \ 8,\ 10,\ 10,\ \ 8,\ \ 0,-\/10\ \},}
+\DoxyCodeLine{00107\ \ \ \ \ \{-\/10,\ \ 5,\ 10,\ 12,\ 12,\ 10,\ \ 5,-\/10\ \},}
+\DoxyCodeLine{00108\ \ \ \ \ \{-\/10,\ \ 0,\ 10,\ 12,\ 12,\ 10,\ \ 0,-\/10\ \},}
+\DoxyCodeLine{00109\ \ \ \ \ \{-\/10,\ 10,\ 10,\ 10,\ 10,\ 10,\ 10,-\/10\ \},}
+\DoxyCodeLine{00110\ \ \ \ \ \{-\/10,\ \ 5,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 5,-\/10\ \},}
+\DoxyCodeLine{00111\ \ \ \ \ \{-\/20,-\/10,-\/10,-\/10,-\/10,-\/10,-\/10,-\/20\ \},}
+\DoxyCodeLine{00112\ \};}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00114\ \textcolor{keyword}{inline}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ rookMid[8][8]\ =\ \{}
+\DoxyCodeLine{00115\ \ \ \ \ \{\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0\ \},}
+\DoxyCodeLine{00116\ \ \ \ \ \{\ \ 5,\ 10,\ 10,\ 10,\ 10,\ 10,\ 10,\ \ 5\ \},}
+\DoxyCodeLine{00117\ \ \ \ \ \{\ -\/5,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ -\/5\ \},}
+\DoxyCodeLine{00118\ \ \ \ \ \{\ -\/5,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ -\/5\ \},}
+\DoxyCodeLine{00119\ \ \ \ \ \{\ -\/5,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ -\/5\ \},}
+\DoxyCodeLine{00120\ \ \ \ \ \{\ -\/5,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ -\/5\ \},}
+\DoxyCodeLine{00121\ \ \ \ \ \{\ -\/5,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ -\/5\ \},}
+\DoxyCodeLine{00122\ \ \ \ \ \{\ \ 0,\ \ 0,\ \ 0,\ \ 5,\ \ 5,\ \ 0,\ \ 0,\ \ 0\ \},}
+\DoxyCodeLine{00123\ \};}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00125\ \textcolor{keyword}{inline}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ queenMid[8][8]\ =\ \{}
+\DoxyCodeLine{00126\ \ \ \ \ \{-\/20,-\/10,-\/10,\ -\/5,\ -\/5,-\/10,-\/10,-\/20\ \},}
+\DoxyCodeLine{00127\ \ \ \ \ \{-\/10,\ \ 0,\ \ 5,\ \ 0,\ \ 0,\ \ 0,\ \ 0,-\/10\ \},}
+\DoxyCodeLine{00128\ \ \ \ \ \{-\/10,\ \ 5,\ \ 5,\ \ 5,\ \ 5,\ \ 5,\ \ 0,-\/10\ \},}
+\DoxyCodeLine{00129\ \ \ \ \ \{\ -\/5,\ \ 0,\ \ 5,\ \ 5,\ \ 5,\ \ 5,\ \ 0,\ -\/5\ \},}
+\DoxyCodeLine{00130\ \ \ \ \ \{\ \ 0,\ \ 0,\ \ 5,\ \ 5,\ \ 5,\ \ 5,\ \ 0,\ -\/5\ \},}
+\DoxyCodeLine{00131\ \ \ \ \ \{-\/10,\ \ 5,\ \ 5,\ \ 5,\ \ 5,\ \ 5,\ \ 0,-\/10\ \},}
+\DoxyCodeLine{00132\ \ \ \ \ \{-\/10,\ \ 0,\ \ 5,\ \ 0,\ \ 0,\ \ 0,\ \ 0,-\/10\ \},}
+\DoxyCodeLine{00133\ \ \ \ \ \{-\/20,-\/10,-\/10,\ -\/5,\ -\/5,-\/10,-\/10,-\/20\ \},}
+\DoxyCodeLine{00134\ \};}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00136\ \textcolor{comment}{//\ King:\ stay\ behind\ pawns,\ avoid\ center}}
+\DoxyCodeLine{00137\ \textcolor{keyword}{inline}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ kingMid[8][8]\ =\ \{}
+\DoxyCodeLine{00138\ \ \ \ \ \{-\/30,-\/40,-\/40,-\/50,-\/50,-\/40,-\/40,-\/30\ \},}
+\DoxyCodeLine{00139\ \ \ \ \ \{-\/30,-\/40,-\/40,-\/50,-\/50,-\/40,-\/40,-\/30\ \},}
+\DoxyCodeLine{00140\ \ \ \ \ \{-\/30,-\/40,-\/40,-\/50,-\/50,-\/40,-\/40,-\/30\ \},}
+\DoxyCodeLine{00141\ \ \ \ \ \{-\/30,-\/40,-\/40,-\/50,-\/50,-\/40,-\/40,-\/30\ \},}
+\DoxyCodeLine{00142\ \ \ \ \ \{-\/20,-\/30,-\/30,-\/40,-\/40,-\/30,-\/30,-\/20\ \},}
+\DoxyCodeLine{00143\ \ \ \ \ \{-\/10,-\/20,-\/20,-\/20,-\/20,-\/20,-\/20,-\/10\ \},}
+\DoxyCodeLine{00144\ \ \ \ \ \{\ 20,\ 20,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ 20,\ 20\ \},}
+\DoxyCodeLine{00145\ \ \ \ \ \{\ 20,\ 30,\ 10,\ \ 0,\ \ 0,\ 10,\ 30,\ 20\ \},}
+\DoxyCodeLine{00146\ \};}
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00148\ \textcolor{comment}{//\ ──\ LATE\ GAME\ ─────────────────────────────────────────────────────────────────}}
+\DoxyCodeLine{00149\ }
+\DoxyCodeLine{00150\ \textcolor{keyword}{inline}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ pawnLate[8][8]\ =\ \{}
+\DoxyCodeLine{00151\ \ \ \ \ \{\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0\ \},}
+\DoxyCodeLine{00152\ \ \ \ \ \{\ 80,\ 80,\ 80,\ 80,\ 80,\ 80,\ 80,\ 80\ \},}
+\DoxyCodeLine{00153\ \ \ \ \ \{\ 40,\ 40,\ 40,\ 40,\ 40,\ 40,\ 40,\ 40\ \},}
+\DoxyCodeLine{00154\ \ \ \ \ \{\ 20,\ 20,\ 25,\ 30,\ 30,\ 25,\ 20,\ 20\ \},}
+\DoxyCodeLine{00155\ \ \ \ \ \{\ 10,\ 10,\ 15,\ 20,\ 20,\ 15,\ 10,\ 10\ \},}
+\DoxyCodeLine{00156\ \ \ \ \ \{\ \ 5,\ \ 5,\ \ 5,\ \ 5,\ \ 5,\ \ 5,\ \ 5,\ \ 5\ \},}
+\DoxyCodeLine{00157\ \ \ \ \ \{\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0\ \},}
+\DoxyCodeLine{00158\ \ \ \ \ \{\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0\ \},}
+\DoxyCodeLine{00159\ \};}
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00161\ \textcolor{keyword}{inline}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ knightLate[8][8]\ =\ \{}
+\DoxyCodeLine{00162\ \ \ \ \ \{-\/50,-\/40,-\/30,-\/30,-\/30,-\/30,-\/40,-\/50\ \},}
+\DoxyCodeLine{00163\ \ \ \ \ \{-\/40,-\/20,\ \ 0,\ \ 0,\ \ 0,\ \ 0,-\/20,-\/40\ \},}
+\DoxyCodeLine{00164\ \ \ \ \ \{-\/30,\ \ 0,\ 10,\ 12,\ 12,\ 10,\ \ 0,-\/30\ \},}
+\DoxyCodeLine{00165\ \ \ \ \ \{-\/30,\ \ 5,\ 12,\ 15,\ 15,\ 12,\ \ 5,-\/30\ \},}
+\DoxyCodeLine{00166\ \ \ \ \ \{-\/30,\ \ 0,\ 12,\ 15,\ 15,\ 12,\ \ 0,-\/30\ \},}
+\DoxyCodeLine{00167\ \ \ \ \ \{-\/30,\ \ 5,\ 10,\ 12,\ 12,\ 10,\ \ 5,-\/30\ \},}
+\DoxyCodeLine{00168\ \ \ \ \ \{-\/40,-\/20,\ \ 0,\ \ 0,\ \ 0,\ \ 0,-\/20,-\/40\ \},}
+\DoxyCodeLine{00169\ \ \ \ \ \{-\/50,-\/40,-\/30,-\/30,-\/30,-\/30,-\/40,-\/50\ \},}
+\DoxyCodeLine{00170\ \};}
+\DoxyCodeLine{00171\ }
+\DoxyCodeLine{00172\ \textcolor{keyword}{inline}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ bishopLate[8][8]\ =\ \{}
+\DoxyCodeLine{00173\ \ \ \ \ \{-\/20,-\/10,-\/10,-\/10,-\/10,-\/10,-\/10,-\/20\ \},}
+\DoxyCodeLine{00174\ \ \ \ \ \{-\/10,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,-\/10\ \},}
+\DoxyCodeLine{00175\ \ \ \ \ \{-\/10,\ \ 0,\ \ 5,\ \ 8,\ \ 8,\ \ 5,\ \ 0,-\/10\ \},}
+\DoxyCodeLine{00176\ \ \ \ \ \{-\/10,\ \ 5,\ \ 5,\ \ 8,\ \ 8,\ \ 5,\ \ 5,-\/10\ \},}
+\DoxyCodeLine{00177\ \ \ \ \ \{-\/10,\ \ 0,\ \ 8,\ \ 8,\ \ 8,\ \ 8,\ \ 0,-\/10\ \},}
+\DoxyCodeLine{00178\ \ \ \ \ \{-\/10,\ \ 8,\ \ 8,\ \ 8,\ \ 8,\ \ 8,\ \ 8,-\/10\ \},}
+\DoxyCodeLine{00179\ \ \ \ \ \{-\/10,\ \ 5,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 5,-\/10\ \},}
+\DoxyCodeLine{00180\ \ \ \ \ \{-\/20,-\/10,-\/10,-\/10,-\/10,-\/10,-\/10,-\/20\ \},}
+\DoxyCodeLine{00181\ \};}
+\DoxyCodeLine{00182\ }
+\DoxyCodeLine{00183\ \textcolor{keyword}{inline}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ rookLate[8][8]\ =\ \{}
+\DoxyCodeLine{00184\ \ \ \ \ \{\ \ 5,\ \ 5,\ \ 5,\ \ 5,\ \ 5,\ \ 5,\ \ 5,\ \ 5\ \},}
+\DoxyCodeLine{00185\ \ \ \ \ \{\ 10,\ 10,\ 10,\ 10,\ 10,\ 10,\ 10,\ 10\ \},}
+\DoxyCodeLine{00186\ \ \ \ \ \{\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0\ \},}
+\DoxyCodeLine{00187\ \ \ \ \ \{\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0\ \},}
+\DoxyCodeLine{00188\ \ \ \ \ \{\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0\ \},}
+\DoxyCodeLine{00189\ \ \ \ \ \{\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0\ \},}
+\DoxyCodeLine{00190\ \ \ \ \ \{\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0\ \},}
+\DoxyCodeLine{00191\ \ \ \ \ \{\ \ 0,\ \ 0,\ \ 0,\ \ 5,\ \ 5,\ \ 0,\ \ 0,\ \ 0\ \},}
+\DoxyCodeLine{00192\ \};}
+\DoxyCodeLine{00193\ }
+\DoxyCodeLine{00194\ \textcolor{keyword}{inline}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ queenLate[8][8]\ =\ \{}
+\DoxyCodeLine{00195\ \ \ \ \ \{-\/20,-\/10,-\/10,\ -\/5,\ -\/5,-\/10,-\/10,-\/20\ \},}
+\DoxyCodeLine{00196\ \ \ \ \ \{-\/10,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,\ \ 0,-\/10\ \},}
+\DoxyCodeLine{00197\ \ \ \ \ \{-\/10,\ \ 0,\ \ 5,\ \ 5,\ \ 5,\ \ 5,\ \ 0,-\/10\ \},}
+\DoxyCodeLine{00198\ \ \ \ \ \{\ -\/5,\ \ 0,\ \ 5,\ \ 5,\ \ 5,\ \ 5,\ \ 0,\ -\/5\ \},}
+\DoxyCodeLine{00199\ \ \ \ \ \{\ \ 0,\ \ 0,\ \ 5,\ \ 5,\ \ 5,\ \ 5,\ \ 0,\ -\/5\ \},}
+\DoxyCodeLine{00200\ \ \ \ \ \{-\/10,\ \ 5,\ \ 5,\ \ 5,\ \ 5,\ \ 5,\ \ 0,-\/10\ \},}
+\DoxyCodeLine{00201\ \ \ \ \ \{-\/10,\ \ 0,\ \ 5,\ \ 0,\ \ 0,\ \ 0,\ \ 0,-\/10\ \},}
+\DoxyCodeLine{00202\ \ \ \ \ \{-\/20,-\/10,-\/10,\ -\/5,\ -\/5,-\/10,-\/10,-\/20\ \},}
+\DoxyCodeLine{00203\ \};}
+\DoxyCodeLine{00204\ }
+\DoxyCodeLine{00205\ \textcolor{comment}{//\ King:\ move\ to\ center\ and\ become\ active\ in\ late\ game}}
+\DoxyCodeLine{00206\ \textcolor{keyword}{inline}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ kingLate[8][8]\ =\ \{}
+\DoxyCodeLine{00207\ \ \ \ \ \{-\/50,-\/40,-\/30,-\/20,-\/20,-\/30,-\/40,-\/50\ \},}
+\DoxyCodeLine{00208\ \ \ \ \ \{-\/30,-\/20,-\/10,\ \ 0,\ \ 0,-\/10,-\/20,-\/30\ \},}
+\DoxyCodeLine{00209\ \ \ \ \ \{-\/30,-\/10,\ 20,\ 30,\ 30,\ 20,-\/10,-\/30\ \},}
+\DoxyCodeLine{00210\ \ \ \ \ \{-\/30,-\/10,\ 30,\ 40,\ 40,\ 30,-\/10,-\/30\ \},}
+\DoxyCodeLine{00211\ \ \ \ \ \{-\/30,-\/10,\ 30,\ 40,\ 40,\ 30,-\/10,-\/30\ \},}
+\DoxyCodeLine{00212\ \ \ \ \ \{-\/30,-\/10,\ 20,\ 30,\ 30,\ 20,-\/10,-\/30\ \},}
+\DoxyCodeLine{00213\ \ \ \ \ \{-\/30,-\/30,\ \ 0,\ \ 0,\ \ 0,\ \ 0,-\/30,-\/30\ \},}
+\DoxyCodeLine{00214\ \ \ \ \ \{-\/50,-\/30,-\/30,-\/30,-\/30,-\/30,-\/30,-\/50\ \},}
+\DoxyCodeLine{00215\ \};}
+\DoxyCodeLine{00216\ }
+\DoxyCodeLine{00217\ \textcolor{comment}{//\ clang-\/format\ on}}
+
+\end{DoxyCode}

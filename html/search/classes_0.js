@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['board_0',['Board',['../class_board.html',1,'']]]
+  ['behaviour_0',['Behaviour',['../class_behaviour.html',1,'']]],
+  ['board_1',['Board',['../class_board.html',1,'']]]
 ];

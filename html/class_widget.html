@@ -100,29 +100,36 @@ Inheritance diagram for Widget:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-slots" class="groupheader"><a id="pub-slots" name="pub-slots"></a>
 Public Slots</h2></td></tr>
-<tr class="memitem:a609f28c253b9908920b4ab1c832e14f5" id="r_a609f28c253b9908920b4ab1c832e14f5"><td class="memItemLeft"><a id="a609f28c253b9908920b4ab1c832e14f5" name="a609f28c253b9908920b4ab1c832e14f5"></a>
-void&#160;</td><td class="memItemRight"><b>fromNetwork</b> (qint8 type, QString message, bool positive)</td></tr>
-<tr class="memitem:a755b7a8902de7ec2bbafdf03d7784a71" id="r_a755b7a8902de7ec2bbafdf03d7784a71"><td class="memItemLeft"><a id="a755b7a8902de7ec2bbafdf03d7784a71" name="a755b7a8902de7ec2bbafdf03d7784a71"></a>
-void&#160;</td><td class="memItemRight"><b>UdpHostList</b> (QList&lt; std::tuple&lt; QString, QString, QString &gt; &gt; hosts)</td></tr>
+<tr class="memitem:a609f28c253b9908920b4ab1c832e14f5" id="r_a609f28c253b9908920b4ab1c832e14f5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a609f28c253b9908920b4ab1c832e14f5">fromNetwork</a> (qint8 type, QString message, bool positive)</td></tr>
+<tr class="memdesc:a609f28c253b9908920b4ab1c832e14f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Receives data from <a class="el" href="class_network.html" title="Wrapper for server and client function.">Network</a>.  <br /></td></tr>
+<tr class="memitem:a2b16cddd22f2ad14c69c10b885f7afda" id="r_a2b16cddd22f2ad14c69c10b885f7afda"><td class="memItemLeft"><a id="a2b16cddd22f2ad14c69c10b885f7afda" name="a2b16cddd22f2ad14c69c10b885f7afda"></a>
+void&#160;</td><td class="memItemRight"><b>fromGame</b> (QString currentBoard)</td></tr>
+<tr class="memitem:a09e2bc0e247764ffa01ef4da834e7b8a" id="r_a09e2bc0e247764ffa01ef4da834e7b8a"><td class="memItemLeft"><a id="a09e2bc0e247764ffa01ef4da834e7b8a" name="a09e2bc0e247764ffa01ef4da834e7b8a"></a>
+void&#160;</td><td class="memItemRight"><b>udp_host_list</b> (QList&lt; std::tuple&lt; QString, QString, QString &gt; &gt; hosts)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-signals" class="groupheader"><a id="signals" name="signals"></a>
 Signals</h2></td></tr>
-<tr class="memitem:a8149e9f17cd3636fa7ebdfdf523cc363" id="r_a8149e9f17cd3636fa7ebdfdf523cc363"><td class="memItemLeft"><a id="a8149e9f17cd3636fa7ebdfdf523cc363" name="a8149e9f17cd3636fa7ebdfdf523cc363"></a>
-void&#160;</td><td class="memItemRight"><b>startServer</b> (QString port)</td></tr>
-<tr class="memitem:a3f16cc289f55d0c4b3430de811618e1e" id="r_a3f16cc289f55d0c4b3430de811618e1e"><td class="memItemLeft"><a id="a3f16cc289f55d0c4b3430de811618e1e" name="a3f16cc289f55d0c4b3430de811618e1e"></a>
-void&#160;</td><td class="memItemRight"><b>startClient</b> (QString ip, QString port)</td></tr>
-<tr class="memitem:a7a88a12c737dd98784fc9fab37001403" id="r_a7a88a12c737dd98784fc9fab37001403"><td class="memItemLeft"><a id="a7a88a12c737dd98784fc9fab37001403" name="a7a88a12c737dd98784fc9fab37001403"></a>
-void&#160;</td><td class="memItemRight"><b>startUdpServer</b> (QString name, QString gameport)</td></tr>
+<tr class="memitem:a8149e9f17cd3636fa7ebdfdf523cc363" id="r_a8149e9f17cd3636fa7ebdfdf523cc363"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8149e9f17cd3636fa7ebdfdf523cc363">startServer</a> (QString port)</td></tr>
+<tr class="memdesc:a8149e9f17cd3636fa7ebdfdf523cc363"><td class="mdescLeft">&#160;</td><td class="mdescRight">Signal to <a class="el" href="class_network.html" title="Wrapper for server and client function.">Network</a> to start a TCP server.  <br /></td></tr>
+<tr class="memitem:a3f16cc289f55d0c4b3430de811618e1e" id="r_a3f16cc289f55d0c4b3430de811618e1e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3f16cc289f55d0c4b3430de811618e1e">startClient</a> (QString ip, QString port)</td></tr>
+<tr class="memdesc:a3f16cc289f55d0c4b3430de811618e1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Signal to <a class="el" href="class_network.html" title="Wrapper for server and client function.">Network</a> to try to connect to a server.  <br /></td></tr>
+<tr class="memitem:a7a88a12c737dd98784fc9fab37001403" id="r_a7a88a12c737dd98784fc9fab37001403"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7a88a12c737dd98784fc9fab37001403">startUdpServer</a> (QString name, QString gameport)</td></tr>
+<tr class="memdesc:a7a88a12c737dd98784fc9fab37001403"><td class="mdescLeft">&#160;</td><td class="mdescRight">Signal to <a class="el" href="class_network.html" title="Wrapper for server and client function.">Network</a> to start a UDP broadcast.  <br /></td></tr>
 <tr class="memitem:af33d7481bbc58a998799eac8673e5be8" id="r_af33d7481bbc58a998799eac8673e5be8"><td class="memItemLeft"><a id="af33d7481bbc58a998799eac8673e5be8" name="af33d7481bbc58a998799eac8673e5be8"></a>
 void&#160;</td><td class="memItemRight"><b>startUdpClient</b> ()</td></tr>
+<tr class="memdesc:af33d7481bbc58a998799eac8673e5be8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts a UDP listener in <a class="el" href="class_network.html" title="Wrapper for server and client function.">Network</a>. <br /></td></tr>
 <tr class="memitem:a17da2f4d2b6cc7b98a35bfd92084fb79" id="r_a17da2f4d2b6cc7b98a35bfd92084fb79"><td class="memItemLeft"><a id="a17da2f4d2b6cc7b98a35bfd92084fb79" name="a17da2f4d2b6cc7b98a35bfd92084fb79"></a>
 void&#160;</td><td class="memItemRight"><b>requestDisconnect</b> ()</td></tr>
-<tr class="memitem:a3d376b2144c00858267b8c51b884216f" id="r_a3d376b2144c00858267b8c51b884216f"><td class="memItemLeft"><a id="a3d376b2144c00858267b8c51b884216f" name="a3d376b2144c00858267b8c51b884216f"></a>
-void&#160;</td><td class="memItemRight"><b>sendMove</b> (quint8, quint8, quint8, quint8)</td></tr>
+<tr class="memdesc:a17da2f4d2b6cc7b98a35bfd92084fb79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Requests the <a class="el" href="class_network.html" title="Wrapper for server and client function.">Network</a> to disconnect. <br /></td></tr>
+<tr class="memitem:a226f1b2a55c33bcf3bc191e00aebed1f" id="r_a226f1b2a55c33bcf3bc191e00aebed1f"><td class="memItemLeft"><a id="a226f1b2a55c33bcf3bc191e00aebed1f" name="a226f1b2a55c33bcf3bc191e00aebed1f"></a>
+void&#160;</td><td class="memItemRight"><b>sendMove</b> (quint8 fx, quint8 fy, quint8 tx, quint8 ty)</td></tr>
+<tr class="memdesc:a226f1b2a55c33bcf3bc191e00aebed1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends players move to the logic. <br /></td></tr>
+<tr class="memitem:a986e99faea03902239135d82fc2c3d21" id="r_a986e99faea03902239135d82fc2c3d21"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a986e99faea03902239135d82fc2c3d21">sendChat</a> (QString message)</td></tr>
+<tr class="memdesc:a986e99faea03902239135d82fc2c3d21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends a chat message from the player to the <a class="el" href="class_network.html" title="Wrapper for server and client function.">Network</a>.  <br /></td></tr>
 <tr class="memitem:a424603b0117208db72fa595ca0095569" id="r_a424603b0117208db72fa595ca0095569"><td class="memItemLeft"><a id="a424603b0117208db72fa595ca0095569" name="a424603b0117208db72fa595ca0095569"></a>
 void&#160;</td><td class="memItemRight"><b>connecting</b> ()</td></tr>
-<tr class="memitem:ae08a3d01e758ccb601b504f6eaa73567" id="r_ae08a3d01e758ccb601b504f6eaa73567"><td class="memItemLeft"><a id="ae08a3d01e758ccb601b504f6eaa73567" name="ae08a3d01e758ccb601b504f6eaa73567"></a>
-void&#160;</td><td class="memItemRight"><b>startGame</b> ()</td></tr>
+<tr class="memitem:a5f2c92a027e40a19f670e7a1ace5d5df" id="r_a5f2c92a027e40a19f670e7a1ace5d5df"><td class="memItemLeft"><a id="a5f2c92a027e40a19f670e7a1ace5d5df" name="a5f2c92a027e40a19f670e7a1ace5d5df"></a>
+void&#160;</td><td class="memItemRight"><b>startGame</b> (quint8 starter, quint8 groupNumber)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -140,6 +147,193 @@ void&#160;</td><td class="memItemRight"><b>showEvent</b> (QShowEvent *event) ove
 <tr class="memitem:af87d3726814476769c1a0cb49cb1b388" id="r_af87d3726814476769c1a0cb49cb1b388"><td class="memItemLeft"><a id="af87d3726814476769c1a0cb49cb1b388" name="af87d3726814476769c1a0cb49cb1b388"></a>
 void&#160;</td><td class="memItemRight"><b>closeEvent</b> (QCloseEvent *event) override</td></tr>
 </table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a609f28c253b9908920b4ab1c832e14f5" name="a609f28c253b9908920b4ab1c832e14f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a609f28c253b9908920b4ab1c832e14f5">&#9670;&#160;</a></span>fromNetwork</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Widget::fromNetwork </td>
+          <td>(</td>
+          <td class="paramtype">qint8</td>          <td class="paramname"><span class="paramname"><em>type</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">QString</td>          <td class="paramname"><span class="paramname"><em>message</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>positive</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel slot">slot</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Receives data from <a class="el" href="class_network.html" title="Wrapper for server and client function.">Network</a>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">type</td><td>Type of messag: 1:connect, 2: disconnect, 3: udp, 4: chat </td></tr>
+    <tr><td class="paramname">message</td><td>QString </td></tr>
+    <tr><td class="paramname">positive</td><td>Returns if the message is intened or an error/something unexpected </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a986e99faea03902239135d82fc2c3d21" name="a986e99faea03902239135d82fc2c3d21"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a986e99faea03902239135d82fc2c3d21">&#9670;&#160;</a></span>sendChat</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Widget::sendChat </td>
+          <td>(</td>
+          <td class="paramtype">QString</td>          <td class="paramname"><span class="paramname"><em>message</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel signal">signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sends a chat message from the player to the <a class="el" href="class_network.html" title="Wrapper for server and client function.">Network</a>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">message</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a3f16cc289f55d0c4b3430de811618e1e" name="a3f16cc289f55d0c4b3430de811618e1e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f16cc289f55d0c4b3430de811618e1e">&#9670;&#160;</a></span>startClient</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Widget::startClient </td>
+          <td>(</td>
+          <td class="paramtype">QString</td>          <td class="paramname"><span class="paramname"><em>ip</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">QString</td>          <td class="paramname"><span class="paramname"><em>port</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel signal">signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Signal to <a class="el" href="class_network.html" title="Wrapper for server and client function.">Network</a> to try to connect to a server. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ip</td><td>IP of the server </td></tr>
+    <tr><td class="paramname">port</td><td>Port of the Server </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a8149e9f17cd3636fa7ebdfdf523cc363" name="a8149e9f17cd3636fa7ebdfdf523cc363"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8149e9f17cd3636fa7ebdfdf523cc363">&#9670;&#160;</a></span>startServer</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Widget::startServer </td>
+          <td>(</td>
+          <td class="paramtype">QString</td>          <td class="paramname"><span class="paramname"><em>port</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel signal">signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Signal to <a class="el" href="class_network.html" title="Wrapper for server and client function.">Network</a> to start a TCP server. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">port</td><td>Port the server listens on </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a7a88a12c737dd98784fc9fab37001403" name="a7a88a12c737dd98784fc9fab37001403"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a88a12c737dd98784fc9fab37001403">&#9670;&#160;</a></span>startUdpServer</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Widget::startUdpServer </td>
+          <td>(</td>
+          <td class="paramtype">QString</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">QString</td>          <td class="paramname"><span class="paramname"><em>gameport</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel signal">signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Signal to <a class="el" href="class_network.html" title="Wrapper for server and client function.">Network</a> to start a UDP broadcast. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>Shown name of the server </td></tr>
+    <tr><td class="paramname">gameport</td><td>TCP port to connect to the game </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <hr/>The documentation for this class was generated from the following files:<ul>
 <li>schach/<a class="el" href="widget_8hpp_source.html">widget.hpp</a></li>
 <li>schach/<b>widget.cpp</b></li>
