@@ -417,5 +417,6 @@ void Game::TCPToVector(const std::vector<uint8_t> &data) {
         else if (upper == 0x40)
             piece = PieceType::Queen;
         pawnUpgrade(piece);
+        _promotedPiece = std::nullopt;
     }
 }
