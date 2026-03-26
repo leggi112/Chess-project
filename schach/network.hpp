@@ -48,6 +48,11 @@ class Network : public QObject {
      * @param hosts List of tuples(<name><ip><port>)
      */
     void UdpHostsToGui(QList<std::tuple<QString, QString, QString>> hosts);
+    /**
+     * @brief Sends incoming chat messages to UI
+     * @param message
+     */
+    void incommingChatMessage(QString message);
 
   public slots:
     /**
