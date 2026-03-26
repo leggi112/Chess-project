@@ -483,7 +483,9 @@ void Widget::initBoard() {
     };
 
     initPieces(gridSize);
-
+    //test
+    // promotionBoxDisplay(4, 4, 8, Side::Black);
+    // promotionBoxDisplay(2, 2, 8, Side::White);
     // map board onto a container
     ui->boardContainer->setScene(board);
 
@@ -553,48 +555,66 @@ Side UIPiece::getSide() const { return _colour; }
 QString UIPiece::getType() const { return _type; }
 
 void Widget::promotionBoxDisplay(quint8 tx, quint8 ty, int gridSize, Side colour) {
-    QWidget *promoMenu = new QWidget();
-    promoMenu->setObjectName("promoMenu");
-    // styles
-    promoMenu->setStyleSheet("background-color: white; border: 1px solid black;");
+    QString colourName = (colour == Side::White) ? "-w" : "-b";
+    QList<QString> opts = {"queen", "rook", "bishop", "knight"};
+    QList<QGraphicsItem*> menuItems; //buttons in the promotion menu
 
-    QVBoxLayout *layout = new QVBoxLayout(promoMenu);
-    layout->setContentsMargins(0, 0, 0, 0);
-    layout->setSpacing(0);
+    for (int i = 0; i < opts.size(); i++) {
+        QString opt = opts.at(i);
 
-    QString sideSuffix = (colour == Side::White) ? "-w" : "-b";
+        int rowCand = (colour == Side::White) ? (0 + i) : (7 - i); // cus the GUI board has the rows flipped relative to logic, 0 is the top row, 7 is the bottom row
+        int x = ty * gridSize;
+        int y = rowCand * gridSize;
 
-    QList<QString> opts = {"queen", "bishop", "rook", "knight"};
-    QGraphicsProxyWidget *proxy = board->addWidget(promoMenu);
-    proxy->setZValue(2);
 
-    for (const auto &opt : opts) {
+        QGraphicsRectItem *rect = board->addRect(x, y, gridSize, gridSize);
+        rect->setZValue(1998); //move on top
+        rect->setBrush(QBrush(QColor(74,100,48)));
+
+        //board grid colour but more transparent (lower a)
+        // if ((rowCand + ty) % 2 == 0) {
+        //     rect->setBrush(QBrush(QColor(238, 238, 210, 0.1)));
+        // } else {
+        //     rect->setBrush(QBrush(QColor(118, 150, 86, 0.1)));
+        // }
+        rect->setPen(QPen(Qt::black, 0.2)); //Black border
+        menuItems.append(rect);
+
+        //fetch icon and make it look good
+        QGraphicsSvgItem *icon = new QGraphicsSvgItem(":/" + opt + colourName + ".svg");
+        board->addItem(icon);
+        icon->setZValue(1999);
+        qreal targetSize = 0.9 * gridSize;
+        qreal ratio = targetSize /icon->boundingRect().width();
+        icon->setScale(ratio);
+        qreal offset = (gridSize - targetSize) / 2.0;
+        icon->setPos(x + offset, y + offset);
+        menuItems.append(icon);
+
+
         QPushButton *btn = new QPushButton();
-        btn->setIcon(QIcon(":/" + opt + sideSuffix + ".svg"));
-        btn->setFixedSize(gridSize * 5, gridSize * 5);
-        btn->setIconSize(QSize(gridSize * 4, gridSize * 4));
-        layout->addWidget(btn);
+        btn->setFixedSize(gridSize, gridSize);
+        btn->setStyleSheet("background: transparent; border:none;");
 
-        connect(btn, &QPushButton::clicked, this, [this, tx, ty, opt, promoMenu]() {
+        QGraphicsProxyWidget *claat = board->addWidget(btn);
+        claat->setPos(x, y);
+        claat->setZValue(2000);
+        menuItems.append(claat);
+
+
+        connect(btn, &QPushButton::clicked, this, [this, opt, menuItems, tx, ty]() {
             emit promoteTo(opt);
 
-            // emit sendMove(_fx, _fy, tx, ty);
+            //get rid of the menu
+            for (auto item : menuItems) {
+                board->removeItem(item);
+                delete item;
+            }
 
-            board->removeItem(promoMenu->graphicsProxyWidget());
-            promoMenu->deleteLater();
             _enableClick = true;
+            emit sendMove(_fx,_fy,tx,ty);
         });
     }
-
-    qreal sceneX = ty * gridSize;
-    qreal sceneY = (7 - tx) * gridSize;
-
-    if (colour == Side::White) {
-        proxy->setPos(sceneX, sceneY);
-    } else {
-        proxy->setPos(sceneX, sceneY - (gridSize * 3));
-    }
-    promoMenu->show();
 }
 
 //------STATUS BOX------
