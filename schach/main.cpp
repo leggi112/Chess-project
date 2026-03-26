@@ -40,10 +40,10 @@ int main(int argc, char *argv[]) {
     QObject::connect(&game, &GameHandler::sendSide, &w, &Widget::onGetSide);
     // Connect ai signal
 
-    QObject::connect(&w, &Widget::startAi, &game, &GameHandler::enableAi);
+    // QObject::connect(&w, &Widget::startAi, &game, &GameHandler::enableAi);
 
-    QObject::connect(&w, &Widget::promoteTo, &game, &GameHandler::pawnUpgrade);
-    QObject::connect(&w, &Widget::startAi, [&game]() { game.enableAi(Color::Black); });
+    // QObject::connect(&w, &Widget::promoteTo, &game, &GameHandler::pawnUpgrade);
+    // QObject::connect(&w, &Widget::startAi, [&game]() { game.enableAi(Color::Black); });
 
     w.show();
     return a.exec();
