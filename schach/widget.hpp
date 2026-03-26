@@ -143,7 +143,6 @@ class Widget : public QWidget {
      */
     void on_chatInput_returnPressed();
 
-    void on_pushButton_clicked();
 
   protected:
     void resizeEvent(QResizeEvent *event) override;
