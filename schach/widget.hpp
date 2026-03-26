@@ -168,6 +168,7 @@ class Widget : public QWidget {
     bool _clickPlay; // yeah
     bool _playerTypeSel;
     Side _mySide; // which side is the current window on
+    bool _isMyTurn;
 
     QString _ip;
     qint8 _whodis;
