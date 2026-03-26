@@ -13,14 +13,18 @@ void GameHandler::fromGui(quint8 fx, quint8 fy, quint8 tx, quint8 ty) {
     emit toNetwork(exportMove);
 }
 
-void GameHandler::start() {}
+void GameHandler::start(quint8 starter, quint8 groupNumber) {
+    auto msg = toByteArray(_game.exportTCPStart(starter, groupNumber));
+    emit toNetwork(msg);
+}
 
 void GameHandler::fromNetwork(QByteArray message) {
     std::vector<uint8_t> msg = toVector(message);
 
-    // insert message translation
+    _game.TCPToVector(msg);
 
-    auto answer = toByteArray(_game.exportTCPResponse());
+    auto answer =
+        toByteArray(msg[0] == 0x01 ? _game.exportTCPStartResponse() : _game.exportTCPResponse());
     emit toNetwork(answer);
 }
 

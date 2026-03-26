@@ -79,7 +79,7 @@ class Widget : public QWidget {
     void sendChat(QString message);
 
     void connecting();
-    void startGame(); // TODO
+    void startGame(quint8 starter, quint8 groupNumber);
 
   public slots:
     /**
@@ -94,6 +94,8 @@ class Widget : public QWidget {
     // void fromGame(QString currentBoard);
 
     void udp_host_list(QList<std::tuple<QString, QString, QString>> hosts);
+
+    void fromGame(QString board);
 
   private slots:
 

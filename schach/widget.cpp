@@ -99,6 +99,8 @@ void Widget::udp_host_list(QList<std::tuple<QString, QString, QString>> hosts) {
     };
 }
 
+void Widget::fromGame(QString board) { qDebug() << board; }
+
 void Widget::initMenu() {
 
     _playerType = PlayerRole::None;
@@ -257,27 +259,7 @@ void Widget::on_playButton_clicked() {
     ui->statusDisplay->append(start + " moves first.");
     ui->playButton->setEnabled(false);
 
-    // open another window
-    // QString program = QCoreApplication::applicationFilePath(); // for setProgram
-    // QStringList args;                                          // for setArguments
-    // args = (_playerType == PlayerRole::Client) ? args << "server" : args << "client";
-    // QProcess::startDetached(program, args); //this hinders the network connection by creating two
-    // indep. networks
-
-    Widget *oppWindow = new Widget();
-
-    if (this->_playerType == PlayerRole::Client) {
-        oppWindow->setNewWindow("server");
-        oppWindow->setWindowTitle("Cool Chess - Server (White)");
-
-    } else {
-        oppWindow->setNewWindow("client");
-        oppWindow->setWindowTitle("Cool Chess - Client (Black)");
-    }
-    // connect the two windows tgt
-    oppWindow->_otherWin = this;
-    this->_otherWin = oppWindow;
-    oppWindow->show();
+    emit startGame(start == "Server" ? 0x00 : 0x01, 8);
 }
 
 //------BOARD------

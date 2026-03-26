@@ -38,7 +38,7 @@ class GameHandler : public QObject {
     /**
      * @brief Receives from UI, that the game has started
      */
-    void start(); // TODO
+    void start(quint8 starter, quint8 groupNumber);
     /**
      * @brief Handles moves from player
      * @param fx Start x coordinate
