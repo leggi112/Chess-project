@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['_7egamehandler_0',['~GameHandler',['../class_game_handler.html#a8cc0cd8b7912d7a9ddfb26003b0c4b9b',1,'GameHandler']]],
-  ['_7enetwork_1',['~Network',['../class_network.html#ac5138f30f4a492ea6967d18a3ebd1b0f',1,'Network']]],
-  ['_7eudpsocket_2',['~UdpSocket',['../class_udp_socket.html#a39efa650c6fecaf092a4dcc0f4ff3c9d',1,'UdpSocket']]]
+  ['udp_5fhost_5flist_0',['udp_host_list',['../classWidget.html#a09e2bc0e247764ffa01ef4da834e7b8a',1,'Widget']]],
+  ['udphoststogui_1',['UdpHostsToGui',['../classNetwork.html#acd698484e1516e7f8c8a825181135844',1,'Network']]],
+  ['udpsocket_2',['UdpSocket',['../classUdpSocket.html#ab2607c374dcdc5da4adfaebee50d790b',1,'UdpSocket']]]
 ];

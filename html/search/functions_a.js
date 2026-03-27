@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['pawnupgrade_0',['pawnUpgrade',['../class_game_handler.html#a5f23ce5c2aed5de1d1c4fedf4564123c',1,'GameHandler::pawnUpgrade()'],['../class_game.html#a92edb33240061d50b8ab77d4dc1a0e53',1,'Game::pawnUpgrade()']]],
-  ['piece_1',['Piece',['../class_piece.html#a0c3b17b7fb720720ea4977166c62783c',1,'Piece']]],
-  ['promotepawn_2',['promotePawn',['../class_board.html#aa4cbb8397aed250d280cd95768ee9c17',1,'Board']]]
+  ['oncheck_0',['onCheck',['../classWidget.html#a4467bcacd22b991d70b1bdb83685302c',1,'Widget']]],
+  ['oncheckmate_1',['onCheckMate',['../classWidget.html#a72c7fd4d74ad7e9d1bd0bb76513da9fd',1,'Widget']]],
+  ['ongetside_2',['onGetSide',['../classWidget.html#aa9dece16ba5b3ddef0417d1100e31fda',1,'Widget']]]
 ];

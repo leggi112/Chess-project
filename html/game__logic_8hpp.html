@@ -57,7 +57,7 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;"
+  <div id="splitbar" style="-moz-user-select:none;" 
        class="ui-resizable-handle">
   </div>
 </div>
@@ -92,7 +92,7 @@ $(function(){initNavTree('game__logic_8hpp.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>Manage the entire gamelogic (access to UI and network, make moves, check for status, etc.).
+<p>Manage the entire gamelogic (access to UI and network, make moves, check for status, etc.).  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="board_8hpp_source.html">board.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="move__validation_8hpp_source.html">move_validation.hpp</a>&quot;</code><br />
@@ -104,8 +104,8 @@ $(function(){initNavTree('game__logic_8hpp.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
-<tr class="memitem:Game" id="r_Game"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_game.html">Game</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gamehandle class.  <a href="class_game.html#details">More...</a><br /></td></tr>
+<tr class="memitem:Game" id="r_Game"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classGame.html">Game</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gamehandle class.  <a href="classGame.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
@@ -130,18 +130,18 @@ Enumerations</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a8e17553b8deb5a594e43df15beb10286" id="r_a8e17553b8deb5a594e43df15beb10286"><td class="memItemLeft"><a id="a8e17553b8deb5a594e43df15beb10286" name="a8e17553b8deb5a594e43df15beb10286"></a>
-bool&#160;</td><td class="memItemRight"><b>isInCheck</b> (const <a class="el" href="class_board.html">Board</a> &amp;board, <a class="el" href="chess__types_8hpp.html#ab87bacfdad76e61b9412d7124be44c1c">Color</a> color)</td></tr>
+bool&#160;</td><td class="memItemRight"><b>isInCheck</b> (const <a class="el" href="classBoard.html">Board</a> &amp;board, <a class="el" href="chess__types_8hpp.html#ab87bacfdad76e61b9412d7124be44c1c">Color</a> color)</td></tr>
 <tr class="memdesc:a8e17553b8deb5a594e43df15beb10286"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if king is in check. <br /></td></tr>
 <tr class="memitem:a83722630c3954b940b37b288be66dbdc" id="r_a83722630c3954b940b37b288be66dbdc"><td class="memItemLeft"><a id="a83722630c3954b940b37b288be66dbdc" name="a83722630c3954b940b37b288be66dbdc"></a>
-std::pair&lt; int, int &gt;&#160;</td><td class="memItemRight"><b>findKing</b> (const <a class="el" href="class_board.html">Board</a> &amp;board, <a class="el" href="chess__types_8hpp.html#ab87bacfdad76e61b9412d7124be44c1c">Color</a> color)</td></tr>
+std::pair&lt; int, int &gt;&#160;</td><td class="memItemRight"><b>findKing</b> (const <a class="el" href="classBoard.html">Board</a> &amp;board, <a class="el" href="chess__types_8hpp.html#ab87bacfdad76e61b9412d7124be44c1c">Color</a> color)</td></tr>
 <tr class="memdesc:a83722630c3954b940b37b288be66dbdc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Find the king on the board. <br /></td></tr>
-<tr class="memitem:a95c1ae996318cdad9657e74e15862553" id="r_a95c1ae996318cdad9657e74e15862553"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a95c1ae996318cdad9657e74e15862553">countPieces</a> (const <a class="el" href="class_board.html">Board</a> &amp;board)</td></tr>
+<tr class="memitem:a95c1ae996318cdad9657e74e15862553" id="r_a95c1ae996318cdad9657e74e15862553"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a95c1ae996318cdad9657e74e15862553">countPieces</a> (const <a class="el" href="classBoard.html">Board</a> &amp;board)</td></tr>
 <tr class="memdesc:a95c1ae996318cdad9657e74e15862553"><td class="mdescLeft">&#160;</td><td class="mdescRight">Count pieces on board.  <br /></td></tr>
-<tr class="memitem:a053cc3635a829b4f98826439c8ccc839" id="r_a053cc3635a829b4f98826439c8ccc839"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a053cc3635a829b4f98826439c8ccc839">isCheckmate</a> (const <a class="el" href="class_board.html">Board</a> &amp;board, <a class="el" href="chess__types_8hpp.html#ab87bacfdad76e61b9412d7124be44c1c">Color</a> color)</td></tr>
+<tr class="memitem:a053cc3635a829b4f98826439c8ccc839" id="r_a053cc3635a829b4f98826439c8ccc839"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a053cc3635a829b4f98826439c8ccc839">isCheckmate</a> (const <a class="el" href="classBoard.html">Board</a> &amp;board, <a class="el" href="chess__types_8hpp.html#ab87bacfdad76e61b9412d7124be44c1c">Color</a> color)</td></tr>
 <tr class="memdesc:a053cc3635a829b4f98826439c8ccc839"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check game won/lost.  <br /></td></tr>
-<tr class="memitem:a078c8425daa0f15e95a35cb5e85faee7" id="r_a078c8425daa0f15e95a35cb5e85faee7"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a078c8425daa0f15e95a35cb5e85faee7">isStalemate</a> (const <a class="el" href="class_board.html">Board</a> &amp;board, <a class="el" href="chess__types_8hpp.html#ab87bacfdad76e61b9412d7124be44c1c">Color</a> color)</td></tr>
+<tr class="memitem:a078c8425daa0f15e95a35cb5e85faee7" id="r_a078c8425daa0f15e95a35cb5e85faee7"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a078c8425daa0f15e95a35cb5e85faee7">isStalemate</a> (const <a class="el" href="classBoard.html">Board</a> &amp;board, <a class="el" href="chess__types_8hpp.html#ab87bacfdad76e61b9412d7124be44c1c">Color</a> color)</td></tr>
 <tr class="memdesc:a078c8425daa0f15e95a35cb5e85faee7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check is game is a draw.  <br /></td></tr>
-<tr class="memitem:a36ce82c6d01e8852efc2f992ef1a9eee" id="r_a36ce82c6d01e8852efc2f992ef1a9eee"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a36ce82c6d01e8852efc2f992ef1a9eee">iterateAll</a> (const <a class="el" href="class_board.html">Board</a> &amp;board, <a class="el" href="chess__types_8hpp.html#ab87bacfdad76e61b9412d7124be44c1c">Color</a> color)</td></tr>
+<tr class="memitem:a36ce82c6d01e8852efc2f992ef1a9eee" id="r_a36ce82c6d01e8852efc2f992ef1a9eee"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a36ce82c6d01e8852efc2f992ef1a9eee">iterateAll</a> (const <a class="el" href="classBoard.html">Board</a> &amp;board, <a class="el" href="chess__types_8hpp.html#ab87bacfdad76e61b9412d7124be44c1c">Color</a> color)</td></tr>
 <tr class="memdesc:a36ce82c6d01e8852efc2f992ef1a9eee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if movement is possible.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
@@ -205,7 +205,7 @@ std::pair&lt; int, int &gt;&#160;</td><td class="memItemRight"><b>findKing</b> (
         <tr>
           <td class="memname">int countPieces </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="class_board.html">Board</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>board</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="classBoard.html">Board</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>board</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -230,7 +230,7 @@ std::pair&lt; int, int &gt;&#160;</td><td class="memItemRight"><b>findKing</b> (
         <tr>
           <td class="memname">bool isCheckmate </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="class_board.html">Board</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>board</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="classBoard.html">Board</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>board</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -261,7 +261,7 @@ std::pair&lt; int, int &gt;&#160;</td><td class="memItemRight"><b>findKing</b> (
         <tr>
           <td class="memname">bool isStalemate </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="class_board.html">Board</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>board</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="classBoard.html">Board</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>board</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -292,7 +292,7 @@ std::pair&lt; int, int &gt;&#160;</td><td class="memItemRight"><b>findKing</b> (
         <tr>
           <td class="memname">bool iterateAll </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="class_board.html">Board</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>board</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="classBoard.html">Board</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>board</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>

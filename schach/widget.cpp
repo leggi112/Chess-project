@@ -120,6 +120,7 @@ void Widget::fromGame(QString currentBoard) {
     ui->statusDisplay->append(_isMyTurn ? "Your turn!" : "Opp's turn...");
 
     // parse currentBoard into pieces mapping
+
     _pieceSelected = false;
     _selectedPiece = nullptr;
     _fx = 0;
@@ -137,7 +138,11 @@ void Widget::fromGame(QString currentBoard) {
             QString colourPc;
 
             if (pcsChar == '0') {
-                _gridPieces[7 - i][j] = nullptr;
+                if (_gridPieces[7-i][j] != nullptr) {
+                    delete _gridPieces[7-i][j];
+                    _gridPieces[7 - i][j] = nullptr;
+                }
+
                 continue;
             }
 
@@ -306,6 +311,7 @@ void Widget::on_disconnectButton_clicked() {
     ui->statusDisplay->append("Disconnected.");
     emit requestDisconnect();
     clearBoard();
+    _lastBoard = "";
     initPieces(8);
     initMenu();
 
@@ -329,7 +335,7 @@ void Widget::gamemodeSelect() {
         updateUIMenu(UIGameState::Playing);
         // display to box
         _whodis = 0;
-        ui->gamemodeButton->setText("Sever");
+        ui->gamemodeButton->setText("Server");
     });
 
     connect(clientStart, &QAction::triggered, this, [this]() {
@@ -354,6 +360,7 @@ void Widget::gamemodeSelect() {
         _mySide = Side::White;
         _isMyTurn = true;
         _enableClick = true;
+        ui->gamemodeButton->setText("AI");
         emit startAi();
     });
 }
@@ -422,21 +429,31 @@ void Widget::clickBoard(int i, int j) {
         quint8 ty = j8;
         if (tx == _fx && ty == _fy) {
             _pieceSelected = false;
+            _selectedPiece->removeHighlight();
             ui->statusDisplay->append("Piece Deselected.");
             return;
         }
         UIPiece *targetPiece = _gridPieces[i][j];
         if (targetPiece != nullptr && _mySide == targetPiece->getSide()) {
-            _fx = tx;
-            _fy = ty;
-            ui->statusDisplay->append("Seleced Piece changed to the piece at (" + _fx + ',' + _fy +
-                                      ')');
+            //Rochade support, en passant should just work without extra code
+            if (_selectedPiece->getType()=="K" && targetPiece->getType()=="R"){
+                emit sendMove(_fx,_fy,tx,ty);
+            } else {
+                _selectedPiece->removeHighlight();
+                _selectedPiece = targetPiece;
+                _selectedPiece->highlightBorder();
+                _fx = tx;
+                _fy = ty;
+                ui->statusDisplay->append("Selection changed");
+            }
+
             return;
         }
 
         qDebug() << _fx << "," << _fy << "," << tx << "," << ty;
 
         emit sendMove(_fx, _fy, tx, ty);
+
         _pieceSelected = false;
         _fx = 0;
         _fy = 0;
@@ -492,15 +509,26 @@ void Widget::initBoard() {
 void Widget::clearBoard() {
     _selectedPiece = nullptr;
     _pieceSelected = false;
+
+
     for (int i = 0; i < 8; i++) {
         for (int j = 0; j < 8; j++) {
             if (_gridPieces[i][j] != nullptr) {
-                board->removeItem(_gridPieces[i][j]->getIcon());
+               board->removeItem(_gridPieces[i][j]->getIcon());
+
                 delete _gridPieces[i][j];
                 _gridPieces[i][j] = nullptr;
             }
         }
     }
+    //wipe everything off the board
+    for (QGraphicsItem *item : board->items()) {
+        if (item->zValue()>=200) {
+            board->removeItem(item);
+            delete item;
+        }
+    }
+    board->update();
 }
 
 //------PIECES------
@@ -525,6 +553,17 @@ UIPiece::UIPiece(QGraphicsScene *board, int gridSize, const QString &filename, i
 
     _pieceIcon->setPos(col * gridSize + offset, row * gridSize + offset);
     _pieceIcon->setZValue(1); // on top of board
+}
+
+UIPiece::~UIPiece() {
+    if (_pieceIcon) {
+        _pieceIcon->setGraphicsEffect(nullptr);
+        if (_pieceIcon->scene()) {
+            _pieceIcon->scene()->removeItem(_pieceIcon);
+        }
+        _pieceIcon->setVisible(false); //just do this instead of delete to avoid seg fault
+        _pieceIcon->setEnabled(false);
+    }
 }
 
 QGraphicsSvgItem *UIPiece::getIcon() const { return _pieceIcon; }
@@ -552,9 +591,29 @@ Side UIPiece::getSide() const { return _colour; }
 QString UIPiece::getType() const { return _type; }
 
 void UIPiece::highlightBorder() const {
-    // QGraphicsRectItem* high = new QGraphicsRectItem(_pieceIcon->boundingRect(),_pieceIcon);
-    // high->setBrush(QColor(74,100,48,100));
-    // high->setPen(Qt::NoPen);
+    QGraphicsDropShadowEffect *bg = new QGraphicsDropShadowEffect();
+    bg->setBlurRadius(15);
+    bg->setColor(QColor(0,0,0));
+    bg->setOffset(0);
+    _pieceIcon->setGraphicsEffect(bg);
+}
+void UIPiece::highlightCheck() const {
+    QGraphicsDropShadowEffect *bg = new QGraphicsDropShadowEffect();
+    bg->setBlurRadius(20);
+    bg->setColor(QColor(255,165,0));
+    bg->setOffset(0);
+    _pieceIcon->setGraphicsEffect(bg);
+}
+void UIPiece::highlightCheckmate() const {
+    QGraphicsDropShadowEffect *bg = new QGraphicsDropShadowEffect();
+    bg->setBlurRadius(30); //slightly biiiig highlight
+    bg->setColor(Qt::red);
+    bg->setOffset(0);
+    _pieceIcon->setGraphicsEffect(bg);
+}
+
+void UIPiece::removeHighlight() const {
+    _pieceIcon->setGraphicsEffect(nullptr);
 }
 
 void Widget::promotionBoxDisplay(quint8 tx, quint8 ty, int gridSize, Side colour) {
@@ -685,11 +744,35 @@ void Widget::on_chatInput_returnPressed() {
 
 void Widget::onCheck(bool self) {
     ui->statusDisplay->append(self ? "You are in check!" : "Opponent is in check!");
+    Side whosAlmostGG = self ? _mySide : ( _mySide == Side::White ? Side::White : Side::Black);
+    //grid search again, pretty inefficient but works, exact logic as pawn searcher for promotion
+    for (int i = 0; i < 8; i++){
+        for (int j=0;j<8;j++){
+            UIPiece *p = _gridPieces[i][j];
+            if (p && p->getType().toUpper()=="K" && p->getSide() == whosAlmostGG){
+                p->highlightCheck();
+                return;
+            }
+        }
+    }
 }
 
 void Widget::onCheckMate(bool self) {
     ui->statusDisplay->append(self ? "You are check mate, its over!"
                                    : "Opponent is check mate, its over!");
+    Side whosGG = self ? _mySide : ( _mySide == Side::White ? Side::White : Side::Black);
+    //grid search again, pretty inefficient but works, exact logic as pawn searcher for promotion
+    for (int i = 0; i < 8; i++){
+        for (int j=0;j<8;j++){
+            UIPiece *p = _gridPieces[i][j];
+            if (p && p->getType().toUpper()=="K" && p->getSide() == whosGG){
+                p->highlightCheckmate();
+                _enableClick = false;
+                //_lastBoard = "";
+                return;
+            }
+        }
+    }
 }
 
 void Widget::onGetSide(QString side) {

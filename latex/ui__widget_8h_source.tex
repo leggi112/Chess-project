@@ -1,0 +1,284 @@
+\doxysection{ui\+\_\+widget.\+h}
+\hypertarget{ui__widget_8h_source}{}\label{ui__widget_8h_source}\index{schach/build/Desktop\_Qt\_6\_10\_2-\/Debug/ui\_widget.h@{schach/build/Desktop\_Qt\_6\_10\_2-\/Debug/ui\_widget.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/********************************************************************************}}
+\DoxyCodeLine{00002\ \textcolor{comment}{**\ Form\ generated\ from\ reading\ UI\ file\ 'widget.ui'}}
+\DoxyCodeLine{00003\ \textcolor{comment}{**}}
+\DoxyCodeLine{00004\ \textcolor{comment}{**\ Created\ by:\ Qt\ User\ Interface\ Compiler\ version\ 6.10.2}}
+\DoxyCodeLine{00005\ \textcolor{comment}{**}}
+\DoxyCodeLine{00006\ \textcolor{comment}{**\ WARNING!\ All\ changes\ made\ in\ this\ file\ will\ be\ lost\ when\ recompiling\ UI\ file!}}
+\DoxyCodeLine{00007\ \textcolor{comment}{********************************************************************************/}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#ifndef\ UI\_WIDGET\_H}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#define\ UI\_WIDGET\_H}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <QtCore/QVariant>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <QtWidgets/QApplication>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <QtWidgets/QCheckBox>}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <QtWidgets/QFrame>}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <QtWidgets/QGraphicsView>}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <QtWidgets/QGridLayout>}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <QtWidgets/QGroupBox>}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ <QtWidgets/QHBoxLayout>}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ <QtWidgets/QLabel>}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ <QtWidgets/QLineEdit>}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ <QtWidgets/QListWidget>}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ <QtWidgets/QPushButton>}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#include\ <QtWidgets/QTextBrowser>}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ <QtWidgets/QVBoxLayout>}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#include\ <QtWidgets/QWidget>}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ QT\_BEGIN\_NAMESPACE}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classUi__Widget}{Ui\_Widget}}}
+\DoxyCodeLine{00031\ \{}
+\DoxyCodeLine{00032\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00033\ \ \ \ \ QHBoxLayout\ *horizontalLayout;}
+\DoxyCodeLine{00034\ \ \ \ \ QGraphicsView\ *boardContainer;}
+\DoxyCodeLine{00035\ \ \ \ \ QGroupBox\ *groupBox;}
+\DoxyCodeLine{00036\ \ \ \ \ QGridLayout\ *gridLayout;}
+\DoxyCodeLine{00037\ \ \ \ \ QPushButton\ *disconnectButton;}
+\DoxyCodeLine{00038\ \ \ \ \ QFrame\ *frame;}
+\DoxyCodeLine{00039\ \ \ \ \ QHBoxLayout\ *horizontalLayout\_6;}
+\DoxyCodeLine{00040\ \ \ \ \ QFrame\ *frame\_2;}
+\DoxyCodeLine{00041\ \ \ \ \ QVBoxLayout\ *verticalLayout\_5;}
+\DoxyCodeLine{00042\ \ \ \ \ QLabel\ *label\_5;}
+\DoxyCodeLine{00043\ \ \ \ \ QLineEdit\ *nameBox;}
+\DoxyCodeLine{00044\ \ \ \ \ QLabel\ *label;}
+\DoxyCodeLine{00045\ \ \ \ \ QLineEdit\ *ipBox;}
+\DoxyCodeLine{00046\ \ \ \ \ QLabel\ *label\_2;}
+\DoxyCodeLine{00047\ \ \ \ \ QLineEdit\ *portBox;}
+\DoxyCodeLine{00048\ \ \ \ \ QFrame\ *frame\_3;}
+\DoxyCodeLine{00049\ \ \ \ \ QVBoxLayout\ *verticalLayout\_6;}
+\DoxyCodeLine{00050\ \ \ \ \ QLabel\ *label\_4;}
+\DoxyCodeLine{00051\ \ \ \ \ QListWidget\ *udpList;}
+\DoxyCodeLine{00052\ \ \ \ \ QPushButton\ *gamemodeButton;}
+\DoxyCodeLine{00053\ \ \ \ \ QPushButton\ *playButton;}
+\DoxyCodeLine{00054\ \ \ \ \ QLabel\ *label\_3;}
+\DoxyCodeLine{00055\ \ \ \ \ QGroupBox\ *connectionType;}
+\DoxyCodeLine{00056\ \ \ \ \ QHBoxLayout\ *horizontalLayout\_2;}
+\DoxyCodeLine{00057\ \ \ \ \ QPushButton\ *serverConnect;}
+\DoxyCodeLine{00058\ \ \ \ \ QPushButton\ *clientConnect;}
+\DoxyCodeLine{00059\ \ \ \ \ QCheckBox\ *udpCheck;}
+\DoxyCodeLine{00060\ \ \ \ \ QLineEdit\ *chatInput;}
+\DoxyCodeLine{00061\ \ \ \ \ QPushButton\ *connectButton;}
+\DoxyCodeLine{00062\ \ \ \ \ QLabel\ *label\_6;}
+\DoxyCodeLine{00063\ \ \ \ \ QTextBrowser\ *statusDisplay;}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordtype}{void}\ setupUi(QWidget\ *\doxymbox{\hyperlink{classWidget}{Widget}})}
+\DoxyCodeLine{00066\ \ \ \ \ \{}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{classWidget}{Widget}}-\/>objectName().isEmpty())}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classWidget}{Widget}}-\/>setObjectName(\textcolor{stringliteral}{"{}Widget"{}});}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classWidget}{Widget}}-\/>resize(1603,\ 1074);}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ horizontalLayout\ =\ \textcolor{keyword}{new}\ QHBoxLayout(\doxymbox{\hyperlink{classWidget}{Widget}});}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ horizontalLayout-\/>setObjectName(\textcolor{stringliteral}{"{}horizontalLayout"{}});}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ boardContainer\ =\ \textcolor{keyword}{new}\ QGraphicsView(\doxymbox{\hyperlink{classWidget}{Widget}});}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ boardContainer-\/>setObjectName(\textcolor{stringliteral}{"{}boardContainer"{}});}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ horizontalLayout-\/>addWidget(boardContainer);}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ groupBox\ =\ \textcolor{keyword}{new}\ QGroupBox(\doxymbox{\hyperlink{classWidget}{Widget}});}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ groupBox-\/>setObjectName(\textcolor{stringliteral}{"{}groupBox"{}});}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ groupBox-\/>setEnabled(\textcolor{keyword}{true});}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ QSizePolicy\ sizePolicy(QSizePolicy::Policy::Fixed,\ QSizePolicy::Policy::MinimumExpanding);}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ sizePolicy.setHorizontalStretch(0);}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ sizePolicy.setVerticalStretch(0);}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ sizePolicy.setHeightForWidth(groupBox-\/>sizePolicy().hasHeightForWidth());}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ groupBox-\/>setSizePolicy(sizePolicy);}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ gridLayout\ =\ \textcolor{keyword}{new}\ QGridLayout(groupBox);}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ gridLayout-\/>setObjectName(\textcolor{stringliteral}{"{}gridLayout"{}});}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ disconnectButton\ =\ \textcolor{keyword}{new}\ QPushButton(groupBox);}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ disconnectButton-\/>setObjectName(\textcolor{stringliteral}{"{}disconnectButton"{}});}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ gridLayout-\/>addWidget(disconnectButton,\ 5,\ 0,\ 1,\ 1);}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ frame\ =\ \textcolor{keyword}{new}\ QFrame(groupBox);}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ frame-\/>setObjectName(\textcolor{stringliteral}{"{}frame"{}});}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ QSizePolicy\ sizePolicy1(QSizePolicy::Policy::Preferred,\ QSizePolicy::Policy::Preferred);}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ sizePolicy1.setHorizontalStretch(0);}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ sizePolicy1.setVerticalStretch(0);}
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ sizePolicy1.setHeightForWidth(frame-\/>sizePolicy().hasHeightForWidth());}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ frame-\/>setSizePolicy(sizePolicy1);}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ frame-\/>setMinimumSize(QSize(0,\ 185));}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ frame-\/>setMaximumSize(QSize(16777215,\ 601));}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ horizontalLayout\_6\ =\ \textcolor{keyword}{new}\ QHBoxLayout(frame);}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ horizontalLayout\_6-\/>setObjectName(\textcolor{stringliteral}{"{}horizontalLayout\_6"{}});}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ frame\_2\ =\ \textcolor{keyword}{new}\ QFrame(frame);}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ frame\_2-\/>setObjectName(\textcolor{stringliteral}{"{}frame\_2"{}});}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ QSizePolicy\ sizePolicy2(QSizePolicy::Policy::Expanding,\ QSizePolicy::Policy::Fixed);}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ sizePolicy2.setHorizontalStretch(0);}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ sizePolicy2.setVerticalStretch(0);}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ sizePolicy2.setHeightForWidth(frame\_2-\/>sizePolicy().hasHeightForWidth());}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ frame\_2-\/>setSizePolicy(sizePolicy2);}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ frame\_2-\/>setFrameShape(QFrame::Shape::NoFrame);}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ frame\_2-\/>setFrameShadow(QFrame::Shadow::Raised);}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ verticalLayout\_5\ =\ \textcolor{keyword}{new}\ QVBoxLayout(frame\_2);}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ verticalLayout\_5-\/>setObjectName(\textcolor{stringliteral}{"{}verticalLayout\_5"{}});}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ label\_5\ =\ \textcolor{keyword}{new}\ QLabel(frame\_2);}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ label\_5-\/>setObjectName(\textcolor{stringliteral}{"{}label\_5"{}});}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ verticalLayout\_5-\/>addWidget(label\_5);}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ nameBox\ =\ \textcolor{keyword}{new}\ QLineEdit(frame\_2);}
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ nameBox-\/>setObjectName(\textcolor{stringliteral}{"{}nameBox"{}});}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ verticalLayout\_5-\/>addWidget(nameBox);}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ label\ =\ \textcolor{keyword}{new}\ QLabel(frame\_2);}
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ label-\/>setObjectName(\textcolor{stringliteral}{"{}label"{}});}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ verticalLayout\_5-\/>addWidget(label);}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ ipBox\ =\ \textcolor{keyword}{new}\ QLineEdit(frame\_2);}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ ipBox-\/>setObjectName(\textcolor{stringliteral}{"{}ipBox"{}});}
+\DoxyCodeLine{00131\ }
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ verticalLayout\_5-\/>addWidget(ipBox);}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ label\_2\ =\ \textcolor{keyword}{new}\ QLabel(frame\_2);}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ label\_2-\/>setObjectName(\textcolor{stringliteral}{"{}label\_2"{}});}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ verticalLayout\_5-\/>addWidget(label\_2);}
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ portBox\ =\ \textcolor{keyword}{new}\ QLineEdit(frame\_2);}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ portBox-\/>setObjectName(\textcolor{stringliteral}{"{}portBox"{}});}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ sizePolicy2.setHeightForWidth(portBox-\/>sizePolicy().hasHeightForWidth());}
+\DoxyCodeLine{00142\ \ \ \ \ \ \ \ \ portBox-\/>setSizePolicy(sizePolicy2);}
+\DoxyCodeLine{00143\ }
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ verticalLayout\_5-\/>addWidget(portBox);}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ horizontalLayout\_6-\/>addWidget(frame\_2);}
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ frame\_3\ =\ \textcolor{keyword}{new}\ QFrame(frame);}
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ frame\_3-\/>setObjectName(\textcolor{stringliteral}{"{}frame\_3"{}});}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ frame\_3-\/>setFrameShape(QFrame::Shape::NoFrame);}
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ frame\_3-\/>setFrameShadow(QFrame::Shadow::Plain);}
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ verticalLayout\_6\ =\ \textcolor{keyword}{new}\ QVBoxLayout(frame\_3);}
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ verticalLayout\_6-\/>setObjectName(\textcolor{stringliteral}{"{}verticalLayout\_6"{}});}
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ label\_4\ =\ \textcolor{keyword}{new}\ QLabel(frame\_3);}
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ label\_4-\/>setObjectName(\textcolor{stringliteral}{"{}label\_4"{}});}
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ verticalLayout\_6-\/>addWidget(label\_4);}
+\DoxyCodeLine{00159\ }
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ udpList\ =\ \textcolor{keyword}{new}\ QListWidget(frame\_3);}
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ udpList-\/>setObjectName(\textcolor{stringliteral}{"{}udpList"{}});}
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ sizePolicy2.setHeightForWidth(udpList-\/>sizePolicy().hasHeightForWidth());}
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ udpList-\/>setSizePolicy(sizePolicy2);}
+\DoxyCodeLine{00164\ }
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ verticalLayout\_6-\/>addWidget(udpList);}
+\DoxyCodeLine{00166\ }
+\DoxyCodeLine{00167\ }
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ horizontalLayout\_6-\/>addWidget(frame\_3);}
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00170\ }
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ gridLayout-\/>addWidget(frame,\ 3,\ 0,\ 1,\ 1);}
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ gamemodeButton\ =\ \textcolor{keyword}{new}\ QPushButton(groupBox);}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ gamemodeButton-\/>setObjectName(\textcolor{stringliteral}{"{}gamemodeButton"{}});}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ gamemodeButton-\/>setEnabled(\textcolor{keyword}{true});}
+\DoxyCodeLine{00176\ }
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ gridLayout-\/>addWidget(gamemodeButton,\ 7,\ 0,\ 1,\ 1);}
+\DoxyCodeLine{00178\ }
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ playButton\ =\ \textcolor{keyword}{new}\ QPushButton(groupBox);}
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ playButton-\/>setObjectName(\textcolor{stringliteral}{"{}playButton"{}});}
+\DoxyCodeLine{00181\ }
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ gridLayout-\/>addWidget(playButton,\ 8,\ 0,\ 1,\ 1);}
+\DoxyCodeLine{00183\ }
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ label\_3\ =\ \textcolor{keyword}{new}\ QLabel(groupBox);}
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ label\_3-\/>setObjectName(\textcolor{stringliteral}{"{}label\_3"{}});}
+\DoxyCodeLine{00186\ }
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ gridLayout-\/>addWidget(label\_3,\ 6,\ 0,\ 1,\ 1);}
+\DoxyCodeLine{00188\ }
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ connectionType\ =\ \textcolor{keyword}{new}\ QGroupBox(groupBox);}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ connectionType-\/>setObjectName(\textcolor{stringliteral}{"{}connectionType"{}});}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ horizontalLayout\_2\ =\ \textcolor{keyword}{new}\ QHBoxLayout(connectionType);}
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ horizontalLayout\_2-\/>setObjectName(\textcolor{stringliteral}{"{}horizontalLayout\_2"{}});}
+\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ serverConnect\ =\ \textcolor{keyword}{new}\ QPushButton(connectionType);}
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ serverConnect-\/>setObjectName(\textcolor{stringliteral}{"{}serverConnect"{}});}
+\DoxyCodeLine{00195\ }
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ horizontalLayout\_2-\/>addWidget(serverConnect);}
+\DoxyCodeLine{00197\ }
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ clientConnect\ =\ \textcolor{keyword}{new}\ QPushButton(connectionType);}
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ clientConnect-\/>setObjectName(\textcolor{stringliteral}{"{}clientConnect"{}});}
+\DoxyCodeLine{00200\ }
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ horizontalLayout\_2-\/>addWidget(clientConnect);}
+\DoxyCodeLine{00202\ }
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ udpCheck\ =\ \textcolor{keyword}{new}\ QCheckBox(connectionType);}
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ udpCheck-\/>setObjectName(\textcolor{stringliteral}{"{}udpCheck"{}});}
+\DoxyCodeLine{00205\ }
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ horizontalLayout\_2-\/>addWidget(udpCheck);}
+\DoxyCodeLine{00207\ }
+\DoxyCodeLine{00208\ }
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ gridLayout-\/>addWidget(connectionType,\ 1,\ 0,\ 1,\ 1);}
+\DoxyCodeLine{00210\ }
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ chatInput\ =\ \textcolor{keyword}{new}\ QLineEdit(groupBox);}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ chatInput-\/>setObjectName(\textcolor{stringliteral}{"{}chatInput"{}});}
+\DoxyCodeLine{00213\ }
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ gridLayout-\/>addWidget(chatInput,\ 10,\ 0,\ 1,\ 1);}
+\DoxyCodeLine{00215\ }
+\DoxyCodeLine{00216\ \ \ \ \ \ \ \ \ connectButton\ =\ \textcolor{keyword}{new}\ QPushButton(groupBox);}
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ connectButton-\/>setObjectName(\textcolor{stringliteral}{"{}connectButton"{}});}
+\DoxyCodeLine{00218\ }
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ gridLayout-\/>addWidget(connectButton,\ 4,\ 0,\ 1,\ 1);}
+\DoxyCodeLine{00220\ }
+\DoxyCodeLine{00221\ \ \ \ \ \ \ \ \ label\_6\ =\ \textcolor{keyword}{new}\ QLabel(groupBox);}
+\DoxyCodeLine{00222\ \ \ \ \ \ \ \ \ label\_6-\/>setObjectName(\textcolor{stringliteral}{"{}label\_6"{}});}
+\DoxyCodeLine{00223\ }
+\DoxyCodeLine{00224\ \ \ \ \ \ \ \ \ gridLayout-\/>addWidget(label\_6,\ 11,\ 0,\ 1,\ 1);}
+\DoxyCodeLine{00225\ }
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ statusDisplay\ =\ \textcolor{keyword}{new}\ QTextBrowser(groupBox);}
+\DoxyCodeLine{00227\ \ \ \ \ \ \ \ \ statusDisplay-\/>setObjectName(\textcolor{stringliteral}{"{}statusDisplay"{}});}
+\DoxyCodeLine{00228\ }
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \ \ gridLayout-\/>addWidget(statusDisplay,\ 9,\ 0,\ 1,\ 1);}
+\DoxyCodeLine{00230\ }
+\DoxyCodeLine{00231\ }
+\DoxyCodeLine{00232\ \ \ \ \ \ \ \ \ horizontalLayout-\/>addWidget(groupBox);}
+\DoxyCodeLine{00233\ }
+\DoxyCodeLine{00234\ }
+\DoxyCodeLine{00235\ \ \ \ \ \ \ \ \ retranslateUi(\doxymbox{\hyperlink{classWidget}{Widget}});}
+\DoxyCodeLine{00236\ }
+\DoxyCodeLine{00237\ \ \ \ \ \ \ \ \ QMetaObject::connectSlotsByName(\doxymbox{\hyperlink{classWidget}{Widget}});}
+\DoxyCodeLine{00238\ \ \ \ \ \}\ \textcolor{comment}{//\ setupUi}}
+\DoxyCodeLine{00239\ }
+\DoxyCodeLine{00240\ \ \ \ \ \textcolor{keywordtype}{void}\ retranslateUi(QWidget\ *\doxymbox{\hyperlink{classWidget}{Widget}})}
+\DoxyCodeLine{00241\ \ \ \ \ \{}
+\DoxyCodeLine{00242\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classWidget}{Widget}}-\/>setWindowTitle(QCoreApplication::translate(\textcolor{stringliteral}{"{}Widget"{}},\ \textcolor{stringliteral}{"{}Widget"{}},\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00243\ \ \ \ \ \ \ \ \ groupBox-\/>setTitle(QCoreApplication::translate(\textcolor{stringliteral}{"{}Widget"{}},\ \textcolor{stringliteral}{"{}Game\ Mode"{}},\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00244\ \ \ \ \ \ \ \ \ disconnectButton-\/>setText(QCoreApplication::translate(\textcolor{stringliteral}{"{}Widget"{}},\ \textcolor{stringliteral}{"{}Disconnect"{}},\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00245\ \ \ \ \ \ \ \ \ label\_5-\/>setText(QCoreApplication::translate(\textcolor{stringliteral}{"{}Widget"{}},\ \textcolor{stringliteral}{"{}Name:"{}},\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00246\ \ \ \ \ \ \ \ \ label-\/>setText(QCoreApplication::translate(\textcolor{stringliteral}{"{}Widget"{}},\ \textcolor{stringliteral}{"{}IP:"{}},\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ ipBox-\/>setText(QString());}
+\DoxyCodeLine{00248\ \ \ \ \ \ \ \ \ label\_2-\/>setText(QCoreApplication::translate(\textcolor{stringliteral}{"{}Widget"{}},\ \textcolor{stringliteral}{"{}Port:"{}},\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ portBox-\/>setText(QString());}
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ label\_4-\/>setText(QCoreApplication::translate(\textcolor{stringliteral}{"{}Widget"{}},\ \textcolor{stringliteral}{"{}Gefundene\ Verbindungen:"{}},\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ gamemodeButton-\/>setText(QCoreApplication::translate(\textcolor{stringliteral}{"{}Widget"{}},\ \textcolor{stringliteral}{"{}Select"{}},\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00252\ \ \ \ \ \ \ \ \ playButton-\/>setText(QCoreApplication::translate(\textcolor{stringliteral}{"{}Widget"{}},\ \textcolor{stringliteral}{"{}Play!"{}},\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ label\_3-\/>setText(QCoreApplication::translate(\textcolor{stringliteral}{"{}Widget"{}},\ \textcolor{stringliteral}{"{}Pick\ start:"{}},\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00254\ \ \ \ \ \ \ \ \ connectionType-\/>setTitle(QCoreApplication::translate(\textcolor{stringliteral}{"{}Widget"{}},\ \textcolor{stringliteral}{"{}Who\ are\ you"{}},\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00255\ \ \ \ \ \ \ \ \ serverConnect-\/>setText(QCoreApplication::translate(\textcolor{stringliteral}{"{}Widget"{}},\ \textcolor{stringliteral}{"{}Server"{}},\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00256\ \ \ \ \ \ \ \ \ clientConnect-\/>setText(QCoreApplication::translate(\textcolor{stringliteral}{"{}Widget"{}},\ \textcolor{stringliteral}{"{}Client"{}},\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00257\ \ \ \ \ \ \ \ \ udpCheck-\/>setText(QCoreApplication::translate(\textcolor{stringliteral}{"{}Widget"{}},\ \textcolor{stringliteral}{"{}UDP-\/Broadcast"{}},\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00258\ \ \ \ \ \ \ \ \ connectButton-\/>setText(QCoreApplication::translate(\textcolor{stringliteral}{"{}Widget"{}},\ \textcolor{stringliteral}{"{}Connect"{}},\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00259\ \ \ \ \ \ \ \ \ label\_6-\/>setText(QCoreApplication::translate(\textcolor{stringliteral}{"{}Widget"{}},\ \textcolor{stringliteral}{"{}Press\ enter\ to\ send\ a\ message"{}},\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00260\ \ \ \ \ \ \ \ \ statusDisplay-\/>setHtml(QCoreApplication::translate(\textcolor{stringliteral}{"{}Widget"{}},\ \textcolor{stringliteral}{"{}<!DOCTYPE\ HTML\ PUBLIC\ \(\backslash\)"{}-\///W3C//DTD\ HTML\ 4.0//EN\(\backslash\)"{}\ \(\backslash\)"{}http://www.w3.org/TR/REC-\/html40/strict.dtd\(\backslash\)"{}>\(\backslash\)n"{}}}
+\DoxyCodeLine{00261\ \textcolor{stringliteral}{"{}<html><head><meta\ name=\(\backslash\)"{}qrichtext\(\backslash\)"{}\ content=\(\backslash\)"{}1\(\backslash\)"{}\ /><meta\ charset=\(\backslash\)"{}utf-\/8\(\backslash\)"{}\ /><style\ type=\(\backslash\)"{}text/css\(\backslash\)"{}>\(\backslash\)n"{}}}
+\DoxyCodeLine{00262\ \textcolor{stringliteral}{"{}p,\ li\ \{\ white-\/space:\ pre-\/wrap;\ \}\(\backslash\)n"{}}}
+\DoxyCodeLine{00263\ \textcolor{stringliteral}{"{}hr\ \{\ height:\ 1px;\ border-\/width:\ 0;\ \}\(\backslash\)n"{}}}
+\DoxyCodeLine{00264\ \textcolor{stringliteral}{"{}li.unchecked::marker\ \{\ content:\ \(\backslash\)"{}\(\backslash\)\(\backslash\)2610\(\backslash\)"{};\ \}\(\backslash\)n"{}}}
+\DoxyCodeLine{00265\ \textcolor{stringliteral}{"{}li.checked::marker\ \{\ content:\ \(\backslash\)"{}\(\backslash\)\(\backslash\)2612\(\backslash\)"{};\ \}\(\backslash\)n"{}}}
+\DoxyCodeLine{00266\ \textcolor{stringliteral}{"{}</style></head><body\ style=\(\backslash\)"{}\ font-\/family:'Cantarell';\ font-\/size:11pt;\ font-\/weight:400;\ font-\/style:normal;\(\backslash\)"{}>\(\backslash\)n"{}}}
+\DoxyCodeLine{00267\ \textcolor{stringliteral}{"{}<p\ style=\(\backslash\)"{}\ margin-\/top:0px;\ margin-\/bottom:0px;\ margin-\/left:0px;\ margin-\/right:0px;\ -\/qt-\/block-\/indent:0;\ text-\/indent:0px;\(\backslash\)"{}>Welcome\ to\ chess!</p></body></html>"{}},\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00268\ \ \ \ \ \}\ \textcolor{comment}{//\ retranslateUi}}
+\DoxyCodeLine{00269\ }
+\DoxyCodeLine{00270\ \};}
+\DoxyCodeLine{00271\ }
+\DoxyCodeLine{00272\ \textcolor{keyword}{namespace\ }Ui\ \{}
+\DoxyCodeLine{00273\ \ \ \ \ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classUi_1_1Widget}{Widget}}:\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{classUi__Widget}{Ui\_Widget}}\ \{\};}
+\DoxyCodeLine{00274\ \}\ \textcolor{comment}{//\ namespace\ Ui}}
+\DoxyCodeLine{00275\ }
+\DoxyCodeLine{00276\ QT\_END\_NAMESPACE}
+\DoxyCodeLine{00277\ }
+\DoxyCodeLine{00278\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ UI\_WIDGET\_H}}
+
+\end{DoxyCode}

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['move_0',['Move',['../struct_move.html',1,'']]]
+  ['move_0',['Move',['../structMove.html',1,'']]]
 ];

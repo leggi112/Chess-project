@@ -1,17 +1,24 @@
 var hierarchy =
 [
-    [ "Behaviour", "class_behaviour.html", null ],
-    [ "Board", "class_board.html", null ],
-    [ "Game", "class_game.html", null ],
-    [ "Move", "struct_move.html", null ],
-    [ "Piece", "class_piece.html", null ],
+    [ "Behaviour", "classBehaviour.html", null ],
+    [ "Board", "classBoard.html", null ],
+    [ "Game", "classGame.html", null ],
+    [ "Move", "structMove.html", null ],
+    [ "Piece", "classPiece.html", null ],
     [ "QObject", null, [
-      [ "GameHandler", "class_game_handler.html", null ],
-      [ "Network", "class_network.html", null ],
-      [ "UdpSocket", "class_udp_socket.html", null ]
+      [ "GameHandler", "classGameHandler.html", null ],
+      [ "Network", "classNetwork.html", null ],
+      [ "UdpSocket", "classUdpSocket.html", null ]
     ] ],
+    [ "QT_WARNING_DISABLE_DEPRECATED::qt_meta_tag_ZN11GameHandlerE_t", "structQT__WARNING__DISABLE__DEPRECATED_1_1qt__meta__tag__ZN11GameHandlerE__t.html", null ],
+    [ "QT_WARNING_DISABLE_DEPRECATED::qt_meta_tag_ZN6WidgetE_t", "structQT__WARNING__DISABLE__DEPRECATED_1_1qt__meta__tag__ZN6WidgetE__t.html", null ],
+    [ "QT_WARNING_DISABLE_DEPRECATED::qt_meta_tag_ZN7NetworkE_t", "structQT__WARNING__DISABLE__DEPRECATED_1_1qt__meta__tag__ZN7NetworkE__t.html", null ],
+    [ "QT_WARNING_DISABLE_DEPRECATED::qt_meta_tag_ZN9UdpSocketE_t", "structQT__WARNING__DISABLE__DEPRECATED_1_1qt__meta__tag__ZN9UdpSocketE__t.html", null ],
     [ "QWidget", null, [
-      [ "Widget", "class_widget.html", null ]
+      [ "Widget", "classWidget.html", null ]
     ] ],
-    [ "UIPiece", "class_u_i_piece.html", null ]
+    [ "Ui_Widget", "classUi__Widget.html", [
+      [ "Ui::Widget", "classUi_1_1Widget.html", null ]
+    ] ],
+    [ "UIPiece", "classUIPiece.html", null ]
 ];

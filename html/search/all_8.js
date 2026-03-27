@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['incommingchatmessage_0',['incommingChatMessage',['../class_network.html#af7af6963dcc805ae33accda1023f259c',1,'Network']]],
+  ['incommingchatmessage_0',['incommingChatMessage',['../classNetwork.html#af7af6963dcc805ae33accda1023f259c',1,'Network']]],
   ['ischeckmate_1',['isCheckmate',['../game__logic_8hpp.html#a053cc3635a829b4f98826439c8ccc839',1,'game_logic.cpp']]],
   ['isinbound_2',['isInbound',['../move__validation_8hpp.html#a2004fd11c3c7adfa214f53bcbc187e06',1,'move_validation.cpp']]],
   ['isincheck_3',['isInCheck',['../game__logic_8hpp.html#a8e17553b8deb5a594e43df15beb10286',1,'game_logic.cpp']]],

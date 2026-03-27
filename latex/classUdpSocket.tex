@@ -1,0 +1,120 @@
+\doxysection{Udp\+Socket Class Reference}
+\hypertarget{classUdpSocket}{}\label{classUdpSocket}\index{UdpSocket@{UdpSocket}}
+
+
+Acts either as UDP broadcast server or UDP listener.  
+
+
+
+
+{\ttfamily \+\#include $<$udp\+Bc.\+hpp$>$}
+
+Inheritance diagram for Udp\+Socket:\+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{classUdpSocket}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Slots}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{classUdpSocket_a90b21b1fb7532582e2d81db732df37e7}{start\+Broadcast}} (QString name, quint16 port)
+\begin{DoxyCompactList}\small\item\em Starts the object as UDP broadcast server. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{classUdpSocket_a04a164b3ad075996d0c6d9f9a54e8ddd}{start\+Listening}} ()
+\begin{DoxyCompactList}\small\item\em Starts the object as UDP listener. \end{DoxyCompactList}\item 
+\Hypertarget{classUdpSocket_ad37a753c47db957ccff5c1eb5aef88b9}\label{classUdpSocket_ad37a753c47db957ccff5c1eb5aef88b9} 
+void {\bfseries stop} ()
+\begin{DoxyCompactList}\small\item\em Stops the object to send/\+listen to a UDP broadcast. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Signals}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{classUdpSocket_a856654f18f048b02ec03568ffeb861c9}{send\+Udp\+Hosts}} (QList$<$ std::\+tuple$<$ QString, QString, QString $>$ $>$ hosts)
+\begin{DoxyCompactList}\small\item\em Sends found UDP connections to UI. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classUdpSocket_ab2607c374dcdc5da4adfaebee50d790b}{Udp\+Socket}} (QObject \texorpdfstring{$\ast$}{*}parent=nullptr)
+\begin{DoxyCompactList}\small\item\em Constructs an unstarted object of type \doxylink{classUdpSocket}{Udp\+Socket}. \end{DoxyCompactList}\item 
+\Hypertarget{classUdpSocket_a39efa650c6fecaf092a4dcc0f4ff3c9d}\label{classUdpSocket_a39efa650c6fecaf092a4dcc0f4ff3c9d} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}\+Udp\+Socket} ()=default
+\begin{DoxyCompactList}\small\item\em Default destructor. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Acts either as UDP broadcast server or UDP listener. 
+
+\label{doc-constructors}
+\Hypertarget{classUdpSocket_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classUdpSocket_ab2607c374dcdc5da4adfaebee50d790b}\index{UdpSocket@{UdpSocket}!UdpSocket@{UdpSocket}}
+\index{UdpSocket@{UdpSocket}!UdpSocket@{UdpSocket}}
+\doxysubsubsection{\texorpdfstring{UdpSocket()}{UdpSocket()}}
+{\footnotesize\ttfamily \label{classUdpSocket_ab2607c374dcdc5da4adfaebee50d790b} 
+Udp\+Socket::\+\+Udp\+Socket (\begin{DoxyParamCaption}\item[{QObject \texorpdfstring{$\ast$}{*}}]{parent}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})}
+
+
+
+Constructs an unstarted object of type \doxylink{classUdpSocket}{Udp\+Socket}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em parent} & QObject for memory management \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{classUdpSocket_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classUdpSocket_a856654f18f048b02ec03568ffeb861c9}\index{UdpSocket@{UdpSocket}!sendUdpHosts@{sendUdpHosts}}
+\index{sendUdpHosts@{sendUdpHosts}!UdpSocket@{UdpSocket}}
+\doxysubsubsection{\texorpdfstring{sendUdpHosts}{sendUdpHosts}}
+{\footnotesize\ttfamily \label{classUdpSocket_a856654f18f048b02ec03568ffeb861c9} 
+void Udp\+Socket::\+send\+Udp\+Hosts (\begin{DoxyParamCaption}\item[{QList$<$ std::\+tuple$<$ QString, QString, QString $>$ $>$}]{hosts}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Sends found UDP connections to UI. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em hosts} & List of connection tuples($<$name$>$$<$ip$>$$<$port$>$) \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classUdpSocket_a90b21b1fb7532582e2d81db732df37e7}\index{UdpSocket@{UdpSocket}!startBroadcast@{startBroadcast}}
+\index{startBroadcast@{startBroadcast}!UdpSocket@{UdpSocket}}
+\doxysubsubsection{\texorpdfstring{startBroadcast}{startBroadcast}}
+{\footnotesize\ttfamily \label{classUdpSocket_a90b21b1fb7532582e2d81db732df37e7} 
+void Udp\+Socket::\+start\+Broadcast (\begin{DoxyParamCaption}\item[{QString}]{name}{, }\item[{quint16}]{port}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Starts the object as UDP broadcast server. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & Displayed name of the Server \\
+\hline
+{\em port} & TCP port the server listens on for game connection \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classUdpSocket_a04a164b3ad075996d0c6d9f9a54e8ddd}\index{UdpSocket@{UdpSocket}!startListening@{startListening}}
+\index{startListening@{startListening}!UdpSocket@{UdpSocket}}
+\doxysubsubsection{\texorpdfstring{startListening}{startListening}}
+{\footnotesize\ttfamily \label{classUdpSocket_a04a164b3ad075996d0c6d9f9a54e8ddd} 
+bool Udp\+Socket::\+start\+Listening (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Starts the object as UDP listener. 
+
+\begin{DoxyReturn}{Returns}
+bool is able to start listening 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+schach/\+udp\+Bc.\+hpp\item 
+schach/\+build/\+\+Desktop\+\_\+\+Qt\+\_\+6\+\_\+10\+\_\+2-\/\+Debug/\+moc\+\_\+udp\+Bc.\+cpp\item 
+schach/\+udp\+Bc.\+cpp\end{DoxyCompactItemize}

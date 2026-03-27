@@ -1,5 +1,8 @@
 var searchData=
 [
-  ['requestdisconnect_0',['requestDisconnect',['../class_network.html#ae4bb56f598489165e8b29a683d147037',1,'Network::requestDisconnect()'],['../class_widget.html#a17da2f4d2b6cc7b98a35bfd92084fb79',1,'Widget::requestDisconnect()']]],
-  ['running_1',['Running',['../game__logic_8hpp.html#a7899b65f1ea0f655e4bbf8d2a5714285a5bda814c4aedb126839228f1a3d92f09',1,'game_logic.hpp']]]
+  ['pawnupgrade_0',['pawnUpgrade',['../classGameHandler.html#a5f23ce5c2aed5de1d1c4fedf4564123c',1,'GameHandler::pawnUpgrade()'],['../classGame.html#a92edb33240061d50b8ab77d4dc1a0e53',1,'Game::pawnUpgrade()']]],
+  ['piece_1',['Piece',['../classPiece.html',1,'Piece'],['../classPiece.html#a0c3b17b7fb720720ea4977166c62783c',1,'Piece::Piece()']]],
+  ['piecetype_2',['PieceType',['../chess__types_8hpp.html#a12ed9719bbdf7bc596ff7a6f4bf3f021',1,'chess_types.hpp']]],
+  ['promotepawn_3',['promotePawn',['../classBoard.html#aa4cbb8397aed250d280cd95768ee9c17',1,'Board']]],
+  ['promoteto_4',['promoteTo',['../classWidget.html#afab5e490c6943e82514dfa9f39e8e03a',1,'Widget']]]
 ];

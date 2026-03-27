@@ -1,6 +1,6 @@
 var game__logic_8hpp =
 [
-    [ "Game", "class_game.html", "class_game" ],
+    [ "Game", "classGame.html", "classGame" ],
     [ "GameState", "game__logic_8hpp.html#a7899b65f1ea0f655e4bbf8d2a5714285", [
       [ "Running", "game__logic_8hpp.html#a7899b65f1ea0f655e4bbf8d2a5714285a5bda814c4aedb126839228f1a3d92f09", null ],
       [ "Capture", "game__logic_8hpp.html#a7899b65f1ea0f655e4bbf8d2a5714285a44a50f07b4bdc57740901280f9eddaf5", null ],

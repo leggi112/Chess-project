@@ -1,0 +1,164 @@
+\doxysection{Game Class Reference}
+\hypertarget{classGame}{}\label{classGame}\index{Game@{Game}}
+
+
+Gamehandle class.  
+
+
+
+
+{\ttfamily \+\#include $<$game\+\_\+logic.\+hpp$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{classGame_a07b0d484a17d3737d7d3accd7485fb9a}{make\+Move}} (\doxymbox{\hyperlink{structMove}{Move}} move)
+\begin{DoxyCompactList}\small\item\em Manage the validation and execution of a move. \end{DoxyCompactList}\item 
+std::\+string \doxymbox{\hyperlink{classGame_a4be0bbfc29c68aec37e61626ebfe1414}{to\+FEN}} () const
+\begin{DoxyCompactList}\small\item\em Export board state as a string. \end{DoxyCompactList}\item 
+\Hypertarget{classGame_acd3dc01123d9dc0fd12345ca45abd2ed}\label{classGame_acd3dc01123d9dc0fd12345ca45abd2ed} 
+int {\bfseries get\+Count} () const
+\begin{DoxyCompactList}\small\item\em Get count of moves. \end{DoxyCompactList}\item 
+\Hypertarget{classGame_aa64a982529cd07d2138d29106934f47a}\label{classGame_aa64a982529cd07d2138d29106934f47a} 
+\doxymbox{\hyperlink{chess__types_8hpp_ab87bacfdad76e61b9412d7124be44c1c}{Color}} {\bfseries get\+Color} () const
+\begin{DoxyCompactList}\small\item\em Get current color of active player. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classGame_a92edb33240061d50b8ab77d4dc1a0e53}{pawn\+Upgrade}} (\doxymbox{\hyperlink{chess__types_8hpp_a12ed9719bbdf7bc596ff7a6f4bf3f021}{Piece\+Type}} piece)
+\begin{DoxyCompactList}\small\item\em Upgrade pawn in last row. \end{DoxyCompactList}\item 
+std::\+vector$<$ uint8\+\_\+t $>$ \doxymbox{\hyperlink{classGame_a7a606df8636b706ccc5382788234a2f8}{export\+TCPMove}} ()
+\begin{DoxyCompactList}\small\item\em Export lase move for the network. \end{DoxyCompactList}\item 
+std::\+vector$<$ uint8\+\_\+t $>$ \doxymbox{\hyperlink{classGame_a1c388d030ae9f05bfc2deefd206cf56d}{export\+TCPResponse}} ()
+\begin{DoxyCompactList}\small\item\em Export gamestate as response. \end{DoxyCompactList}\item 
+std::\+vector$<$ uint8\+\_\+t $>$ \doxymbox{\hyperlink{classGame_a924f17f9440907cc73274e4bd1cffe26}{export\+TCPStart}} (int starter, int group\+Number)
+\begin{DoxyCompactList}\small\item\em Announce the game start. \end{DoxyCompactList}\item 
+\Hypertarget{classGame_a6d44ddbcfb11ca5ac8128e02bc647823}\label{classGame_a6d44ddbcfb11ca5ac8128e02bc647823} 
+std::\+vector$<$ uint8\+\_\+t $>$ {\bfseries export\+TCPStart\+Response} ()
+\begin{DoxyCompactList}\small\item\em Acknowledge game start. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classGame_a42b215aceaf5a9ac89256f51d2ab41cf}{set\+Group\+Number}} (int group\+Number)
+\begin{DoxyCompactList}\small\item\em Store group number received from the start packet. \end{DoxyCompactList}\item 
+\Hypertarget{classGame_a8e27ba4d2152639bac7a17ed1e7cb5fd}\label{classGame_a8e27ba4d2152639bac7a17ed1e7cb5fd} 
+void {\bfseries TCPTo\+Vector} (const std::\+vector$<$ uint8\+\_\+t $>$ \&data)
+\begin{DoxyCompactList}\small\item\em Convert bit vector in a move and executes directly. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classGame_af5bc546b0c766ecf2f7e008f750832ed}\label{classGame_af5bc546b0c766ecf2f7e008f750832ed} 
+\doxymbox{\hyperlink{classBoard}{Board}} {\bfseries board}
+\begin{DoxyCompactList}\small\item\em Construct the board. \end{DoxyCompactList}\item 
+\Hypertarget{classGame_ad9fc2a8710ee56916f79314b91112ed0}\label{classGame_ad9fc2a8710ee56916f79314b91112ed0} 
+\doxymbox{\hyperlink{game__logic_8hpp_a7899b65f1ea0f655e4bbf8d2a5714285}{Game\+State}} {\bfseries state} = \doxymbox{\hyperlink{game__logic_8hpp_a7899b65f1ea0f655e4bbf8d2a5714285a5bda814c4aedb126839228f1a3d92f09}{Game\+State::\+\+Running}}
+\begin{DoxyCompactList}\small\item\em Current gamestate. \end{DoxyCompactList}\item 
+\Hypertarget{classGame_a34fc103b899b7789684ebb135b1b7520}\label{classGame_a34fc103b899b7789684ebb135b1b7520} 
+std::\+optional$<$ \doxymbox{\hyperlink{structMove}{Move}} $>$ {\bfseries last\+Move}
+\begin{DoxyCompactList}\small\item\em Last move for pawn move-\/validation. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Gamehandle class. 
+
+Manages the entire game like making inputs to move export states to ui etc. 
+
+\label{doc-func-members}
+\Hypertarget{classGame_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classGame_a7a606df8636b706ccc5382788234a2f8}\index{Game@{Game}!exportTCPMove@{exportTCPMove}}
+\index{exportTCPMove@{exportTCPMove}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{exportTCPMove()}{exportTCPMove()}}
+{\footnotesize\ttfamily \label{classGame_a7a606df8636b706ccc5382788234a2f8} 
+std::\+vector$<$ uint8\+\_\+t $>$ Game::\+export\+TCPMove (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Export lase move for the network. 
+
+Export the last move into a network-\/readable byte vector. \Hypertarget{classGame_a1c388d030ae9f05bfc2deefd206cf56d}\index{Game@{Game}!exportTCPResponse@{exportTCPResponse}}
+\index{exportTCPResponse@{exportTCPResponse}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{exportTCPResponse()}{exportTCPResponse()}}
+{\footnotesize\ttfamily \label{classGame_a1c388d030ae9f05bfc2deefd206cf56d} 
+std::\+vector$<$ uint8\+\_\+t $>$ Game::\+export\+TCPResponse (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Export gamestate as response. 
+
+Export the gamestate as a response to a received move by the network, to check for communication errors \Hypertarget{classGame_a924f17f9440907cc73274e4bd1cffe26}\index{Game@{Game}!exportTCPStart@{exportTCPStart}}
+\index{exportTCPStart@{exportTCPStart}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{exportTCPStart()}{exportTCPStart()}}
+{\footnotesize\ttfamily \label{classGame_a924f17f9440907cc73274e4bd1cffe26} 
+std::\+vector$<$ uint8\+\_\+t $>$ Game::\+export\+TCPStart (\begin{DoxyParamCaption}\item[{int}]{starter}{, }\item[{int}]{group\+Number}{}\end{DoxyParamCaption})}
+
+
+
+Announce the game start. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em starter} & Determine if server or client starts to play \\
+\hline
+{\em group\+Number} & Common number to set the server-\/client pair \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classGame_a07b0d484a17d3737d7d3accd7485fb9a}\index{Game@{Game}!makeMove@{makeMove}}
+\index{makeMove@{makeMove}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{makeMove()}{makeMove()}}
+{\footnotesize\ttfamily \label{classGame_a07b0d484a17d3737d7d3accd7485fb9a} 
+void Game::\+make\+Move (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structMove}{Move}}}]{move}{}\end{DoxyParamCaption})}
+
+
+
+Manage the validation and execution of a move. 
+
+This function is the core of the entire chess logic. Check if the move is possible, if so update the board,
+
+
+\begin{DoxyParams}{Parameters}
+{\em move} & Source and destination coordinates. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classGame_a92edb33240061d50b8ab77d4dc1a0e53}\index{Game@{Game}!pawnUpgrade@{pawnUpgrade}}
+\index{pawnUpgrade@{pawnUpgrade}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{pawnUpgrade()}{pawnUpgrade()}}
+{\footnotesize\ttfamily \label{classGame_a92edb33240061d50b8ab77d4dc1a0e53} 
+void Game::\+pawn\+Upgrade (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{chess__types_8hpp_a12ed9719bbdf7bc596ff7a6f4bf3f021}{Piece\+Type}}}]{piece}{}\end{DoxyParamCaption})}
+
+
+
+Upgrade pawn in last row. 
+
+Update the piecetype of the pawn in the last row and check for Game\+States Memorise the piece in which it\textquotesingle{}s transformed to make TCPExport
+
+
+\begin{DoxyParams}{Parameters}
+{\em piece} & \doxylink{classPiece}{Piece} in which the pawn will transform to \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classGame_a42b215aceaf5a9ac89256f51d2ab41cf}\index{Game@{Game}!setGroupNumber@{setGroupNumber}}
+\index{setGroupNumber@{setGroupNumber}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{setGroupNumber()}{setGroupNumber()}}
+{\footnotesize\ttfamily \label{classGame_a42b215aceaf5a9ac89256f51d2ab41cf} 
+void Game::\+set\+Group\+Number (\begin{DoxyParamCaption}\item[{int}]{group\+Number}{}\end{DoxyParamCaption})}
+
+
+
+Store group number received from the start packet. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em group\+Number} & Common number to set the server-\/client pair \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classGame_a4be0bbfc29c68aec37e61626ebfe1414}\index{Game@{Game}!toFEN@{toFEN}}
+\index{toFEN@{toFEN}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{toFEN()}{toFEN()}}
+{\footnotesize\ttfamily \label{classGame_a4be0bbfc29c68aec37e61626ebfe1414} 
+std::\+string Game::\+to\+FEN (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Export board state as a string. 
+
+Export the entire board and additional information (current player, current piece positions, and current \doxylink{game__logic_8hpp_a7899b65f1ea0f655e4bbf8d2a5714285}{Game\+State}) 
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+schach/\+logic/\+include/\+\doxymbox{\hyperlink{game__logic_8hpp}{game\+\_\+logic.\+hpp}}\item 
+schach/\+logic/\+src/\+game\+\_\+logic.\+cpp\end{DoxyCompactItemize}

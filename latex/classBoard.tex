@@ -1,0 +1,150 @@
+\doxysection{Board Class Reference}
+\hypertarget{classBoard}{}\label{classBoard}\index{Board@{Board}}
+
+
+Manage the actions on the board.  
+
+
+
+
+{\ttfamily \+\#include $<$board.\+hpp$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classBoard_a9ee491d4fea680cf69b033374a9fdfcb}{Board}} ()
+\begin{DoxyCompactList}\small\item\em Initializes the board with the standard chess starting position. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{classBoard_ad7d3fa823fc6501f92222354853e4e86}{move\+Piece}} (\doxymbox{\hyperlink{structMove}{Move}} move)
+\begin{DoxyCompactList}\small\item\em Moves a piece from one position to another without validation. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classBoard_aa4cbb8397aed250d280cd95768ee9c17}{promote\+Pawn}} (int row, int col, \doxymbox{\hyperlink{chess__types_8hpp_a12ed9719bbdf7bc596ff7a6f4bf3f021}{Piece\+Type}} piece)
+\begin{DoxyCompactList}\small\item\em Promotes a pawn to a different piece type. \end{DoxyCompactList}\item 
+const std::\+optional$<$ \doxymbox{\hyperlink{classPiece}{Piece}} $>$ \& \doxymbox{\hyperlink{classBoard_ad5b436ca96cf522bbe33b58065114c96}{at}} (int row, int col) const
+\begin{DoxyCompactList}\small\item\em Returns a read-\/only reference to the piece at the given position. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classBoard_a1168a8f6e191768d822c387621ef4010}{clear\+Field}} (int row, int col)
+\begin{DoxyCompactList}\small\item\em Clears a field by removing any piece on it. \end{DoxyCompactList}\item 
+std::\+string \doxymbox{\hyperlink{classBoard_ab2c295a70e0705a584f7c3cfd0f2222b}{to\+FEN}} () const
+\begin{DoxyCompactList}\small\item\em Exports the current board state as a FEN position string. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Manage the actions on the board. 
+
+\label{doc-constructors}
+\Hypertarget{classBoard_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classBoard_a9ee491d4fea680cf69b033374a9fdfcb}\index{Board@{Board}!Board@{Board}}
+\index{Board@{Board}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{Board()}{Board()}}
+{\footnotesize\ttfamily \label{classBoard_a9ee491d4fea680cf69b033374a9fdfcb} 
+Board::\+\+Board (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the board with the standard chess starting position. 
+
+White pieces on rows 0–1, black pieces on rows 6–7. 
+
+\label{doc-func-members}
+\Hypertarget{classBoard_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classBoard_ad5b436ca96cf522bbe33b58065114c96}\index{Board@{Board}!at@{at}}
+\index{at@{at}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{at()}{at()}}
+{\footnotesize\ttfamily \label{classBoard_ad5b436ca96cf522bbe33b58065114c96} 
+const std::\+optional$<$ \doxymbox{\hyperlink{classPiece}{Piece}} $>$ \& Board::\+at (\begin{DoxyParamCaption}\item[{int}]{row}{, }\item[{int}]{col}{}\end{DoxyParamCaption}) const}
+
+
+
+Returns a read-\/only reference to the piece at the given position. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em row} & Row index (0–7). \\
+\hline
+{\em col} & Column index (0–7). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Reference to an optional \doxylink{classPiece}{Piece} — empty if the field is unoccupied. 
+\end{DoxyReturn}
+\Hypertarget{classBoard_a1168a8f6e191768d822c387621ef4010}\index{Board@{Board}!clearField@{clearField}}
+\index{clearField@{clearField}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{clearField()}{clearField()}}
+{\footnotesize\ttfamily \label{classBoard_a1168a8f6e191768d822c387621ef4010} 
+void Board::\+clear\+Field (\begin{DoxyParamCaption}\item[{int}]{row}{, }\item[{int}]{col}{}\end{DoxyParamCaption})}
+
+
+
+Clears a field by removing any piece on it. 
+
+Used for en passant captures, where the captured pawn does not occupy the destination field of the capturing move.
+
+
+\begin{DoxyParams}{Parameters}
+{\em row} & Row of the field to clear. \\
+\hline
+{\em col} & Column of the field to clear. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classBoard_ad7d3fa823fc6501f92222354853e4e86}\index{Board@{Board}!movePiece@{movePiece}}
+\index{movePiece@{movePiece}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{movePiece()}{movePiece()}}
+{\footnotesize\ttfamily \label{classBoard_ad7d3fa823fc6501f92222354853e4e86} 
+bool Board::\+move\+Piece (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structMove}{Move}}}]{move}{}\end{DoxyParamCaption})}
+
+
+
+Moves a piece from one position to another without validation. 
+
+Overwrites the target field and clears the source field. Marks the moved piece as having moved (relevant for castling and pawn double moves).
+
+
+\begin{DoxyParams}{Parameters}
+{\em move} & Source and destination coordinates. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true (always succeeds; validation is the caller\textquotesingle{}s responsibility). 
+\end{DoxyReturn}
+\Hypertarget{classBoard_aa4cbb8397aed250d280cd95768ee9c17}\index{Board@{Board}!promotePawn@{promotePawn}}
+\index{promotePawn@{promotePawn}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{promotePawn()}{promotePawn()}}
+{\footnotesize\ttfamily \label{classBoard_aa4cbb8397aed250d280cd95768ee9c17} 
+void Board::\+promote\+Pawn (\begin{DoxyParamCaption}\item[{int}]{row}{, }\item[{int}]{col}{, }\item[{\doxymbox{\hyperlink{chess__types_8hpp_a12ed9719bbdf7bc596ff7a6f4bf3f021}{Piece\+Type}}}]{piece}{}\end{DoxyParamCaption})}
+
+
+
+Promotes a pawn to a different piece type. 
+
+Called by \doxylink{classGame_a92edb33240061d50b8ab77d4dc1a0e53}{Game::\+pawn\+Upgrade()} after the user has selected the promotion piece.
+
+
+\begin{DoxyParams}{Parameters}
+{\em row} & Row of the pawn to promote. \\
+\hline
+{\em col} & Column of the pawn to promote. \\
+\hline
+{\em piece} & The piece type to promote to. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classBoard_ab2c295a70e0705a584f7c3cfd0f2222b}\index{Board@{Board}!toFEN@{toFEN}}
+\index{toFEN@{toFEN}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{toFEN()}{toFEN()}}
+{\footnotesize\ttfamily \label{classBoard_ab2c295a70e0705a584f7c3cfd0f2222b} 
+std::\+string Board::\+to\+FEN (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Exports the current board state as a FEN position string. 
+
+Uses single characters per piece (uppercase = white, lowercase = black). Empty squares are represented as \textquotesingle{}0\textquotesingle{}.
+
+\begin{DoxyReturn}{Returns}
+FEN position string for the current board. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+schach/\+logic/\+include/\+\doxymbox{\hyperlink{board_8hpp}{board.\+hpp}}\item 
+schach/\+logic/\+src/\+board.\+cpp\end{DoxyCompactItemize}

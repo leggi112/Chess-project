@@ -2,40 +2,40 @@
 \hypertarget{move__validation_8hpp}{}\label{move__validation_8hpp}\index{schach/logic/include/move\_validation.hpp@{schach/logic/include/move\_validation.hpp}}
 
 
-validate if planned move is possible
+validate if planned move is possible  
 
 
 {\ttfamily \+\#include $<$optional$>$}\newline
 \doxysubsubsection*{Classes}
 \begin{DoxyCompactItemize}
-\item
-struct \doxymbox{\hyperlink{struct_move}{Move}}
+\item 
+struct \doxymbox{\hyperlink{structMove}{Move}}
 \begin{DoxyCompactList}\small\item\em Struct to merge source and target positions for modularity. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
-\item
+\item 
 bool \doxymbox{\hyperlink{move__validation_8hpp_a2004fd11c3c7adfa214f53bcbc187e06}{is\+Inbound}} (int to\+Row, int to\+Col)
-\begin{DoxyCompactList}\small\item\em Check if the move is on the board. \end{DoxyCompactList}\item
-bool \doxymbox{\hyperlink{move__validation_8hpp_a5328ccc8ba9ef84fab93fe61a1f866bf}{is\+Move\+Valid}} (const \doxymbox{\hyperlink{class_board}{Board}} \&board, \doxymbox{\hyperlink{struct_move}{Move}} move, std::\+optional$<$ \doxymbox{\hyperlink{struct_move}{Move}} $>$ last\+Move)
-\begin{DoxyCompactList}\small\item\em Check if the move is valid. \end{DoxyCompactList}\item
-bool \doxymbox{\hyperlink{move__validation_8hpp_a08045f1d88e8976a3d1548592971f2b1}{is\+Move\+Valid\+Raw}} (const \doxymbox{\hyperlink{class_board}{Board}} \&board, \doxymbox{\hyperlink{struct_move}{Move}} move, std::\+optional$<$ \doxymbox{\hyperlink{struct_move}{Move}} $>$ last\+Move)
-\begin{DoxyCompactList}\small\item\em Check if move is valid without checkmate checking. \end{DoxyCompactList}\item
-bool \doxymbox{\hyperlink{move__validation_8hpp_a59fc851960ca9829a7bee8ba0bfaf2c9}{isvalid\+King}} (const \doxymbox{\hyperlink{class_board}{Board}} \&board, \doxymbox{\hyperlink{struct_move}{Move}} move)
-\begin{DoxyCompactList}\small\item\em Validate if king move is possible. \end{DoxyCompactList}\item
-bool \doxymbox{\hyperlink{move__validation_8hpp_ae9c15db58119af7107f375e1123ad8df}{isvalid\+Queen}} (const \doxymbox{\hyperlink{class_board}{Board}} \&board, \doxymbox{\hyperlink{struct_move}{Move}} move)
-\begin{DoxyCompactList}\small\item\em Validate if queen move is possible. \end{DoxyCompactList}\item
-bool \doxymbox{\hyperlink{move__validation_8hpp_a1e1904b795bab225041eba55960cf45d}{isvalid\+Pawn}} (const \doxymbox{\hyperlink{class_board}{Board}} \&board, \doxymbox{\hyperlink{struct_move}{Move}} move, std::\+optional$<$ \doxymbox{\hyperlink{struct_move}{Move}} $>$ last\+Move)
-\begin{DoxyCompactList}\small\item\em Validate if pawn move is possible. \end{DoxyCompactList}\item
-bool \doxymbox{\hyperlink{move__validation_8hpp_a284c9439e971c94a9e3f4fa7424aa8de}{isvalid\+Knight}} (const \doxymbox{\hyperlink{class_board}{Board}} \&board, \doxymbox{\hyperlink{struct_move}{Move}} move)
-\begin{DoxyCompactList}\small\item\em Validate if knight move is possible. \end{DoxyCompactList}\item
-bool \doxymbox{\hyperlink{move__validation_8hpp_ae10e71dfc2e46b01d2c8c150f2ba4637}{isvalid\+Bishop}} (const \doxymbox{\hyperlink{class_board}{Board}} \&board, \doxymbox{\hyperlink{struct_move}{Move}} move)
-\begin{DoxyCompactList}\small\item\em Validate if bishop move is possible. \end{DoxyCompactList}\item
-bool \doxymbox{\hyperlink{move__validation_8hpp_a2b94dc58f63614dd07b2e3149866f342}{isvalid\+Rook}} (const \doxymbox{\hyperlink{class_board}{Board}} \&board, \doxymbox{\hyperlink{struct_move}{Move}} move)
+\begin{DoxyCompactList}\small\item\em Check if the move is on the board. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{move__validation_8hpp_a5328ccc8ba9ef84fab93fe61a1f866bf}{is\+Move\+Valid}} (const \doxymbox{\hyperlink{classBoard}{Board}} \&board, \doxymbox{\hyperlink{structMove}{Move}} move, std::\+optional$<$ \doxymbox{\hyperlink{structMove}{Move}} $>$ last\+Move)
+\begin{DoxyCompactList}\small\item\em Check if the move is valid. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{move__validation_8hpp_a08045f1d88e8976a3d1548592971f2b1}{is\+Move\+Valid\+Raw}} (const \doxymbox{\hyperlink{classBoard}{Board}} \&board, \doxymbox{\hyperlink{structMove}{Move}} move, std::\+optional$<$ \doxymbox{\hyperlink{structMove}{Move}} $>$ last\+Move)
+\begin{DoxyCompactList}\small\item\em Check if move is valid without checkmate checking. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{move__validation_8hpp_a59fc851960ca9829a7bee8ba0bfaf2c9}{isvalid\+King}} (const \doxymbox{\hyperlink{classBoard}{Board}} \&board, \doxymbox{\hyperlink{structMove}{Move}} move)
+\begin{DoxyCompactList}\small\item\em Validate if king move is possible. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{move__validation_8hpp_ae9c15db58119af7107f375e1123ad8df}{isvalid\+Queen}} (const \doxymbox{\hyperlink{classBoard}{Board}} \&board, \doxymbox{\hyperlink{structMove}{Move}} move)
+\begin{DoxyCompactList}\small\item\em Validate if queen move is possible. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{move__validation_8hpp_a1e1904b795bab225041eba55960cf45d}{isvalid\+Pawn}} (const \doxymbox{\hyperlink{classBoard}{Board}} \&board, \doxymbox{\hyperlink{structMove}{Move}} move, std::\+optional$<$ \doxymbox{\hyperlink{structMove}{Move}} $>$ last\+Move)
+\begin{DoxyCompactList}\small\item\em Validate if pawn move is possible. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{move__validation_8hpp_a284c9439e971c94a9e3f4fa7424aa8de}{isvalid\+Knight}} (const \doxymbox{\hyperlink{classBoard}{Board}} \&board, \doxymbox{\hyperlink{structMove}{Move}} move)
+\begin{DoxyCompactList}\small\item\em Validate if knight move is possible. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{move__validation_8hpp_ae10e71dfc2e46b01d2c8c150f2ba4637}{isvalid\+Bishop}} (const \doxymbox{\hyperlink{classBoard}{Board}} \&board, \doxymbox{\hyperlink{structMove}{Move}} move)
+\begin{DoxyCompactList}\small\item\em Validate if bishop move is possible. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{move__validation_8hpp_a2b94dc58f63614dd07b2e3149866f342}{isvalid\+Rook}} (const \doxymbox{\hyperlink{classBoard}{Board}} \&board, \doxymbox{\hyperlink{structMove}{Move}} move)
 \begin{DoxyCompactList}\small\item\em Validate if rook move is possible. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
-validate if planned move is possible
+validate if planned move is possible 
 
 
 
@@ -45,12 +45,12 @@ validate if planned move is possible
 \Hypertarget{move__validation_8hpp_a2004fd11c3c7adfa214f53bcbc187e06}\index{move\_validation.hpp@{move\_validation.hpp}!isInbound@{isInbound}}
 \index{isInbound@{isInbound}!move\_validation.hpp@{move\_validation.hpp}}
 \doxysubsubsection{\texorpdfstring{isInbound()}{isInbound()}}
-{\footnotesize\ttfamily \label{move__validation_8hpp_a2004fd11c3c7adfa214f53bcbc187e06}
+{\footnotesize\ttfamily \label{move__validation_8hpp_a2004fd11c3c7adfa214f53bcbc187e06} 
 bool is\+Inbound (\begin{DoxyParamCaption}\item[{int}]{to\+Row}{, }\item[{int}]{to\+Col}{}\end{DoxyParamCaption})}
 
 
 
-Check if the move is on the board.
+Check if the move is on the board. 
 
 
 \begin{DoxyParams}{Parameters}
@@ -62,12 +62,12 @@ Check if the move is on the board.
 \Hypertarget{move__validation_8hpp_a5328ccc8ba9ef84fab93fe61a1f866bf}\index{move\_validation.hpp@{move\_validation.hpp}!isMoveValid@{isMoveValid}}
 \index{isMoveValid@{isMoveValid}!move\_validation.hpp@{move\_validation.hpp}}
 \doxysubsubsection{\texorpdfstring{isMoveValid()}{isMoveValid()}}
-{\footnotesize\ttfamily \label{move__validation_8hpp_a5328ccc8ba9ef84fab93fe61a1f866bf}
-bool is\+Move\+Valid (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_board}{Board}} \&}]{board}{, }\item[{\doxymbox{\hyperlink{struct_move}{Move}}}]{move}{, }\item[{std::\+optional$<$ \doxymbox{\hyperlink{struct_move}{Move}} $>$}]{last\+Move}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{move__validation_8hpp_a5328ccc8ba9ef84fab93fe61a1f866bf} 
+bool is\+Move\+Valid (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{classBoard}{Board}} \&}]{board}{, }\item[{\doxymbox{\hyperlink{structMove}{Move}}}]{move}{, }\item[{std::\+optional$<$ \doxymbox{\hyperlink{structMove}{Move}} $>$}]{last\+Move}{}\end{DoxyParamCaption})}
 
 
 
-Check if the move is valid.
+Check if the move is valid. 
 
 Determine which piece validation method should be called
 
@@ -83,12 +83,12 @@ Determine which piece validation method should be called
 \Hypertarget{move__validation_8hpp_a08045f1d88e8976a3d1548592971f2b1}\index{move\_validation.hpp@{move\_validation.hpp}!isMoveValidRaw@{isMoveValidRaw}}
 \index{isMoveValidRaw@{isMoveValidRaw}!move\_validation.hpp@{move\_validation.hpp}}
 \doxysubsubsection{\texorpdfstring{isMoveValidRaw()}{isMoveValidRaw()}}
-{\footnotesize\ttfamily \label{move__validation_8hpp_a08045f1d88e8976a3d1548592971f2b1}
-bool is\+Move\+Valid\+Raw (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_board}{Board}} \&}]{board}{, }\item[{\doxymbox{\hyperlink{struct_move}{Move}}}]{move}{, }\item[{std::\+optional$<$ \doxymbox{\hyperlink{struct_move}{Move}} $>$}]{last\+Move}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{move__validation_8hpp_a08045f1d88e8976a3d1548592971f2b1} 
+bool is\+Move\+Valid\+Raw (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{classBoard}{Board}} \&}]{board}{, }\item[{\doxymbox{\hyperlink{structMove}{Move}}}]{move}{, }\item[{std::\+optional$<$ \doxymbox{\hyperlink{structMove}{Move}} $>$}]{last\+Move}{}\end{DoxyParamCaption})}
 
 
 
-Check if move is valid without checkmate checking.
+Check if move is valid without checkmate checking. 
 
 Validation without simulated move to prevent segmentation-\/faults, caused by infinity loop
 
@@ -104,12 +104,12 @@ Validation without simulated move to prevent segmentation-\/faults, caused by in
 \Hypertarget{move__validation_8hpp_ae10e71dfc2e46b01d2c8c150f2ba4637}\index{move\_validation.hpp@{move\_validation.hpp}!isvalidBishop@{isvalidBishop}}
 \index{isvalidBishop@{isvalidBishop}!move\_validation.hpp@{move\_validation.hpp}}
 \doxysubsubsection{\texorpdfstring{isvalidBishop()}{isvalidBishop()}}
-{\footnotesize\ttfamily \label{move__validation_8hpp_ae10e71dfc2e46b01d2c8c150f2ba4637}
-bool isvalid\+Bishop (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_board}{Board}} \&}]{board}{, }\item[{\doxymbox{\hyperlink{struct_move}{Move}}}]{move}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{move__validation_8hpp_ae10e71dfc2e46b01d2c8c150f2ba4637} 
+bool isvalid\+Bishop (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{classBoard}{Board}} \&}]{board}{, }\item[{\doxymbox{\hyperlink{structMove}{Move}}}]{move}{}\end{DoxyParamCaption})}
 
 
 
-Validate if bishop move is possible.
+Validate if bishop move is possible. 
 
 
 \begin{DoxyParams}{Parameters}
@@ -121,12 +121,12 @@ Validate if bishop move is possible.
 \Hypertarget{move__validation_8hpp_a59fc851960ca9829a7bee8ba0bfaf2c9}\index{move\_validation.hpp@{move\_validation.hpp}!isvalidKing@{isvalidKing}}
 \index{isvalidKing@{isvalidKing}!move\_validation.hpp@{move\_validation.hpp}}
 \doxysubsubsection{\texorpdfstring{isvalidKing()}{isvalidKing()}}
-{\footnotesize\ttfamily \label{move__validation_8hpp_a59fc851960ca9829a7bee8ba0bfaf2c9}
-bool isvalid\+King (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_board}{Board}} \&}]{board}{, }\item[{\doxymbox{\hyperlink{struct_move}{Move}}}]{move}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{move__validation_8hpp_a59fc851960ca9829a7bee8ba0bfaf2c9} 
+bool isvalid\+King (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{classBoard}{Board}} \&}]{board}{, }\item[{\doxymbox{\hyperlink{structMove}{Move}}}]{move}{}\end{DoxyParamCaption})}
 
 
 
-Validate if king move is possible.
+Validate if king move is possible. 
 
 
 \begin{DoxyParams}{Parameters}
@@ -138,12 +138,12 @@ Validate if king move is possible.
 \Hypertarget{move__validation_8hpp_a284c9439e971c94a9e3f4fa7424aa8de}\index{move\_validation.hpp@{move\_validation.hpp}!isvalidKnight@{isvalidKnight}}
 \index{isvalidKnight@{isvalidKnight}!move\_validation.hpp@{move\_validation.hpp}}
 \doxysubsubsection{\texorpdfstring{isvalidKnight()}{isvalidKnight()}}
-{\footnotesize\ttfamily \label{move__validation_8hpp_a284c9439e971c94a9e3f4fa7424aa8de}
-bool isvalid\+Knight (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_board}{Board}} \&}]{board}{, }\item[{\doxymbox{\hyperlink{struct_move}{Move}}}]{move}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{move__validation_8hpp_a284c9439e971c94a9e3f4fa7424aa8de} 
+bool isvalid\+Knight (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{classBoard}{Board}} \&}]{board}{, }\item[{\doxymbox{\hyperlink{structMove}{Move}}}]{move}{}\end{DoxyParamCaption})}
 
 
 
-Validate if knight move is possible.
+Validate if knight move is possible. 
 
 
 \begin{DoxyParams}{Parameters}
@@ -155,12 +155,12 @@ Validate if knight move is possible.
 \Hypertarget{move__validation_8hpp_a1e1904b795bab225041eba55960cf45d}\index{move\_validation.hpp@{move\_validation.hpp}!isvalidPawn@{isvalidPawn}}
 \index{isvalidPawn@{isvalidPawn}!move\_validation.hpp@{move\_validation.hpp}}
 \doxysubsubsection{\texorpdfstring{isvalidPawn()}{isvalidPawn()}}
-{\footnotesize\ttfamily \label{move__validation_8hpp_a1e1904b795bab225041eba55960cf45d}
-bool isvalid\+Pawn (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_board}{Board}} \&}]{board}{, }\item[{\doxymbox{\hyperlink{struct_move}{Move}}}]{move}{, }\item[{std::\+optional$<$ \doxymbox{\hyperlink{struct_move}{Move}} $>$}]{last\+Move}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{move__validation_8hpp_a1e1904b795bab225041eba55960cf45d} 
+bool isvalid\+Pawn (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{classBoard}{Board}} \&}]{board}{, }\item[{\doxymbox{\hyperlink{structMove}{Move}}}]{move}{, }\item[{std::\+optional$<$ \doxymbox{\hyperlink{structMove}{Move}} $>$}]{last\+Move}{}\end{DoxyParamCaption})}
 
 
 
-Validate if pawn move is possible.
+Validate if pawn move is possible. 
 
 
 \begin{DoxyParams}{Parameters}
@@ -174,12 +174,12 @@ Validate if pawn move is possible.
 \Hypertarget{move__validation_8hpp_ae9c15db58119af7107f375e1123ad8df}\index{move\_validation.hpp@{move\_validation.hpp}!isvalidQueen@{isvalidQueen}}
 \index{isvalidQueen@{isvalidQueen}!move\_validation.hpp@{move\_validation.hpp}}
 \doxysubsubsection{\texorpdfstring{isvalidQueen()}{isvalidQueen()}}
-{\footnotesize\ttfamily \label{move__validation_8hpp_ae9c15db58119af7107f375e1123ad8df}
-bool isvalid\+Queen (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_board}{Board}} \&}]{board}{, }\item[{\doxymbox{\hyperlink{struct_move}{Move}}}]{move}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{move__validation_8hpp_ae9c15db58119af7107f375e1123ad8df} 
+bool isvalid\+Queen (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{classBoard}{Board}} \&}]{board}{, }\item[{\doxymbox{\hyperlink{structMove}{Move}}}]{move}{}\end{DoxyParamCaption})}
 
 
 
-Validate if queen move is possible.
+Validate if queen move is possible. 
 
 
 \begin{DoxyParams}{Parameters}
@@ -191,12 +191,12 @@ Validate if queen move is possible.
 \Hypertarget{move__validation_8hpp_a2b94dc58f63614dd07b2e3149866f342}\index{move\_validation.hpp@{move\_validation.hpp}!isvalidRook@{isvalidRook}}
 \index{isvalidRook@{isvalidRook}!move\_validation.hpp@{move\_validation.hpp}}
 \doxysubsubsection{\texorpdfstring{isvalidRook()}{isvalidRook()}}
-{\footnotesize\ttfamily \label{move__validation_8hpp_a2b94dc58f63614dd07b2e3149866f342}
-bool isvalid\+Rook (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_board}{Board}} \&}]{board}{, }\item[{\doxymbox{\hyperlink{struct_move}{Move}}}]{move}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{move__validation_8hpp_a2b94dc58f63614dd07b2e3149866f342} 
+bool isvalid\+Rook (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{classBoard}{Board}} \&}]{board}{, }\item[{\doxymbox{\hyperlink{structMove}{Move}}}]{move}{}\end{DoxyParamCaption})}
 
 
 
-Validate if rook move is possible.
+Validate if rook move is possible. 
 
 
 \begin{DoxyParams}{Parameters}

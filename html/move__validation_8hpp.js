@@ -1,6 +1,6 @@
 var move__validation_8hpp =
 [
-    [ "Move", "struct_move.html", null ],
+    [ "Move", "structMove.html", null ],
     [ "isInbound", "move__validation_8hpp.html#a2004fd11c3c7adfa214f53bcbc187e06", null ],
     [ "isMoveValid", "move__validation_8hpp.html#a5328ccc8ba9ef84fab93fe61a1f866bf", null ],
     [ "isMoveValidRaw", "move__validation_8hpp.html#a08045f1d88e8976a3d1548592971f2b1", null ],

@@ -1,0 +1,186 @@
+\doxysection{Game\+Handler Class Reference}
+\hypertarget{classGameHandler}{}\label{classGameHandler}\index{GameHandler@{GameHandler}}
+
+
+Wrapper for game to be connected via signals/\+slots.  
+
+
+
+
+{\ttfamily \+\#include $<$game\+\_\+handler.\+hpp$>$}
+
+Inheritance diagram for Game\+Handler:\+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{classGameHandler}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Slots}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classGameHandler_a3576cb98795ec865ccf5350e4ce39ee4}\label{classGameHandler_a3576cb98795ec865ccf5350e4ce39ee4} 
+void {\bfseries start} (quint8 starter, quint8 group\+Number)
+\begin{DoxyCompactList}\small\item\em Receives from UI, that the game has started. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classGameHandler_a60cf4aaa7df35d17817fd4a472c78a91}{from\+Gui}} (quint8 fx, quint8 fy, quint8 tx, quint8 ty)
+\begin{DoxyCompactList}\small\item\em Handles moves from player. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classGameHandler_aae72a9f6c756daab42a036286e529b29}{from\+Network}} (QByte\+Array message)
+\begin{DoxyCompactList}\small\item\em Receives moves from network. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classGameHandler_a5286007e3de8582a745da3c677c34d07}{enable\+Ai}} (\doxymbox{\hyperlink{chess__types_8hpp_ab87bacfdad76e61b9412d7124be44c1c}{Color}} ai\+Color)
+\begin{DoxyCompactList}\small\item\em Setup ai enemy. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classGameHandler_a5f23ce5c2aed5de1d1c4fedf4564123c}{pawn\+Upgrade}} (QString piece)
+\begin{DoxyCompactList}\small\item\em Receives pawn promotion choice from UI. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Signals}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{classGameHandler_a328a9e23d6cd233f6c3b337e3cfbeb42}{to\+Gui}} (QString current\+Board)
+\begin{DoxyCompactList}\small\item\em Sends current board via string to UI. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classGameHandler_acd3c9b3199b938762b9fdf5979cdda0a}{to\+Network}} (QByte\+Array message)
+\begin{DoxyCompactList}\small\item\em Sends move to network. \end{DoxyCompactList}\item 
+\Hypertarget{classGameHandler_a8e1f124cc8016b36fa24d274307c1706}\label{classGameHandler_a8e1f124cc8016b36fa24d274307c1706} 
+void {\bfseries check} (bool self)
+\item 
+\Hypertarget{classGameHandler_ae55ce3571af141e868893ec47b772ec9}\label{classGameHandler_ae55ce3571af141e868893ec47b772ec9} 
+void {\bfseries check\+Mate} (bool self)
+\item 
+\Hypertarget{classGameHandler_a3a2fdf02ebc916770d3de7316f07b885}\label{classGameHandler_a3a2fdf02ebc916770d3de7316f07b885} 
+void {\bfseries send\+Side} (QString side)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classGameHandler_adad0b640201750721a287430ea131e54}{Game\+Handler}} (QObject \texorpdfstring{$\ast$}{*}parent=nullptr)
+\begin{DoxyCompactList}\small\item\em Constructs a \doxylink{classGameHandler}{Game\+Handler} object. \end{DoxyCompactList}\item 
+\Hypertarget{classGameHandler_a8cc0cd8b7912d7a9ddfb26003b0c4b9b}\label{classGameHandler_a8cc0cd8b7912d7a9ddfb26003b0c4b9b} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}\+Game\+Handler} ()=default
+\begin{DoxyCompactList}\small\item\em Default destructor for memory management. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Wrapper for game to be connected via signals/\+slots. 
+
+\label{doc-constructors}
+\Hypertarget{classGameHandler_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classGameHandler_adad0b640201750721a287430ea131e54}\index{GameHandler@{GameHandler}!GameHandler@{GameHandler}}
+\index{GameHandler@{GameHandler}!GameHandler@{GameHandler}}
+\doxysubsubsection{\texorpdfstring{GameHandler()}{GameHandler()}}
+{\footnotesize\ttfamily \label{classGameHandler_adad0b640201750721a287430ea131e54} 
+Game\+Handler::\+\+Game\+Handler (\begin{DoxyParamCaption}\item[{QObject \texorpdfstring{$\ast$}{*}}]{parent}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})}
+
+
+
+Constructs a \doxylink{classGameHandler}{Game\+Handler} object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em parent} & QObject for memory management \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{classGameHandler_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classGameHandler_a5286007e3de8582a745da3c677c34d07}\index{GameHandler@{GameHandler}!enableAi@{enableAi}}
+\index{enableAi@{enableAi}!GameHandler@{GameHandler}}
+\doxysubsubsection{\texorpdfstring{enableAi}{enableAi}}
+{\footnotesize\ttfamily \label{classGameHandler_a5286007e3de8582a745da3c677c34d07} 
+void Game\+Handler::\+enable\+Ai (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{chess__types_8hpp_ab87bacfdad76e61b9412d7124be44c1c}{Color}}}]{ai\+Color}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Setup ai enemy. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ai\+Color} & \doxylink{chess__types_8hpp_ab87bacfdad76e61b9412d7124be44c1c}{Color} of the ai \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classGameHandler_a60cf4aaa7df35d17817fd4a472c78a91}\index{GameHandler@{GameHandler}!fromGui@{fromGui}}
+\index{fromGui@{fromGui}!GameHandler@{GameHandler}}
+\doxysubsubsection{\texorpdfstring{fromGui}{fromGui}}
+{\footnotesize\ttfamily \label{classGameHandler_a60cf4aaa7df35d17817fd4a472c78a91} 
+void Game\+Handler::\+from\+Gui (\begin{DoxyParamCaption}\item[{quint8}]{fx}{, }\item[{quint8}]{fy}{, }\item[{quint8}]{tx}{, }\item[{quint8}]{ty}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Handles moves from player. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fx} & Start x coordinate \\
+\hline
+{\em fy} & Start y coordinate \\
+\hline
+{\em tx} & Target x coordinate \\
+\hline
+{\em ty} & Target y coordinate \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classGameHandler_aae72a9f6c756daab42a036286e529b29}\index{GameHandler@{GameHandler}!fromNetwork@{fromNetwork}}
+\index{fromNetwork@{fromNetwork}!GameHandler@{GameHandler}}
+\doxysubsubsection{\texorpdfstring{fromNetwork}{fromNetwork}}
+{\footnotesize\ttfamily \label{classGameHandler_aae72a9f6c756daab42a036286e529b29} 
+void Game\+Handler::\+from\+Network (\begin{DoxyParamCaption}\item[{QByte\+Array}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Receives moves from network. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em message} & \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classGameHandler_a5f23ce5c2aed5de1d1c4fedf4564123c}\index{GameHandler@{GameHandler}!pawnUpgrade@{pawnUpgrade}}
+\index{pawnUpgrade@{pawnUpgrade}!GameHandler@{GameHandler}}
+\doxysubsubsection{\texorpdfstring{pawnUpgrade}{pawnUpgrade}}
+{\footnotesize\ttfamily \label{classGameHandler_a5f23ce5c2aed5de1d1c4fedf4564123c} 
+void Game\+Handler::\+pawn\+Upgrade (\begin{DoxyParamCaption}\item[{QString}]{piece}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Receives pawn promotion choice from UI. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em piece} & Chosen piece as string ("{}queen"{}, "{}rook"{}, "{}bishop"{}, "{}knight"{}) \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classGameHandler_a328a9e23d6cd233f6c3b337e3cfbeb42}\index{GameHandler@{GameHandler}!toGui@{toGui}}
+\index{toGui@{toGui}!GameHandler@{GameHandler}}
+\doxysubsubsection{\texorpdfstring{toGui}{toGui}}
+{\footnotesize\ttfamily \label{classGameHandler_a328a9e23d6cd233f6c3b337e3cfbeb42} 
+void Game\+Handler::\+to\+Gui (\begin{DoxyParamCaption}\item[{QString}]{current\+Board}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Sends current board via string to UI. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em current\+Board} & (Q)String representation \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classGameHandler_acd3c9b3199b938762b9fdf5979cdda0a}\index{GameHandler@{GameHandler}!toNetwork@{toNetwork}}
+\index{toNetwork@{toNetwork}!GameHandler@{GameHandler}}
+\doxysubsubsection{\texorpdfstring{toNetwork}{toNetwork}}
+{\footnotesize\ttfamily \label{classGameHandler_acd3c9b3199b938762b9fdf5979cdda0a} 
+void Game\+Handler::\+to\+Network (\begin{DoxyParamCaption}\item[{QByte\+Array}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Sends move to network. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em message} & encoded move \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+schach/\+game\+\_\+handler.\+hpp\item 
+schach/\+build/\+\+Desktop\+\_\+\+Qt\+\_\+6\+\_\+10\+\_\+2-\/\+Debug/\+moc\+\_\+game\+\_\+handler.\+cpp\item 
+schach/\+game\+\_\+handler.\+cpp\end{DoxyCompactItemize}

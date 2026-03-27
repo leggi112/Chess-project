@@ -1,13 +1,23 @@
 var annotated_dup =
 [
-    [ "Behaviour", "class_behaviour.html", null ],
-    [ "Board", "class_board.html", "class_board" ],
-    [ "Game", "class_game.html", "class_game" ],
-    [ "GameHandler", "class_game_handler.html", "class_game_handler" ],
-    [ "Move", "struct_move.html", null ],
-    [ "Network", "class_network.html", "class_network" ],
-    [ "Piece", "class_piece.html", "class_piece" ],
-    [ "UdpSocket", "class_udp_socket.html", "class_udp_socket" ],
-    [ "UIPiece", "class_u_i_piece.html", null ],
-    [ "Widget", "class_widget.html", "class_widget" ]
+    [ "QT_WARNING_DISABLE_DEPRECATED", null, [
+      [ "qt_meta_tag_ZN11GameHandlerE_t", "structQT__WARNING__DISABLE__DEPRECATED_1_1qt__meta__tag__ZN11GameHandlerE__t.html", null ],
+      [ "qt_meta_tag_ZN7NetworkE_t", "structQT__WARNING__DISABLE__DEPRECATED_1_1qt__meta__tag__ZN7NetworkE__t.html", null ],
+      [ "qt_meta_tag_ZN9UdpSocketE_t", "structQT__WARNING__DISABLE__DEPRECATED_1_1qt__meta__tag__ZN9UdpSocketE__t.html", null ],
+      [ "qt_meta_tag_ZN6WidgetE_t", "structQT__WARNING__DISABLE__DEPRECATED_1_1qt__meta__tag__ZN6WidgetE__t.html", null ]
+    ] ],
+    [ "Ui", null, [
+      [ "Widget", "classUi_1_1Widget.html", null ]
+    ] ],
+    [ "Behaviour", "classBehaviour.html", null ],
+    [ "Board", "classBoard.html", "classBoard" ],
+    [ "Game", "classGame.html", "classGame" ],
+    [ "GameHandler", "classGameHandler.html", "classGameHandler" ],
+    [ "Move", "structMove.html", null ],
+    [ "Network", "classNetwork.html", "classNetwork" ],
+    [ "Piece", "classPiece.html", "classPiece" ],
+    [ "UdpSocket", "classUdpSocket.html", "classUdpSocket" ],
+    [ "Ui_Widget", "classUi__Widget.html", null ],
+    [ "UIPiece", "classUIPiece.html", null ],
+    [ "Widget", "classWidget.html", "classWidget" ]
 ];

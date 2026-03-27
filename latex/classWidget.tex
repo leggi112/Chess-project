@@ -1,0 +1,232 @@
+\doxysection{Widget Class Reference}
+\hypertarget{classWidget}{}\label{classWidget}\index{Widget@{Widget}}
+Inheritance diagram for Widget:\+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{classWidget}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Slots}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{classWidget_a609f28c253b9908920b4ab1c832e14f5}{from\+Network}} (qint8 type, QString message, bool positive)
+\begin{DoxyCompactList}\small\item\em Receives data from \doxylink{classNetwork}{Network}. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classWidget_a2b16cddd22f2ad14c69c10b885f7afda}{from\+Game}} (QString current\+Board)
+\begin{DoxyCompactList}\small\item\em Takes in data from logic. \end{DoxyCompactList}\item 
+\Hypertarget{classWidget_a09e2bc0e247764ffa01ef4da834e7b8a}\label{classWidget_a09e2bc0e247764ffa01ef4da834e7b8a} 
+void {\bfseries udp\+\_\+host\+\_\+list} (QList$<$ std::\+tuple$<$ QString, QString, QString $>$ $>$ hosts)
+\begin{DoxyCompactList}\small\item\em Sends host list for udp connection. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classWidget_a4467bcacd22b991d70b1bdb83685302c}{on\+Check}} (bool self)
+\begin{DoxyCompactList}\small\item\em Sends signal for check. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classWidget_a72c7fd4d74ad7e9d1bd0bb76513da9fd}{on\+Check\+Mate}} (bool self)
+\begin{DoxyCompactList}\small\item\em Sends signal for checkmate. \end{DoxyCompactList}\item 
+\Hypertarget{classWidget_aa9dece16ba5b3ddef0417d1100e31fda}\label{classWidget_aa9dece16ba5b3ddef0417d1100e31fda} 
+void {\bfseries on\+Get\+Side} (QString side)
+\begin{DoxyCompactList}\small\item\em Send side to gamehandler. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Signals}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{classWidget_a8149e9f17cd3636fa7ebdfdf523cc363}{start\+Server}} (QString port)
+\begin{DoxyCompactList}\small\item\em Signal to \doxylink{classNetwork}{Network} to start a TCP server. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classWidget_a3f16cc289f55d0c4b3430de811618e1e}{start\+Client}} (QString ip, QString port)
+\begin{DoxyCompactList}\small\item\em Signal to \doxylink{classNetwork}{Network} to try to connect to a server. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classWidget_a7a88a12c737dd98784fc9fab37001403}{start\+Udp\+Server}} (QString name, QString gameport)
+\begin{DoxyCompactList}\small\item\em Signal to \doxylink{classNetwork}{Network} to start a UDP broadcast. \end{DoxyCompactList}\item 
+\Hypertarget{classWidget_af33d7481bbc58a998799eac8673e5be8}\label{classWidget_af33d7481bbc58a998799eac8673e5be8} 
+void {\bfseries start\+Udp\+Client} ()
+\begin{DoxyCompactList}\small\item\em Starts a UDP listener in \doxylink{classNetwork}{Network}. \end{DoxyCompactList}\item 
+\Hypertarget{classWidget_a17da2f4d2b6cc7b98a35bfd92084fb79}\label{classWidget_a17da2f4d2b6cc7b98a35bfd92084fb79} 
+void {\bfseries request\+Disconnect} ()
+\begin{DoxyCompactList}\small\item\em Requests the \doxylink{classNetwork}{Network} to disconnect. \end{DoxyCompactList}\item 
+\Hypertarget{classWidget_a226f1b2a55c33bcf3bc191e00aebed1f}\label{classWidget_a226f1b2a55c33bcf3bc191e00aebed1f} 
+void {\bfseries send\+Move} (quint8 fx, quint8 fy, quint8 tx, quint8 ty)
+\begin{DoxyCompactList}\small\item\em Sends players move to the logic. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classWidget_a986e99faea03902239135d82fc2c3d21}{send\+Chat}} (QString message)
+\begin{DoxyCompactList}\small\item\em Sends a chat message from the player to the \doxylink{classNetwork}{Network}. \end{DoxyCompactList}\item 
+\Hypertarget{classWidget_a424603b0117208db72fa595ca0095569}\label{classWidget_a424603b0117208db72fa595ca0095569} 
+void {\bfseries connecting} ()
+\begin{DoxyCompactList}\small\item\em Sends connecting signal to network. \end{DoxyCompactList}\item 
+\Hypertarget{classWidget_a5f2c92a027e40a19f670e7a1ace5d5df}\label{classWidget_a5f2c92a027e40a19f670e7a1ace5d5df} 
+void {\bfseries start\+Game} (quint8 starter, quint8 group\+Number)
+\begin{DoxyCompactList}\small\item\em Sends start signal to logic. \end{DoxyCompactList}\item 
+\Hypertarget{classWidget_a3da7348c48008fc3868995c07560c3dd}\label{classWidget_a3da7348c48008fc3868995c07560c3dd} 
+void {\bfseries start\+Ai} ()
+\begin{DoxyCompactList}\small\item\em Sends start signal for AI to logic. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classWidget_afab5e490c6943e82514dfa9f39e8e03a}{promote\+To}} (QString type)
+\begin{DoxyCompactList}\small\item\em Sends pawn promotion signal to logic. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classWidget_ace1aa23652eb4425355a81760b39fd37}\label{classWidget_ace1aa23652eb4425355a81760b39fd37} 
+{\bfseries Widget} (QWidget \texorpdfstring{$\ast$}{*}parent=nullptr)
+\item 
+\Hypertarget{classWidget_a37236b4b6eed53e6dab89fe021e676f5}\label{classWidget_a37236b4b6eed53e6dab89fe021e676f5} 
+void {\bfseries set\+New\+Window} (QString role)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classWidget_ab939872534751700c4e5ced1451486e4}\label{classWidget_ab939872534751700c4e5ced1451486e4} 
+void {\bfseries resize\+Event} (QResize\+Event \texorpdfstring{$\ast$}{*}event) override
+\begin{DoxyCompactList}\small\item\em Overridden resize\+Event. \end{DoxyCompactList}\item 
+\Hypertarget{classWidget_a3858e8a14d530873799dff967ffb3e55}\label{classWidget_a3858e8a14d530873799dff967ffb3e55} 
+void {\bfseries show\+Event} (QShow\+Event \texorpdfstring{$\ast$}{*}event) override
+\begin{DoxyCompactList}\small\item\em Overridden show\+Event. \end{DoxyCompactList}\item 
+\Hypertarget{classWidget_af87d3726814476769c1a0cb49cb1b388}\label{classWidget_af87d3726814476769c1a0cb49cb1b388} 
+void {\bfseries close\+Event} (QClose\+Event \texorpdfstring{$\ast$}{*}event) override
+\begin{DoxyCompactList}\small\item\em Overridden close\+Event. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{classWidget_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classWidget_a2b16cddd22f2ad14c69c10b885f7afda}\index{Widget@{Widget}!fromGame@{fromGame}}
+\index{fromGame@{fromGame}!Widget@{Widget}}
+\doxysubsubsection{\texorpdfstring{fromGame}{fromGame}}
+{\footnotesize\ttfamily \label{classWidget_a2b16cddd22f2ad14c69c10b885f7afda} 
+void Widget::\+from\+Game (\begin{DoxyParamCaption}\item[{QString}]{current\+Board}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Takes in data from logic. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em current\+Board} & A String with position of pieces and extra status \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classWidget_a609f28c253b9908920b4ab1c832e14f5}\index{Widget@{Widget}!fromNetwork@{fromNetwork}}
+\index{fromNetwork@{fromNetwork}!Widget@{Widget}}
+\doxysubsubsection{\texorpdfstring{fromNetwork}{fromNetwork}}
+{\footnotesize\ttfamily \label{classWidget_a609f28c253b9908920b4ab1c832e14f5} 
+void Widget::\+from\+Network (\begin{DoxyParamCaption}\item[{qint8}]{type}{, }\item[{QString}]{message}{, }\item[{bool}]{positive}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Receives data from \doxylink{classNetwork}{Network}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em type} & Type of messag:\+ 1:\+connect, 2:\+ disconnect, 3:\+ udp, 4:\+ chat \\
+\hline
+{\em message} & QString \\
+\hline
+{\em positive} & Returns if the message is intened or an error/\+something unexpected \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classWidget_a4467bcacd22b991d70b1bdb83685302c}\index{Widget@{Widget}!onCheck@{onCheck}}
+\index{onCheck@{onCheck}!Widget@{Widget}}
+\doxysubsubsection{\texorpdfstring{onCheck}{onCheck}}
+{\footnotesize\ttfamily \label{classWidget_a4467bcacd22b991d70b1bdb83685302c} 
+void Widget::\+on\+Check (\begin{DoxyParamCaption}\item[{bool}]{self}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Sends signal for check. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & true:\+ you are getting checked, false:\+ opponent is getting checked \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classWidget_a72c7fd4d74ad7e9d1bd0bb76513da9fd}\index{Widget@{Widget}!onCheckMate@{onCheckMate}}
+\index{onCheckMate@{onCheckMate}!Widget@{Widget}}
+\doxysubsubsection{\texorpdfstring{onCheckMate}{onCheckMate}}
+{\footnotesize\ttfamily \label{classWidget_a72c7fd4d74ad7e9d1bd0bb76513da9fd} 
+void Widget::\+on\+Check\+Mate (\begin{DoxyParamCaption}\item[{bool}]{self}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Sends signal for checkmate. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & true:\+ you are getting checkmated, false:\+ opponent is getting checkmated \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classWidget_afab5e490c6943e82514dfa9f39e8e03a}\index{Widget@{Widget}!promoteTo@{promoteTo}}
+\index{promoteTo@{promoteTo}!Widget@{Widget}}
+\doxysubsubsection{\texorpdfstring{promoteTo}{promoteTo}}
+{\footnotesize\ttfamily \label{classWidget_afab5e490c6943e82514dfa9f39e8e03a} 
+void Widget::\+promote\+To (\begin{DoxyParamCaption}\item[{QString}]{type}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Sends pawn promotion signal to logic. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em type} & The type of piece the pawn promotes into \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classWidget_a986e99faea03902239135d82fc2c3d21}\index{Widget@{Widget}!sendChat@{sendChat}}
+\index{sendChat@{sendChat}!Widget@{Widget}}
+\doxysubsubsection{\texorpdfstring{sendChat}{sendChat}}
+{\footnotesize\ttfamily \label{classWidget_a986e99faea03902239135d82fc2c3d21} 
+void Widget::\+send\+Chat (\begin{DoxyParamCaption}\item[{QString}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Sends a chat message from the player to the \doxylink{classNetwork}{Network}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em message} & Message \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classWidget_a3f16cc289f55d0c4b3430de811618e1e}\index{Widget@{Widget}!startClient@{startClient}}
+\index{startClient@{startClient}!Widget@{Widget}}
+\doxysubsubsection{\texorpdfstring{startClient}{startClient}}
+{\footnotesize\ttfamily \label{classWidget_a3f16cc289f55d0c4b3430de811618e1e} 
+void Widget::\+start\+Client (\begin{DoxyParamCaption}\item[{QString}]{ip}{, }\item[{QString}]{port}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Signal to \doxylink{classNetwork}{Network} to try to connect to a server. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ip} & IP of the server \\
+\hline
+{\em port} & Port of the Server \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classWidget_a8149e9f17cd3636fa7ebdfdf523cc363}\index{Widget@{Widget}!startServer@{startServer}}
+\index{startServer@{startServer}!Widget@{Widget}}
+\doxysubsubsection{\texorpdfstring{startServer}{startServer}}
+{\footnotesize\ttfamily \label{classWidget_a8149e9f17cd3636fa7ebdfdf523cc363} 
+void Widget::\+start\+Server (\begin{DoxyParamCaption}\item[{QString}]{port}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Signal to \doxylink{classNetwork}{Network} to start a TCP server. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em port} & Port the server listens on \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classWidget_a7a88a12c737dd98784fc9fab37001403}\index{Widget@{Widget}!startUdpServer@{startUdpServer}}
+\index{startUdpServer@{startUdpServer}!Widget@{Widget}}
+\doxysubsubsection{\texorpdfstring{startUdpServer}{startUdpServer}}
+{\footnotesize\ttfamily \label{classWidget_a7a88a12c737dd98784fc9fab37001403} 
+void Widget::\+start\+Udp\+Server (\begin{DoxyParamCaption}\item[{QString}]{name}{, }\item[{QString}]{gameport}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+Signal to \doxylink{classNetwork}{Network} to start a UDP broadcast. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & Shown name of the server \\
+\hline
+{\em gameport} & TCP port to connect to the game \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+schach/\+widget.\+hpp\item 
+schach/\+build/\+\+Desktop\+\_\+\+Qt\+\_\+6\+\_\+10\+\_\+2-\/\+Debug/\+moc\+\_\+widget.\+cpp\item 
+schach/\+widget.\+cpp\end{DoxyCompactItemize}

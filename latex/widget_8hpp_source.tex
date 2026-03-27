@@ -31,134 +31,128 @@
 \DoxyCodeLine{00027\ \ \ \textcolor{keyword}{public}:}
 \DoxyCodeLine{00028\ \ \ \ \ UIPiece(QGraphicsScene\ *board,\ \textcolor{keywordtype}{int}\ gridSize,\ \textcolor{keyword}{const}\ QString\ \&filename,\ \textcolor{keywordtype}{int}\ row,\ \textcolor{keywordtype}{int}\ col,}
 \DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ \ \ \ \ QString\ type,\ Side\ colour);}
-\DoxyCodeLine{00030\ \ \ \ \ QString\ getType()\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{void}\ movePiece(\textcolor{keywordtype}{int}\ row,\ \textcolor{keywordtype}{int}\ col);}
-\DoxyCodeLine{00032\ \ \ \ \ QGraphicsSvgItem\ *getIcon()\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00033\ \ \ \ \ Side\ getSide()\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00034\ \};}
-\DoxyCodeLine{00035\ }
-\DoxyCodeLine{00036\ QT\_BEGIN\_NAMESPACE}
-\DoxyCodeLine{00037\ \textcolor{keyword}{namespace\ }Ui\ \{}
-\DoxyCodeLine{00038\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_widget}{Widget}};}
-\DoxyCodeLine{00039\ \}}
-\DoxyCodeLine{00040\ QT\_END\_NAMESPACE}
-\DoxyCodeLine{00041\ }
-\DoxyCodeLine{00042\ \textcolor{keyword}{class\ }Widget\ :\ \textcolor{keyword}{public}\ QWidget\ \{}
-\DoxyCodeLine{00043\ \ \ \ \ Q\_OBJECT}
-\DoxyCodeLine{00044\ }
-\DoxyCodeLine{00045\ \ \ \textcolor{keyword}{public}:}
-\DoxyCodeLine{00046\ \ \ \ \ Widget(QWidget\ *parent\ =\ \textcolor{keyword}{nullptr});}
-\DoxyCodeLine{00047\ \ \ \ \ \string~Widget();}
-\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{void}\ setNewWindow(QString\ role);}
+\DoxyCodeLine{00030\ \ \ \ \ \string~UIPiece();}
+\DoxyCodeLine{00031\ \ \ \ \ QString\ getType()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{void}\ movePiece(\textcolor{keywordtype}{int}\ row,\ \textcolor{keywordtype}{int}\ col);}
+\DoxyCodeLine{00033\ \ \ \ \ QGraphicsSvgItem\ *getIcon()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00034\ \ \ \ \ Side\ getSide()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{void}\ highlightBorder()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{void}\ highlightCheck()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{void}\ highlightCheckmate()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{void}\ removeHighlight()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00039\ \};}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ QT\_BEGIN\_NAMESPACE}
+\DoxyCodeLine{00042\ \textcolor{keyword}{namespace\ }Ui\ \{}
+\DoxyCodeLine{00043\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classWidget}{Widget}};}
+\DoxyCodeLine{00044\ \}}
+\DoxyCodeLine{00045\ QT\_END\_NAMESPACE}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \textcolor{keyword}{class\ }Widget\ :\ \textcolor{keyword}{public}\ QWidget\ \{}
+\DoxyCodeLine{00048\ \ \ \ \ Q\_OBJECT}
 \DoxyCodeLine{00049\ }
-\DoxyCodeLine{00050\ \ \ signals:}
-\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_widget_a8149e9f17cd3636fa7ebdfdf523cc363}{startServer}}(QString\ port);}
-\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_widget_a3f16cc289f55d0c4b3430de811618e1e}{startClient}}(QString\ ip,\ QString\ port);}
-\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_widget_a7a88a12c737dd98784fc9fab37001403}{startUdpServer}}(QString\ name,\ QString\ gameport);}
-\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_widget_af33d7481bbc58a998799eac8673e5be8}{startUdpClient}}();}
-\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_widget_a17da2f4d2b6cc7b98a35bfd92084fb79}{requestDisconnect}}();}
-\DoxyCodeLine{00079\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_widget_a226f1b2a55c33bcf3bc191e00aebed1f}{sendMove}}(quint8\ fx,\ quint8\ fy,\ quint8\ tx,\ quint8\ ty);}
-\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_widget_a986e99faea03902239135d82fc2c3d21}{sendChat}}(QString\ message);}
-\DoxyCodeLine{00085\ }
-\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keywordtype}{void}\ connecting();}
-\DoxyCodeLine{00087\ \ \ \ \ \textcolor{keywordtype}{void}\ startGame(quint8\ starter,\ quint8\ groupNumber);}
-\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordtype}{void}\ startAi();}
-\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keywordtype}{void}\ promoteTo(QString\ type);}
-\DoxyCodeLine{00090\ }
-\DoxyCodeLine{00091\ \ \ \textcolor{keyword}{public}\ slots:}
-\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_widget_a609f28c253b9908920b4ab1c832e14f5}{fromNetwork}}(qint8\ type,\ QString\ message,}
-\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ positive);\ \ \ \ \ \textcolor{comment}{//\ type\ =\ 1:\ connect,\ 2\ disconnect,\ 3\ udp\ info,\ 4\ chat,}}
-\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ positive\ =true\ good,\ positive\ =\ false,\ smth\ unexpected}}
-\DoxyCodeLine{00101\ \ \ \ \ \textcolor{keywordtype}{void}\ fromGame(QString\ currentBoard);\ \textcolor{comment}{//\ u\ for\ upgrade,\ r\ for\ running\ game}}
-\DoxyCodeLine{00102\ }
-\DoxyCodeLine{00103\ \ \ \ \ \textcolor{keywordtype}{void}\ udp\_host\_list(QList<std::tuple<QString,\ QString,\ QString>>\ hosts);}
-\DoxyCodeLine{00104\ \ \ \ \ \textcolor{keywordtype}{void}\ onCheck(\textcolor{keywordtype}{bool}\ self);}
-\DoxyCodeLine{00105\ \ \ \ \ \textcolor{keywordtype}{void}\ onCheckMate(\textcolor{keywordtype}{bool}\ self);}
-\DoxyCodeLine{00106\ \ \ \ \ \textcolor{keywordtype}{void}\ onGetSide(QString\ side);}
+\DoxyCodeLine{00050\ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00051\ \ \ \ \ Widget(QWidget\ *parent\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00052\ \ \ \ \ \string~Widget();}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordtype}{void}\ setNewWindow(QString\ role);}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ signals:}
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classWidget_a8149e9f17cd3636fa7ebdfdf523cc363}{startServer}}(QString\ port);}
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classWidget_a3f16cc289f55d0c4b3430de811618e1e}{startClient}}(QString\ ip,\ QString\ port);}
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classWidget_a7a88a12c737dd98784fc9fab37001403}{startUdpServer}}(QString\ name,\ QString\ gameport);}
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classWidget_af33d7481bbc58a998799eac8673e5be8}{startUdpClient}}();}
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classWidget_a17da2f4d2b6cc7b98a35bfd92084fb79}{requestDisconnect}}();}
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classWidget_a226f1b2a55c33bcf3bc191e00aebed1f}{sendMove}}(quint8\ fx,\ quint8\ fy,\ quint8\ tx,\ quint8\ ty);}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classWidget_a986e99faea03902239135d82fc2c3d21}{sendChat}}(QString\ message);}
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classWidget_a424603b0117208db72fa595ca0095569}{connecting}}();}
+\DoxyCodeLine{00097\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classWidget_a5f2c92a027e40a19f670e7a1ace5d5df}{startGame}}(quint8\ starter,\ quint8\ groupNumber);}
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classWidget_a3da7348c48008fc3868995c07560c3dd}{startAi}}();}
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classWidget_afab5e490c6943e82514dfa9f39e8e03a}{promoteTo}}(QString\ type);}
 \DoxyCodeLine{00107\ }
-\DoxyCodeLine{00108\ \ \ \textcolor{keyword}{private}\ slots:}
-\DoxyCodeLine{00109\ }
-\DoxyCodeLine{00110\ \ \ \ \ \textcolor{keywordtype}{void}\ on\_connectButton\_clicked();}
-\DoxyCodeLine{00111\ }
-\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keywordtype}{void}\ on\_disconnectButton\_clicked();}
-\DoxyCodeLine{00113\ }
-\DoxyCodeLine{00114\ \ \ \ \ \textcolor{keywordtype}{void}\ initMenu();}
-\DoxyCodeLine{00115\ \ \ \ \ \textcolor{keywordtype}{void}\ initBoard();}
-\DoxyCodeLine{00116\ \ \ \ \ \textcolor{keywordtype}{void}\ clearBoard();}
-\DoxyCodeLine{00117\ \ \ \ \ \textcolor{keywordtype}{void}\ initPieces(\textcolor{keywordtype}{int}\ gridSize);}
-\DoxyCodeLine{00118\ \ \ \ \ \textcolor{keywordtype}{void}\ clickBoard(\textcolor{keywordtype}{int}\ i,\ \textcolor{keywordtype}{int}\ j);}
-\DoxyCodeLine{00119\ \ \ \ \ QString\ getPcsName(QChar\ initial);}
-\DoxyCodeLine{00120\ \ \ \ \ \textcolor{keywordtype}{void}\ promotionBoxDisplay(quint8\ tx,\ quint8\ ty,\ \textcolor{keywordtype}{int}\ gridSize,\ Side\ colour);}
-\DoxyCodeLine{00121\ }
-\DoxyCodeLine{00122\ \ \ \ \ \textcolor{keywordtype}{void}\ on\_playButton\_clicked();}
-\DoxyCodeLine{00123\ }
-\DoxyCodeLine{00124\ \ \ \ \ \textcolor{keywordtype}{void}\ gamemodeSelect();}
-\DoxyCodeLine{00125\ }
-\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keywordtype}{void}\ playStatus();}
-\DoxyCodeLine{00127\ }
-\DoxyCodeLine{00128\ \ \ \ \ \textcolor{keywordtype}{void}\ on\_serverConnect\_clicked();}
-\DoxyCodeLine{00129\ }
-\DoxyCodeLine{00130\ \ \ \ \ \textcolor{keywordtype}{void}\ on\_clientConnect\_clicked();}
-\DoxyCodeLine{00131\ }
-\DoxyCodeLine{00132\ \ \ \ \ \textcolor{keywordtype}{void}\ networkResponse();}
-\DoxyCodeLine{00133\ }
-\DoxyCodeLine{00134\ \ \ \ \ \textcolor{keywordtype}{void}\ updateUIMenu(UIGameState\ state);}
-\DoxyCodeLine{00139\ \ \ \ \ \textcolor{keywordtype}{void}\ on\_udpList\_itemClicked(QListWidgetItem\ *item);}
-\DoxyCodeLine{00143\ \ \ \ \ \textcolor{keywordtype}{void}\ on\_chatInput\_returnPressed();}
-\DoxyCodeLine{00144\ }
-\DoxyCodeLine{00145\ \ \ \ \ \textcolor{keywordtype}{void}\ on\_pushButton\_clicked();}
-\DoxyCodeLine{00146\ }
-\DoxyCodeLine{00147\ \ \ \textcolor{keyword}{protected}:}
-\DoxyCodeLine{00148\ \ \ \ \ \textcolor{keywordtype}{void}\ resizeEvent(QResizeEvent\ *event)\ \textcolor{keyword}{override};}
-\DoxyCodeLine{00149\ \ \ \ \ \textcolor{keywordtype}{void}\ showEvent(QShowEvent\ *event)\ \textcolor{keyword}{override};}
-\DoxyCodeLine{00150\ \ \ \ \ \textcolor{keywordtype}{void}\ closeEvent(QCloseEvent\ *event)\ \textcolor{keyword}{override};}
-\DoxyCodeLine{00151\ }
-\DoxyCodeLine{00152\ \ \ \textcolor{keyword}{private}:}
-\DoxyCodeLine{00153\ \ \ \ \ Ui::Widget\ *ui;}
-\DoxyCodeLine{00154\ \ \ \ \ QGraphicsScene\ *board\ =\ \textcolor{keyword}{nullptr};}
-\DoxyCodeLine{00155\ \ \ \ \ QGraphicsView\ *view;}
-\DoxyCodeLine{00156\ \ \ \ \ QGraphicsRectItem\ *grid;}
-\DoxyCodeLine{00157\ }
-\DoxyCodeLine{00158\ \ \ \ \ \doxymbox{\hyperlink{class_u_i_piece}{UIPiece}}\ *\_gridPieces[8][8];}
-\DoxyCodeLine{00159\ \ \ \ \ \doxymbox{\hyperlink{class_u_i_piece}{UIPiece}}\ *\_selectedPiece\ =\ \textcolor{keyword}{nullptr};}
-\DoxyCodeLine{00160\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_pieceSelected\ =\ \textcolor{keyword}{false};}
-\DoxyCodeLine{00161\ \ \ \ \ QString\ \_lastBoard;}
-\DoxyCodeLine{00162\ \ \ \ \ quint8\ \_fx;}
-\DoxyCodeLine{00163\ \ \ \ \ quint8\ \_fy;}
-\DoxyCodeLine{00164\ \ \ \ \ quint8\ \_tx;}
-\DoxyCodeLine{00165\ \ \ \ \ quint8\ \_ty;}
-\DoxyCodeLine{00166\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_enableClick\ =\ \textcolor{keyword}{false};}
-\DoxyCodeLine{00167\ }
-\DoxyCodeLine{00168\ \ \ \ \ QPushButton\ *\_toQueen;}
-\DoxyCodeLine{00169\ \ \ \ \ QPushButton\ *\_toRook;}
-\DoxyCodeLine{00170\ \ \ \ \ QPushButton\ *\_toBishop;}
-\DoxyCodeLine{00171\ \ \ \ \ QPushButton\ *\_toKnight;}
-\DoxyCodeLine{00172\ \ \ \ \ QVBoxLayout\ *\_promotionBox;}
-\DoxyCodeLine{00173\ }
-\DoxyCodeLine{00174\ \ \ \ \ QAction\ *serverStart;}
-\DoxyCodeLine{00175\ \ \ \ \ QAction\ *clientStart;}
-\DoxyCodeLine{00176\ \ \ \ \ QAction\ *randStart;}
-\DoxyCodeLine{00177\ \ \ \ \ QAction\ *aiStart;}
-\DoxyCodeLine{00178\ }
-\DoxyCodeLine{00179\ \ \ \ \ Widget\ *\_otherWin\ =\ \textcolor{keyword}{nullptr};}
-\DoxyCodeLine{00180\ }
-\DoxyCodeLine{00181\ \ \ \ \ \textcolor{comment}{//\ menu\ params}}
-\DoxyCodeLine{00182\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_clickConnect;\ \ \textcolor{comment}{//\ can\ only\ click\ disconnect\ after\ clicking\ connect}}
-\DoxyCodeLine{00183\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_sucessConnect;\ \textcolor{comment}{//\ connected?}}
-\DoxyCodeLine{00184\ }
-\DoxyCodeLine{00185\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_clickPlay;\ \textcolor{comment}{//\ yeah}}
-\DoxyCodeLine{00186\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_playerTypeSel;}
-\DoxyCodeLine{00187\ \ \ \ \ Side\ \_mySide;\ \textcolor{comment}{//\ which\ side\ is\ the\ current\ window\ on}}
-\DoxyCodeLine{00188\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_isMyTurn;}
-\DoxyCodeLine{00189\ }
-\DoxyCodeLine{00190\ \ \ \ \ QString\ \_ip;}
-\DoxyCodeLine{00191\ \ \ \ \ qint8\ \_whodis;}
-\DoxyCodeLine{00192\ \ \ \ \ QString\ \_port;}
-\DoxyCodeLine{00193\ \ \ \ \ PlayerRole\ \_playerType;}
-\DoxyCodeLine{00194\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_isClone;\ \textcolor{comment}{//\ control\ of\ new\ window}}
-\DoxyCodeLine{00195\ \ \ \ \ QString\ \_networkMsg;}
-\DoxyCodeLine{00196\ \ \ \ \ qint8\ \_connectionType;}
-\DoxyCodeLine{00197\ \};}
-\DoxyCodeLine{00198\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ WIDGET\_HPP}}
+\DoxyCodeLine{00108\ \ \ \textcolor{keyword}{public}\ slots:}
+\DoxyCodeLine{00115\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classWidget_a609f28c253b9908920b4ab1c832e14f5}{fromNetwork}}(qint8\ type,\ QString\ message,}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ positive);\ \ \ \ \ \textcolor{comment}{//\ type\ =\ 1:\ connect,\ 2\ disconnect,\ 3\ udp\ info,\ 4\ chat,}}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ positive\ =true\ good,\ positive\ =\ false,\ smth\ unexpected}}
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classWidget_a2b16cddd22f2ad14c69c10b885f7afda}{fromGame}}(QString\ currentBoard);\ \textcolor{comment}{//\ u\ for\ upgrade,\ r\ for\ running\ game}}
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classWidget_a09e2bc0e247764ffa01ef4da834e7b8a}{udp\_host\_list}}(QList<std::tuple<QString,\ QString,\ QString>>\ hosts);}
+\DoxyCodeLine{00131\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classWidget_a4467bcacd22b991d70b1bdb83685302c}{onCheck}}(\textcolor{keywordtype}{bool}\ self);}
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classWidget_a72c7fd4d74ad7e9d1bd0bb76513da9fd}{onCheckMate}}(\textcolor{keywordtype}{bool}\ self);}
+\DoxyCodeLine{00140\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classWidget_aa9dece16ba5b3ddef0417d1100e31fda}{onGetSide}}(QString\ side);}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00142\ \ \ \textcolor{keyword}{private}\ slots:}
+\DoxyCodeLine{00146\ \ \ \ \ \textcolor{keywordtype}{void}\ on\_connectButton\_clicked();}
+\DoxyCodeLine{00150\ \ \ \ \ \textcolor{keywordtype}{void}\ on\_disconnectButton\_clicked();}
+\DoxyCodeLine{00154\ \ \ \ \ \textcolor{keywordtype}{void}\ initMenu();}
+\DoxyCodeLine{00158\ \ \ \ \ \textcolor{keywordtype}{void}\ initBoard();}
+\DoxyCodeLine{00162\ \ \ \ \ \textcolor{keywordtype}{void}\ clearBoard();}
+\DoxyCodeLine{00167\ \ \ \ \ \textcolor{keywordtype}{void}\ initPieces(\textcolor{keywordtype}{int}\ gridSize);}
+\DoxyCodeLine{00173\ \ \ \ \ \textcolor{keywordtype}{void}\ clickBoard(\textcolor{keywordtype}{int}\ i,\ \textcolor{keywordtype}{int}\ j);}
+\DoxyCodeLine{00178\ \ \ \ \ QString\ getPcsName(QChar\ initial);}
+\DoxyCodeLine{00186\ \ \ \ \ \textcolor{keywordtype}{void}\ promotionBoxDisplay(quint8\ tx,\ quint8\ ty,\ \textcolor{keywordtype}{int}\ gridSize,\ Side\ colour);}
+\DoxyCodeLine{00190\ \ \ \ \ \textcolor{keywordtype}{void}\ on\_playButton\_clicked();}
+\DoxyCodeLine{00194\ \ \ \ \ \textcolor{keywordtype}{void}\ gamemodeSelect();}
+\DoxyCodeLine{00198\ \ \ \ \ \textcolor{keywordtype}{void}\ playStatus();}
+\DoxyCodeLine{00202\ \ \ \ \ \textcolor{keywordtype}{void}\ on\_serverConnect\_clicked();}
+\DoxyCodeLine{00206\ \ \ \ \ \textcolor{keywordtype}{void}\ on\_clientConnect\_clicked();}
+\DoxyCodeLine{00207\ }
+\DoxyCodeLine{00208\ \ \ \ \ \textcolor{keywordtype}{void}\ networkResponse();}
+\DoxyCodeLine{00209\ }
+\DoxyCodeLine{00210\ \ \ \ \ \textcolor{keywordtype}{void}\ updateUIMenu(UIGameState\ state);}
+\DoxyCodeLine{00215\ \ \ \ \ \textcolor{keywordtype}{void}\ on\_udpList\_itemClicked(QListWidgetItem\ *item);}
+\DoxyCodeLine{00219\ \ \ \ \ \textcolor{keywordtype}{void}\ on\_chatInput\_returnPressed();}
+\DoxyCodeLine{00220\ }
+\DoxyCodeLine{00221\ }
+\DoxyCodeLine{00222\ \ \ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00226\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classWidget_ab939872534751700c4e5ced1451486e4}{resizeEvent}}(QResizeEvent\ *event)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00230\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classWidget_a3858e8a14d530873799dff967ffb3e55}{showEvent}}(QShowEvent\ *event)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00234\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classWidget_af87d3726814476769c1a0cb49cb1b388}{closeEvent}}(QCloseEvent\ *event)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00235\ }
+\DoxyCodeLine{00236\ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00237\ \ \ \ \ \doxymbox{\hyperlink{classUi_1_1Widget}{Ui::Widget}}\ *ui;}
+\DoxyCodeLine{00238\ \ \ \ \ QGraphicsScene\ *board\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00239\ \ \ \ \ QGraphicsView\ *view;}
+\DoxyCodeLine{00240\ \ \ \ \ QGraphicsRectItem\ *grid;}
+\DoxyCodeLine{00241\ }
+\DoxyCodeLine{00242\ \ \ \ \ \doxymbox{\hyperlink{classUIPiece}{UIPiece}}\ *\_gridPieces[8][8];}
+\DoxyCodeLine{00243\ \ \ \ \ \doxymbox{\hyperlink{classUIPiece}{UIPiece}}\ *\_selectedPiece\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00244\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_pieceSelected\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00245\ \ \ \ \ QString\ \_lastBoard;}
+\DoxyCodeLine{00246\ \ \ \ \ quint8\ \_fx;}
+\DoxyCodeLine{00247\ \ \ \ \ quint8\ \_fy;}
+\DoxyCodeLine{00248\ \ \ \ \ quint8\ \_tx;}
+\DoxyCodeLine{00249\ \ \ \ \ quint8\ \_ty;}
+\DoxyCodeLine{00250\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_enableClick\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00251\ }
+\DoxyCodeLine{00252\ \ \ \ \ QPushButton\ *\_toQueen;}
+\DoxyCodeLine{00253\ \ \ \ \ QPushButton\ *\_toRook;}
+\DoxyCodeLine{00254\ \ \ \ \ QPushButton\ *\_toBishop;}
+\DoxyCodeLine{00255\ \ \ \ \ QPushButton\ *\_toKnight;}
+\DoxyCodeLine{00256\ \ \ \ \ QVBoxLayout\ *\_promotionBox;}
+\DoxyCodeLine{00257\ }
+\DoxyCodeLine{00258\ \ \ \ \ QAction\ *serverStart;}
+\DoxyCodeLine{00259\ \ \ \ \ QAction\ *clientStart;}
+\DoxyCodeLine{00260\ \ \ \ \ QAction\ *randStart;}
+\DoxyCodeLine{00261\ \ \ \ \ QAction\ *aiStart;}
+\DoxyCodeLine{00262\ }
+\DoxyCodeLine{00263\ \ \ \ \ Widget\ *\_otherWin\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00264\ }
+\DoxyCodeLine{00265\ \ \ \ \ \textcolor{comment}{//\ menu\ params}}
+\DoxyCodeLine{00266\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_clickConnect;\ \ \textcolor{comment}{//\ can\ only\ click\ disconnect\ after\ clicking\ connect}}
+\DoxyCodeLine{00267\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_sucessConnect;\ \textcolor{comment}{//\ connected?}}
+\DoxyCodeLine{00268\ }
+\DoxyCodeLine{00269\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_clickPlay;\ \textcolor{comment}{//\ yeah}}
+\DoxyCodeLine{00270\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_playerTypeSel;}
+\DoxyCodeLine{00271\ \ \ \ \ Side\ \_mySide;\ \textcolor{comment}{//\ which\ side\ is\ the\ current\ window\ on}}
+\DoxyCodeLine{00272\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_isMyTurn;}
+\DoxyCodeLine{00273\ }
+\DoxyCodeLine{00274\ \ \ \ \ QString\ \_ip;}
+\DoxyCodeLine{00275\ \ \ \ \ qint8\ \_whodis;}
+\DoxyCodeLine{00276\ \ \ \ \ QString\ \_port;}
+\DoxyCodeLine{00277\ \ \ \ \ PlayerRole\ \_playerType;}
+\DoxyCodeLine{00278\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_isClone;\ \textcolor{comment}{//\ control\ of\ new\ window}}
+\DoxyCodeLine{00279\ \ \ \ \ QString\ \_networkMsg;}
+\DoxyCodeLine{00280\ \ \ \ \ qint8\ \_connectionType;}
+\DoxyCodeLine{00281\ \};}
+\DoxyCodeLine{00282\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ WIDGET\_HPP}}
 
 \end{DoxyCode}

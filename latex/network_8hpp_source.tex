@@ -14,27 +14,27 @@
 \DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <QUdpSocket>}}
 \DoxyCodeLine{00011\ }
 \DoxyCodeLine{00012\ \textcolor{keyword}{constexpr}\ quint8\ MAX\_MSG\_SIZE\ =\ 128;}
-\DoxyCodeLine{00017\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_network_a0b2a0282570fcc47174e80030d0672e9}{Network}}\ :\ \textcolor{keyword}{public}\ QObject\ \{}
+\DoxyCodeLine{00017\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classNetwork_a0b2a0282570fcc47174e80030d0672e9}{Network}}\ :\ \textcolor{keyword}{public}\ QObject\ \{}
 \DoxyCodeLine{00018\ \ \ \ \ Q\_OBJECT}
 \DoxyCodeLine{00019\ }
 \DoxyCodeLine{00020\ \ \ \textcolor{keyword}{public}:}
-\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{class_network_a0b2a0282570fcc47174e80030d0672e9}{Network}}(QObject\ *parent\ =\ \textcolor{keyword}{nullptr});}
-\DoxyCodeLine{00031\ \ \ \ \ \doxymbox{\hyperlink{class_network_ac5138f30f4a492ea6967d18a3ebd1b0f}{\string~Network}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{classNetwork_a0b2a0282570fcc47174e80030d0672e9}{Network}}(QObject\ *parent\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00031\ \ \ \ \ \doxymbox{\hyperlink{classNetwork_ac5138f30f4a492ea6967d18a3ebd1b0f}{\string~Network}}()\ =\ \textcolor{keywordflow}{default};}
 \DoxyCodeLine{00032\ }
 \DoxyCodeLine{00033\ \ \ signals:}
-\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_a67a812f773bfa005b68e34262612856f}{toGui}}(qint8\ type,\ QString\ message,\ \textcolor{keywordtype}{bool}\ positive);}
-\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_a129d8025e65baa590bce6a999b7c32ce}{toGame}}(QByteArray\ message);}
-\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_acd698484e1516e7f8c8a825181135844}{UdpHostsToGui}}(QList<std::tuple<QString,\ QString,\ QString>>\ hosts);}
-\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_af7af6963dcc805ae33accda1023f259c}{incommingChatMessage}}(QString\ message);}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classNetwork_a67a812f773bfa005b68e34262612856f}{toGui}}(qint8\ type,\ QString\ message,\ \textcolor{keywordtype}{bool}\ positive);}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classNetwork_a129d8025e65baa590bce6a999b7c32ce}{toGame}}(QByteArray\ message);}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classNetwork_acd698484e1516e7f8c8a825181135844}{UdpHostsToGui}}(QList<std::tuple<QString,\ QString,\ QString>>\ hosts);}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classNetwork_af7af6963dcc805ae33accda1023f259c}{incommingChatMessage}}(QString\ message);}
 \DoxyCodeLine{00056\ }
 \DoxyCodeLine{00057\ \ \ \textcolor{keyword}{public}\ slots:}
-\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_a7c3d244678d0a0abf61db4704b55d8cc}{startServer}}(QString\ port);}
-\DoxyCodeLine{00068\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_ad5eed7c8b76b35316158127cb8d00272}{startClient}}(QString\ ip,\ QString\ port);}
-\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_ae4bb56f598489165e8b29a683d147037}{requestDisconnect}}();}
-\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_aa030b85812c6f44b2dd1474e74188972}{fromGame}}(QByteArray\ message);}
-\DoxyCodeLine{00083\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_a069c2fb4252897c311840e50469cfbe1}{startBroadcast}}(QString\ name,\ QString\ gamePort);}
-\DoxyCodeLine{00087\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_a057517f17f8a1317630b9cc8dc45bacb}{startListeningForBc}}();}
-\DoxyCodeLine{00092\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_a4f790676fb8c437462e3244053789381}{sendChatMessage}}(QString\ message);}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classNetwork_a7c3d244678d0a0abf61db4704b55d8cc}{startServer}}(QString\ port);}
+\DoxyCodeLine{00068\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classNetwork_ad5eed7c8b76b35316158127cb8d00272}{startClient}}(QString\ ip,\ QString\ port);}
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classNetwork_ae4bb56f598489165e8b29a683d147037}{requestDisconnect}}();}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classNetwork_aa030b85812c6f44b2dd1474e74188972}{fromGame}}(QByteArray\ message);}
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classNetwork_a069c2fb4252897c311840e50469cfbe1}{startBroadcast}}(QString\ name,\ QString\ gamePort);}
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classNetwork_a057517f17f8a1317630b9cc8dc45bacb}{startListeningForBc}}();}
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classNetwork_a4f790676fb8c437462e3244053789381}{sendChatMessage}}(QString\ message);}
 \DoxyCodeLine{00093\ }
 \DoxyCodeLine{00094\ \ \ \textcolor{keyword}{private}\ slots:}
 \DoxyCodeLine{00098\ \ \ \ \ \textcolor{keywordtype}{void}\ receive();}
@@ -50,10 +50,10 @@
 \DoxyCodeLine{00123\ \ \ \ \ QByteArray\ \_buffer;\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
 \DoxyCodeLine{00124\ \ \ \ \ QByteArray\ \_lastSent;\ \ \ \ \ \ \ \ \ \ \ \ }
 \DoxyCodeLine{00125\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_connected;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{00126\ \ \ \ \ \doxymbox{\hyperlink{class_behaviour}{Behaviour}}\ \_role;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00126\ \ \ \ \ \doxymbox{\hyperlink{classBehaviour}{Behaviour}}\ \_role;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
 \DoxyCodeLine{00127\ \ \ \ \ \textcolor{keywordtype}{int}\ \_retries;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
 \DoxyCodeLine{00128\ \ \ \ \ std::vector<quint8>\ \_validHeads;\ }
-\DoxyCodeLine{00129\ \ \ \ \ \doxymbox{\hyperlink{class_udp_socket}{UdpSocket}}\ *\_udpSocket;\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00129\ \ \ \ \ \doxymbox{\hyperlink{classUdpSocket}{UdpSocket}}\ *\_udpSocket;\ \ \ \ \ \ \ \ \ \ \ }
 \DoxyCodeLine{00130\ }
 \DoxyCodeLine{00136\ \ \ \ \ \textcolor{keywordtype}{bool}\ isValidMessage(\textcolor{keyword}{const}\ QByteArray\ \&message)\ \textcolor{keyword}{const};}
 \DoxyCodeLine{00142\ \ \ \ \ \textcolor{keywordtype}{bool}\ isValidHead(quint8\ \textcolor{keywordtype}{byte})\ \textcolor{keyword}{const};}
